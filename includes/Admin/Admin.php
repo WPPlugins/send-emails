@@ -174,7 +174,7 @@ class Admin {
 	public function settings_page() {
 		// Check user capabilities.
 		if ( ! current_user_can( 'manage_options' ) ) {
-			sendemails_init()->flash_notice( __( 'You do not have sufficient permissions to access this page.', 'send-emails' ), 'error' );
+			send_emails()->flash_notice( __( 'You do not have sufficient permissions to access this page.', 'send-emails' ), 'error' );
 			return;
 		}
 		?>

@@ -31,7 +31,7 @@ class Actions {
 		$referer = wp_get_referer();
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			sendemails_init()->flash_notice( esc_html__( 'You do not have permission to perform this action.', 'send-emails' ), 'error' );
+			send_emails()->flash_notice( esc_html__( 'You do not have permission to perform this action.', 'send-emails' ), 'error' );
 			wp_safe_redirect( $referer );
 			exit();
 		}

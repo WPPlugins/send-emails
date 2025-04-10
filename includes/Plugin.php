@@ -159,7 +159,7 @@ class Plugin {
 	 * @return void
 	 */
 	public function load_textdomain() {
-		load_plugin_textdomain( 'essential-elements', false, dirname( plugin_basename( SENDEMAILS_FILE ) ) . '/languages' );
+		load_plugin_textdomain( 'send-emails', false, dirname( plugin_basename( SENDEMAILS_FILE ) ) . '/languages' );
 	}
 
 	/**

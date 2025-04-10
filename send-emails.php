@@ -3,7 +3,7 @@
  * Plugin Name:       Send Emails
  * Plugin URI:        https://beautifulplugins.com/send-emails/
  * Description:       Send Emails is a powerful and easy-to-use WordPress plugin that helps you manage email marketing directly from your WordPress dashboard.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 5.0
  * Requires PHP:      7.4
  * Author:            BeautifulPlugins
@@ -44,9 +44,9 @@ require_once __DIR__ . '/vendor/autoload.php';
  * @since 1.0.0
  * @return Plugin
  */
-function sendemails_init() {
-	return Plugin::create( __FILE__, '1.0.1' );
+function send_emails() {
+	return Plugin::create( __FILE__, '1.0.2' );
 }
 
 // Initialize the plugin.
-sendemails_init();
+send_emails();
