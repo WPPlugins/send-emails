@@ -1,10 +1,10 @@
-# Copyright (C) 2025 UrlDev
+# Copyright (C) 2025 BeautifulPlugins
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Send Emails 1.0.0\n"
-"Report-Msgid-Bugs-To: https://urldev.com/support/\n"
-"POT-Creation-Date: 2025-04-10 20:24:18+00:00\n"
+"Project-Id-Version: Send Emails 1.0.1\n"
+"Report-Msgid-Bugs-To: https://beautifulplugins.com/support/\n"
+"POT-Creation-Date: 2025-04-10 20:45:28+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -143,7 +143,7 @@ msgid "Enter the from email for the email. This will be used as the sender email
 msgstr ""
 
 #. Plugin URI of the plugin/theme
-msgid "https://urldev.com/send-emails/"
+msgid "https://beautifulplugins.com/send-emails/"
 msgstr ""
 
 #. Description of the plugin/theme
@@ -153,9 +153,9 @@ msgid ""
 msgstr ""
 
 #. Author of the plugin/theme
-msgid "UrlDev"
+msgid "BeautifulPlugins"
 msgstr ""
 
 #. Author URI of the plugin/theme
-msgid "https://urldev.com"
+msgid "https://beautifulplugins.com"
 msgstr ""

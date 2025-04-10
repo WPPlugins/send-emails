@@ -1,7 +1,7 @@
 {
-  "name": "urldev/send-emails",
+  "name": "beautifulplugins/send-emails",
   "description": "Send Emails is a powerful and easy-to-use WordPress plugin that helps you manage email marketing directly from your WordPress dashboard.",
-  "homepage": "https://urldev.com/send-emails",
+  "homepage": "https://beautifulplugins.com/send-emails",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",
   "prefer-stable": true,

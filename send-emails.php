@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       Send Emails
- * Plugin URI:        https://urldev.com/send-emails/
+ * Plugin URI:        https://beautifulplugins.com/send-emails/
  * Description:       Send Emails is a powerful and easy-to-use WordPress plugin that helps you manage email marketing directly from your WordPress dashboard.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 5.0
  * Requires PHP:      7.4
- * Author:            UrlDev
- * Author URI:        https://urldev.com
+ * Author:            BeautifulPlugins
+ * Author URI:        https://beautifulplugins.com
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       send-emails
@@ -45,7 +45,7 @@ require_once __DIR__ . '/vendor/autoload.php';
  * @return Plugin
  */
 function sendemails_init() {
-	return Plugin::create( __FILE__, '1.0.0' );
+	return Plugin::create( __FILE__, '1.0.1' );
 }
 
 // Initialize the plugin.
