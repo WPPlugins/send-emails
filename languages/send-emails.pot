@@ -1,0 +1,161 @@
+# Copyright (C) 2025 UrlDev
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Send Emails 1.0.0\n"
+"Report-Msgid-Bugs-To: https://urldev.com/support/\n"
+"POT-Creation-Date: 2025-04-10 20:24:18+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2025-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Poedit-Country: United States\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_x:1,2c;_ex:1,2c;_n:1,2;_nx:1,2,4c;_n_noop:1,2;_nx_noop:1,2,3c;esc_"
+"attr__;esc_html__;esc_attr_e;esc_html_e;esc_attr_x:1,2c;esc_html_x:1,2c;\n"
+"X-Poedit-Basepath: ../\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-Bookmarks: \n"
+"X-Textdomain-Support: yes\n"
+"X-Generator: grunt-wp-i18n 1.0.3\n"
+
+#: includes/Admin/Actions.php:34
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#. Plugin Name of the plugin/theme
+msgid "Send Emails"
+msgstr ""
+
+#: includes/Admin/Admin.php:58 includes/Admin/Admin.php:59
+msgid "Settings"
+msgstr ""
+
+#: includes/Admin/Admin.php:76
+msgid "Compose Email"
+msgstr ""
+
+#: includes/Admin/Admin.php:77
+msgid "Compose and send emails to your users."
+msgstr ""
+
+#: includes/Admin/Admin.php:82
+msgid "Email sent successfully!"
+msgstr ""
+
+#: includes/Admin/Admin.php:84
+msgid "Failed to send email. Please try again."
+msgstr ""
+
+#: includes/Admin/Admin.php:92
+msgid "Subject"
+msgstr ""
+
+#: includes/Admin/Admin.php:96
+msgid "Enter the email subject."
+msgstr ""
+
+#: includes/Admin/Admin.php:101
+msgid "To"
+msgstr ""
+
+#: includes/Admin/Admin.php:105
+msgid ""
+"Enter the receiver email address. Multiple emails can be separated by "
+"commas."
+msgstr ""
+
+#: includes/Admin/Admin.php:110
+msgid "CC"
+msgstr ""
+
+#: includes/Admin/Admin.php:114
+msgid "Enter CC for this email.Multiple emails can be separated by commas."
+msgstr ""
+
+#: includes/Admin/Admin.php:119
+msgid "BCC"
+msgstr ""
+
+#: includes/Admin/Admin.php:123
+msgid "Enter BCC for this email. Multiple emails can be separated by commas."
+msgstr ""
+
+#: includes/Admin/Admin.php:128
+msgid "Message"
+msgstr ""
+
+#: includes/Admin/Admin.php:145
+msgid "Attachments"
+msgstr ""
+
+#: includes/Admin/Admin.php:150
+msgid ""
+"Select one or more files to attach to the email. Supported file types: png, "
+"jpg, jpeg, gif, webp, pdf, zip."
+msgstr ""
+
+#: includes/Admin/Admin.php:153
+msgid "Selected Files:"
+msgstr ""
+
+#: includes/Admin/Admin.php:177
+msgid "You do not have sufficient permissions to access this page."
+msgstr ""
+
+#: includes/Admin/Admin.php:182
+msgid "Send Emails Settings"
+msgstr ""
+
+#: includes/Admin/Admin.php:183
+msgid "Configure the settings for the Send Emails plugin."
+msgstr ""
+
+#: includes/Admin/Admin.php:207
+msgid "General Settings"
+msgstr ""
+
+#: includes/Admin/Admin.php:215
+msgid "From Name"
+msgstr ""
+
+#: includes/Admin/Admin.php:224
+msgid "From Email"
+msgstr ""
+
+#: includes/Admin/Admin.php:238
+msgid "Configure the Send Emails general settings."
+msgstr ""
+
+#: includes/Admin/Admin.php:251
+msgid ""
+"Enter the from name for the email. This will be displayed as the sender "
+"name."
+msgstr ""
+
+#: includes/Admin/Admin.php:265
+msgid "Enter the from email for the email. This will be used as the sender email."
+msgstr ""
+
+#. Plugin URI of the plugin/theme
+msgid "https://urldev.com/send-emails/"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid ""
+"Send Emails is a powerful and easy-to-use WordPress plugin that helps you "
+"manage email marketing directly from your WordPress dashboard."
+msgstr ""
+
+#. Author of the plugin/theme
+msgid "UrlDev"
+msgstr ""
+
+#. Author URI of the plugin/theme
+msgid "https://urldev.com"
+msgstr ""
