@@ -1,8 +1,8 @@
 === Send Emails - Newsletters, Automation & Email Marketing for WordPress ===
 Contributors: beautifulplugins
 Tags: email, email marketing, newsletter, automation, send emails
-Tested up to: 6.7
-Stable tag: 1.0.2
+Tested up to: 6.8
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,16 @@ The plugin is translation-ready. Contributions for translations are welcome!
 4. Use the "Send Emails" menu to compose, start creating and sending email campaigns!
 5. Cheers, Enjoy the plugin!
 
+== For Developers ==
+Send Emails offers various hooks and filters for developers to extend its functionality.
+
+Below are some of the available hooks and filters:
+* `sendemails_email_to` - Filter the recipient email addresses.
+* `sendemails_email_subject` - Filter the email subject.
+* `sendemails_email_body` - Filter the email body content.
+* `sendemails_email_headers` - Filter the email headers.
+* `sendemails_email_attachments` - Filter the email attachments array.
+
 == Frequently Asked Questions ==
 = How do I use Send Emails? =
 To use Send Emails, install the plugin from the WordPress plugin repository and activate it on your website. Once activated, you can configure the plugin settings and send emails directly from your WordPress admin panel.
@@ -149,6 +159,9 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 2. Plugin Settings Page
 
 == Changelog ==
+= 1.0.3 (19 November 2025) =
+* New: Added filter hook to modify email content before sending.
+
 = 1.0.2 (11 April 2025) =
 * Fix: Few known issues and bugs.
 

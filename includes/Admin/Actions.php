@@ -113,6 +113,13 @@ class Actions {
 			}
 		}
 
+		// Filter to allow modification of email parameters before sending.
+		$to          = apply_filters( 'sendemails_email_to', $to );
+		$subject     = apply_filters( 'sendemails_email_subject', $subject );
+		$message     = apply_filters( 'sendemails_email_body', $message );
+		$headers     = apply_filters( 'sendemails_email_headers', $headers );
+		$attachments = apply_filters( 'sendemails_email_attachments', $attachments );
+
 		// Send email.
 		$result = wp_mail( $to, $subject, $message, $headers, $attachments );
 
@@ -122,7 +129,7 @@ class Actions {
 				// Sanitize the file path.
 				$attachment_path = wp_normalize_path( $attachment_path );
 
-				// Verify the file exists and is within the uploads directory.
+				// Verify the file exists and is within the upload's directory.
 				if ( file_exists( $attachment_path ) &&
 					strpos( $attachment_path, wp_normalize_path( wp_upload_dir()['basedir'] ) ) === 0 ) {
 					wp_delete_file( $attachment_path );
