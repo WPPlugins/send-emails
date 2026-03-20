@@ -1,8 +1,8 @@
 === Send Emails - Newsletters, Automation & Email Marketing for WordPress ===
 Contributors: beautifulplugins
 Tags: email, email marketing, newsletter, automation, send emails
-Tested up to: 6.8
-Stable tag: 1.0.3
+Tested up to: 6.9
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -159,6 +159,11 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 2. Plugin Settings Page
 
 == Changelog ==
+= 1.1.0 (20 March 2026) =
+* New: Added contacts management feature to easily manage email lists and subscribers.
+* Fix: Few minor bugs and performance improvements.
+* Compatibility: Check compatibility with the latest version of WordPress v6.9.
+
 = 1.0.3 (19 November 2025) =
 * New: Added filter hook to modify email content before sending.
 
@@ -172,8 +177,8 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 * Initial release of the plugin.
 
 == Upgrade Notice ==
-= 1.0.0 =
-* Initial release of the plugin. No upgrade is necessary.
+= 1.1.0 =
+* Major update with new features and improvements. Please backup your site before updating.
 
 == License ==
 Send Emails is distributed under the terms of the GNU General Public License v2 (GPLv2). You may use, modify, and distribute this software under the terms of the GPLv2 license. See http://www.gnu.org/licenses/gpl-2.0.html for more details.

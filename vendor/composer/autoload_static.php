@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit66c5064ebe424d4aa5e8b0145e71e0e8
+class ComposerStaticInit14cad4ecd67aa56b5ab27195ca28e8d2
 {
     public static $prefixLengthsPsr4 = array (
         'S' =>
@@ -24,15 +24,18 @@ class ComposerStaticInit66c5064ebe424d4aa5e8b0145e71e0e8
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'SendEmails\\Admin\\Actions' => __DIR__ . '/../..' . '/includes/Admin/Actions.php',
         'SendEmails\\Admin\\Admin' => __DIR__ . '/../..' . '/includes/Admin/Admin.php',
+        'SendEmails\\Admin\\ListTables\\ContactsTable' => __DIR__ . '/../..' . '/includes/Admin/ListTables/ContactsTable.php',
+        'SendEmails\\Admin\\Menu' => __DIR__ . '/../..' . '/includes/Admin/Menu.php',
         'SendEmails\\Plugin' => __DIR__ . '/../..' . '/includes/Plugin.php',
+        'SendEmails\\PostTypes' => __DIR__ . '/../..' . '/includes/PostTypes.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit66c5064ebe424d4aa5e8b0145e71e0e8::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit66c5064ebe424d4aa5e8b0145e71e0e8::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit66c5064ebe424d4aa5e8b0145e71e0e8::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit14cad4ecd67aa56b5ab27195ca28e8d2::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit14cad4ecd67aa56b5ab27195ca28e8d2::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit14cad4ecd67aa56b5ab27195ca28e8d2::$classMap;
 
         }, null, ClassLoader::class);
     }

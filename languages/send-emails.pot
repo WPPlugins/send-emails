@@ -1,14 +1,14 @@
-# Copyright (C) 2025 BeautifulPlugins
+# Copyright (C) 2026 BeautifulPlugins
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Send Emails 1.0.3\n"
+"Project-Id-Version: Send Emails 1.1.0\n"
 "Report-Msgid-Bugs-To: https://beautifulplugins.com/support/\n"
-"POT-Creation-Date: 2025-11-19 02:44:48+00:00\n"
+"POT-Creation-Date: 2026-03-20 10:25:30+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2025-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: en\n"
@@ -24,122 +24,1516 @@ msgstr ""
 "X-Textdomain-Support: yes\n"
 "X-Generator: grunt-wp-i18n 1.0.3\n"
 
-#: includes/Admin/Actions.php:34
+#: includes/Admin/Actions.php:35 includes/Admin/Admin.php:81
 msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: includes/Admin/Actions.php:164
+msgid "You do not have permission to process this action"
+msgstr ""
+
+#: includes/Admin/Actions.php:174
+msgid "The email field is required. Please enter a valid email address."
+msgstr ""
+
+#: includes/Admin/Actions.php:230
+msgid "Contact updated successfully."
+msgstr ""
+
+#: includes/Admin/Actions.php:232
+msgid "Contact added successfully."
 msgstr ""
 
 #. Plugin Name of the plugin/theme
 msgid "Send Emails"
 msgstr ""
 
-#: includes/Admin/Admin.php:58 includes/Admin/Admin.php:59
+#: includes/Admin/Admin.php:106
+#. translators: %s: number of accounts.
+msgid "%s item(s) deleted successfully."
+msgstr ""
+
+#: includes/Admin/Admin.php:127 includes/Admin/Admin.php:128
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/Admin.php:76
+#: includes/Admin/Admin.php:145
 msgid "Compose Email"
 msgstr ""
 
-#: includes/Admin/Admin.php:77
+#: includes/Admin/Admin.php:146
 msgid "Compose and send emails to your users."
 msgstr ""
 
-#: includes/Admin/Admin.php:82
+#: includes/Admin/Admin.php:151
 msgid "Email sent successfully!"
 msgstr ""
 
-#: includes/Admin/Admin.php:84
+#: includes/Admin/Admin.php:153
 msgid "Failed to send email. Please try again."
 msgstr ""
 
-#: includes/Admin/Admin.php:92
+#: includes/Admin/Admin.php:163
 msgid "Subject"
 msgstr ""
 
-#: includes/Admin/Admin.php:96
+#: includes/Admin/Admin.php:167
 msgid "Enter the email subject."
 msgstr ""
 
-#: includes/Admin/Admin.php:101
+#: includes/Admin/Admin.php:172
 msgid "To"
 msgstr ""
 
-#: includes/Admin/Admin.php:105
+#: includes/Admin/Admin.php:176
 msgid ""
 "Enter the receiver email address. Multiple emails can be separated by "
 "commas."
 msgstr ""
 
-#: includes/Admin/Admin.php:110
+#: includes/Admin/Admin.php:181
 msgid "CC"
 msgstr ""
 
-#: includes/Admin/Admin.php:114
+#: includes/Admin/Admin.php:185
 msgid "Enter CC for this email.Multiple emails can be separated by commas."
 msgstr ""
 
-#: includes/Admin/Admin.php:119
+#: includes/Admin/Admin.php:190
 msgid "BCC"
 msgstr ""
 
-#: includes/Admin/Admin.php:123
+#: includes/Admin/Admin.php:194
 msgid "Enter BCC for this email. Multiple emails can be separated by commas."
 msgstr ""
 
-#: includes/Admin/Admin.php:128
+#: includes/Admin/Admin.php:199
 msgid "Message"
 msgstr ""
 
-#: includes/Admin/Admin.php:145
+#: includes/Admin/Admin.php:216
 msgid "Attachments"
 msgstr ""
 
-#: includes/Admin/Admin.php:150
+#: includes/Admin/Admin.php:221
 msgid ""
 "Select one or more files to attach to the email. Supported file types: png, "
 "jpg, jpeg, gif, webp, pdf, zip."
 msgstr ""
 
-#: includes/Admin/Admin.php:153
+#: includes/Admin/Admin.php:224
 msgid "Selected Files:"
 msgstr ""
 
-#: includes/Admin/Admin.php:177
+#: includes/Admin/Admin.php:248
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
-#: includes/Admin/Admin.php:182
+#: includes/Admin/Admin.php:253
 msgid "Send Emails Settings"
 msgstr ""
 
-#: includes/Admin/Admin.php:183
+#: includes/Admin/Admin.php:254
 msgid "Configure the settings for the Send Emails plugin."
 msgstr ""
 
-#: includes/Admin/Admin.php:207
+#: includes/Admin/Admin.php:278
 msgid "General Settings"
 msgstr ""
 
-#: includes/Admin/Admin.php:215
+#: includes/Admin/Admin.php:286
 msgid "From Name"
 msgstr ""
 
-#: includes/Admin/Admin.php:224
+#: includes/Admin/Admin.php:295
 msgid "From Email"
 msgstr ""
 
-#: includes/Admin/Admin.php:238
+#: includes/Admin/Admin.php:309
 msgid "Configure the Send Emails general settings."
 msgstr ""
 
-#: includes/Admin/Admin.php:251
+#: includes/Admin/Admin.php:322
 msgid ""
 "Enter the from name for the email. This will be displayed as the sender "
 "name."
 msgstr ""
 
-#: includes/Admin/Admin.php:265
+#: includes/Admin/Admin.php:336
 msgid "Enter the from email for the email. This will be used as the sender email."
+msgstr ""
+
+#: includes/Admin/ListTables/ContactsTable.php:90 includes/PostTypes.php:44
+msgid "No contacts found."
+msgstr ""
+
+#: includes/Admin/ListTables/ContactsTable.php:103
+msgid "Email"
+msgstr ""
+
+#: includes/Admin/ListTables/ContactsTable.php:104
+msgid "Name"
+msgstr ""
+
+#: includes/Admin/ListTables/ContactsTable.php:105
+msgid "Status"
+msgstr ""
+
+#: includes/Admin/ListTables/ContactsTable.php:106 includes/Admin/Menu.php:103
+#: includes/Admin/views/add-contact.php:143
+#: includes/Admin/views/edit-contact.php:174
+msgid "Tags"
+msgstr ""
+
+#: includes/Admin/ListTables/ContactsTable.php:107
+msgid "Date"
+msgstr ""
+
+#: includes/Admin/ListTables/ContactsTable.php:165
+#. translators: %d: key id.
+msgid "ID: %d"
+msgstr ""
+
+#: includes/Admin/ListTables/ContactsTable.php:166
+msgid "Compose"
+msgstr ""
+
+#: includes/Admin/ListTables/ContactsTable.php:167
+msgid "Edit"
+msgstr ""
+
+#: includes/Admin/ListTables/ContactsTable.php:168
+#: includes/Admin/ListTables/ContactsTable.php:181
+msgid "Delete"
+msgstr ""
+
+#: includes/Admin/Menu.php:36 includes/Admin/Menu.php:37
+#: includes/Admin/views/contacts.php:16
+msgid "Contacts"
+msgstr ""
+
+#: includes/Admin/Menu.php:60
+msgid "Contacts per page"
+msgstr ""
+
+#: includes/Admin/Menu.php:104
+msgid "└ Tags"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:15 includes/PostTypes.php:37
+msgid "Add New Contact"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:17
+#: includes/Admin/views/edit-contact.php:48
+msgid "Configure the contact details and appearance settings for the contact."
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:24
+#: includes/Admin/views/edit-contact.php:55
+msgid "First Name"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:27
+#: includes/Admin/views/edit-contact.php:58
+msgid "John"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:28
+#: includes/Admin/views/edit-contact.php:59
+msgid "Used for personalisation in email campaigns e.g. \"Hi John\"."
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:33
+#: includes/Admin/views/edit-contact.php:64
+msgid "Last Name"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:36
+#: includes/Admin/views/edit-contact.php:67
+msgid "Doe"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:37
+#: includes/Admin/views/edit-contact.php:68
+msgid "Used alongside the first name for full personalisation."
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:42
+#: includes/Admin/views/edit-contact.php:73
+msgid "Contact Email"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:45
+#: includes/Admin/views/edit-contact.php:76
+msgid "e.g. your-email@gmail.com"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:46
+#: includes/Admin/views/edit-contact.php:77
+msgid ""
+"Enter the email address for the contact. This email address will be used as "
+"the \"To\" address when sending emails to this contact."
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:51
+#: includes/Admin/views/edit-contact.php:82
+msgid "Phone Number"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:54
+#: includes/Admin/views/edit-contact.php:85
+msgid "+1 234 567 8900"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:55
+#: includes/Admin/views/edit-contact.php:86
+msgid "Optional. Used for SMS follow-ups or internal reference."
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:60
+#: includes/Admin/views/edit-contact.php:91
+msgid "Company"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:63
+#: includes/Admin/views/edit-contact.php:94
+msgid "Acme Corp"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:64
+#: includes/Admin/views/edit-contact.php:95
+msgid "The company or organisation this contact belongs to."
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:69
+#: includes/Admin/views/edit-contact.php:100
+msgid "Job Title"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:72
+#: includes/Admin/views/edit-contact.php:103
+msgid "Marketing Manager"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:73
+#: includes/Admin/views/edit-contact.php:104
+msgid "Used for audience segmentation and personalisation."
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:78
+#: includes/Admin/views/edit-contact.php:109
+msgid "Website"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:81
+#: includes/Admin/views/edit-contact.php:112
+msgid "https://example.com"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:82
+#: includes/Admin/views/edit-contact.php:113
+msgid "Optional website or social profile URL for this contact."
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:87
+#: includes/Admin/views/edit-contact.php:118
+msgid "Country"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:91
+#: includes/Admin/views/edit-contact.php:122
+msgid "— Select Country —"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:100
+#: includes/Admin/views/edit-contact.php:131
+msgid "Used for geo-targeted campaigns and timezone detection."
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:105
+#: includes/Admin/views/edit-contact.php:136
+msgid "Date of Birth"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:109
+#: includes/Admin/views/edit-contact.php:140
+msgid "Optional. Used to trigger automated birthday email campaigns."
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:114
+#: includes/Admin/views/edit-contact.php:145
+msgid "Subscription Status"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:118
+#: includes/Admin/views/edit-contact.php:149
+msgid "Subscribed"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:119
+#: includes/Admin/views/edit-contact.php:150
+msgid "Unsubscribed"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:120
+#: includes/Admin/views/edit-contact.php:151
+msgid "Pending"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:121
+#: includes/Admin/views/edit-contact.php:152
+msgid "Cleaned (Bounced)"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:123
+#: includes/Admin/views/edit-contact.php:154
+msgid "Controls whether this contact receives campaign emails."
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:128
+#: includes/Admin/views/edit-contact.php:159
+msgid "Contact Source"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:132
+#: includes/Admin/views/edit-contact.php:163
+msgid "— Select Source —"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:133
+#: includes/Admin/views/edit-contact.php:164
+msgid "Manual Entry"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:134
+#: includes/Admin/views/edit-contact.php:165
+msgid "CSV Import"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:135
+#: includes/Admin/views/edit-contact.php:166
+msgid "Signup Form"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:136
+#: includes/Admin/views/edit-contact.php:167
+msgid "API"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:138
+#: includes/Admin/views/edit-contact.php:169
+msgid "How this contact was added. Useful for list hygiene and reporting."
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:174
+#: includes/Admin/views/edit-contact.php:206
+#. translators: 1: Opening tag link, 2: Closing tag link.
+msgid "No tags found. %1$sCreate a tag%2$s first."
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:183
+#: includes/Admin/views/edit-contact.php:215
+msgid "Assign tags to segment this contact into targeted campaigns."
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:188
+#: includes/Admin/views/edit-contact.php:220
+msgid "Notes"
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:191
+#: includes/Admin/views/edit-contact.php:223
+msgid "Internal notes about this contact..."
+msgstr ""
+
+#: includes/Admin/views/add-contact.php:192
+#: includes/Admin/views/edit-contact.php:224
+msgid "Private notes visible only to admins. Never included in emails."
+msgstr ""
+
+#: includes/Admin/views/contacts.php:18
+msgid "Add New"
+msgstr ""
+
+#: includes/Admin/views/contacts.php:25
+msgid "Search"
+msgstr ""
+
+#: includes/Admin/views/edit-contact.php:43 includes/PostTypes.php:39
+msgid "Edit Contact"
+msgstr ""
+
+#: includes/Admin/views/edit-contact.php:45
+msgid "Add Another"
+msgstr ""
+
+#: includes/PostTypes.php:38
+msgid "New Contact"
+msgstr ""
+
+#: includes/PostTypes.php:40
+msgid "View Contact"
+msgstr ""
+
+#: includes/PostTypes.php:41
+msgid "All Contacts"
+msgstr ""
+
+#: includes/PostTypes.php:42
+msgid "Search Contacts"
+msgstr ""
+
+#: includes/PostTypes.php:43
+msgid "Parent Contacts:"
+msgstr ""
+
+#: includes/PostTypes.php:45
+msgid "No contacts found in Trash."
+msgstr ""
+
+#: includes/PostTypes.php:73
+msgid "All Contact Tags"
+msgstr ""
+
+#: includes/PostTypes.php:74
+msgid "Edit Contact Tag"
+msgstr ""
+
+#: includes/PostTypes.php:75
+msgid "View Contact Tag"
+msgstr ""
+
+#: includes/PostTypes.php:76
+msgid "Update Contact Tag"
+msgstr ""
+
+#: includes/PostTypes.php:77
+msgid "Add New Contact Tag"
+msgstr ""
+
+#: includes/PostTypes.php:78
+msgid "New Contact Tag Name"
+msgstr ""
+
+#: includes/PostTypes.php:79
+msgid "Search Contact Tags"
+msgstr ""
+
+#: includes/PostTypes.php:80
+msgid "No contact tags found."
+msgstr ""
+
+#: includes/PostTypes.php:81
+msgid "No contact tags"
+msgstr ""
+
+#: includes/PostTypes.php:82
+msgid "Contact Tags list navigation"
+msgstr ""
+
+#: includes/PostTypes.php:83
+msgid "Contact Tags list"
+msgstr ""
+
+#: includes/PostTypes.php:84
+msgid "&larr; Go to Contact Tags"
+msgstr ""
+
+#: includes/functions.php:78
+msgid "Afghanistan"
+msgstr ""
+
+#: includes/functions.php:79
+msgid "Åland Islands"
+msgstr ""
+
+#: includes/functions.php:80
+msgid "Albania"
+msgstr ""
+
+#: includes/functions.php:81
+msgid "Algeria"
+msgstr ""
+
+#: includes/functions.php:82
+msgid "American Samoa"
+msgstr ""
+
+#: includes/functions.php:83
+msgid "Andorra"
+msgstr ""
+
+#: includes/functions.php:84
+msgid "Angola"
+msgstr ""
+
+#: includes/functions.php:85
+msgid "Anguilla"
+msgstr ""
+
+#: includes/functions.php:86
+msgid "Antarctica"
+msgstr ""
+
+#: includes/functions.php:87
+msgid "Antigua and Barbuda"
+msgstr ""
+
+#: includes/functions.php:88
+msgid "Argentina"
+msgstr ""
+
+#: includes/functions.php:89
+msgid "Armenia"
+msgstr ""
+
+#: includes/functions.php:90
+msgid "Aruba"
+msgstr ""
+
+#: includes/functions.php:91
+msgid "Australia"
+msgstr ""
+
+#: includes/functions.php:92
+msgid "Austria"
+msgstr ""
+
+#: includes/functions.php:93
+msgid "Azerbaijan"
+msgstr ""
+
+#: includes/functions.php:94
+msgid "Bahamas"
+msgstr ""
+
+#: includes/functions.php:95
+msgid "Bahrain"
+msgstr ""
+
+#: includes/functions.php:96
+msgid "Bangladesh"
+msgstr ""
+
+#: includes/functions.php:97
+msgid "Barbados"
+msgstr ""
+
+#: includes/functions.php:98
+msgid "Belarus"
+msgstr ""
+
+#: includes/functions.php:99
+msgid "Belgium"
+msgstr ""
+
+#: includes/functions.php:100
+msgid "Belize"
+msgstr ""
+
+#: includes/functions.php:101
+msgid "Benin"
+msgstr ""
+
+#: includes/functions.php:102
+msgid "Bermuda"
+msgstr ""
+
+#: includes/functions.php:103
+msgid "Bhutan"
+msgstr ""
+
+#: includes/functions.php:104
+msgid "Bolivia"
+msgstr ""
+
+#: includes/functions.php:105
+msgid "Bonaire, Sint Eustatius and Saba"
+msgstr ""
+
+#: includes/functions.php:106
+msgid "Bosnia and Herzegovina"
+msgstr ""
+
+#: includes/functions.php:107
+msgid "Botswana"
+msgstr ""
+
+#: includes/functions.php:108
+msgid "Bouvet Island"
+msgstr ""
+
+#: includes/functions.php:109
+msgid "Brazil"
+msgstr ""
+
+#: includes/functions.php:110
+msgid "British Indian Ocean Territory"
+msgstr ""
+
+#: includes/functions.php:111
+msgid "Brunei"
+msgstr ""
+
+#: includes/functions.php:112
+msgid "Bulgaria"
+msgstr ""
+
+#: includes/functions.php:113
+msgid "Burkina Faso"
+msgstr ""
+
+#: includes/functions.php:114
+msgid "Burundi"
+msgstr ""
+
+#: includes/functions.php:115
+msgid "Cabo Verde"
+msgstr ""
+
+#: includes/functions.php:116
+msgid "Cambodia"
+msgstr ""
+
+#: includes/functions.php:117
+msgid "Cameroon"
+msgstr ""
+
+#: includes/functions.php:118
+msgid "Canada"
+msgstr ""
+
+#: includes/functions.php:119
+msgid "Cayman Islands"
+msgstr ""
+
+#: includes/functions.php:120
+msgid "Central African Republic"
+msgstr ""
+
+#: includes/functions.php:121
+msgid "Chad"
+msgstr ""
+
+#: includes/functions.php:122
+msgid "Chile"
+msgstr ""
+
+#: includes/functions.php:123
+msgid "China"
+msgstr ""
+
+#: includes/functions.php:124
+msgid "Christmas Island"
+msgstr ""
+
+#: includes/functions.php:125
+msgid "Cocos (Keeling) Islands"
+msgstr ""
+
+#: includes/functions.php:126
+msgid "Colombia"
+msgstr ""
+
+#: includes/functions.php:127
+msgid "Comoros"
+msgstr ""
+
+#: includes/functions.php:128
+msgid "Congo"
+msgstr ""
+
+#: includes/functions.php:129
+msgid "Congo (Democratic Republic)"
+msgstr ""
+
+#: includes/functions.php:130
+msgid "Cook Islands"
+msgstr ""
+
+#: includes/functions.php:131
+msgid "Costa Rica"
+msgstr ""
+
+#: includes/functions.php:132
+msgid "Côte d'Ivoire"
+msgstr ""
+
+#: includes/functions.php:133
+msgid "Croatia"
+msgstr ""
+
+#: includes/functions.php:134
+msgid "Cuba"
+msgstr ""
+
+#: includes/functions.php:135
+msgid "Curaçao"
+msgstr ""
+
+#: includes/functions.php:136
+msgid "Cyprus"
+msgstr ""
+
+#: includes/functions.php:137
+msgid "Czechia"
+msgstr ""
+
+#: includes/functions.php:138
+msgid "Denmark"
+msgstr ""
+
+#: includes/functions.php:139
+msgid "Djibouti"
+msgstr ""
+
+#: includes/functions.php:140
+msgid "Dominica"
+msgstr ""
+
+#: includes/functions.php:141
+msgid "Dominican Republic"
+msgstr ""
+
+#: includes/functions.php:142
+msgid "Ecuador"
+msgstr ""
+
+#: includes/functions.php:143
+msgid "Egypt"
+msgstr ""
+
+#: includes/functions.php:144
+msgid "El Salvador"
+msgstr ""
+
+#: includes/functions.php:145
+msgid "Equatorial Guinea"
+msgstr ""
+
+#: includes/functions.php:146
+msgid "Eritrea"
+msgstr ""
+
+#: includes/functions.php:147
+msgid "Estonia"
+msgstr ""
+
+#: includes/functions.php:148
+msgid "Eswatini"
+msgstr ""
+
+#: includes/functions.php:149
+msgid "Ethiopia"
+msgstr ""
+
+#: includes/functions.php:150
+msgid "Falkland Islands"
+msgstr ""
+
+#: includes/functions.php:151
+msgid "Faroe Islands"
+msgstr ""
+
+#: includes/functions.php:152
+msgid "Fiji"
+msgstr ""
+
+#: includes/functions.php:153
+msgid "Finland"
+msgstr ""
+
+#: includes/functions.php:154
+msgid "France"
+msgstr ""
+
+#: includes/functions.php:155
+msgid "French Guiana"
+msgstr ""
+
+#: includes/functions.php:156
+msgid "French Polynesia"
+msgstr ""
+
+#: includes/functions.php:157
+msgid "French Southern Territories"
+msgstr ""
+
+#: includes/functions.php:158
+msgid "Gabon"
+msgstr ""
+
+#: includes/functions.php:159
+msgid "Gambia"
+msgstr ""
+
+#: includes/functions.php:160
+msgid "Georgia"
+msgstr ""
+
+#: includes/functions.php:161
+msgid "Germany"
+msgstr ""
+
+#: includes/functions.php:162
+msgid "Ghana"
+msgstr ""
+
+#: includes/functions.php:163
+msgid "Gibraltar"
+msgstr ""
+
+#: includes/functions.php:164
+msgid "Greece"
+msgstr ""
+
+#: includes/functions.php:165
+msgid "Greenland"
+msgstr ""
+
+#: includes/functions.php:166
+msgid "Grenada"
+msgstr ""
+
+#: includes/functions.php:167
+msgid "Guadeloupe"
+msgstr ""
+
+#: includes/functions.php:168
+msgid "Guam"
+msgstr ""
+
+#: includes/functions.php:169
+msgid "Guatemala"
+msgstr ""
+
+#: includes/functions.php:170
+msgid "Guernsey"
+msgstr ""
+
+#: includes/functions.php:171
+msgid "Guinea"
+msgstr ""
+
+#: includes/functions.php:172
+msgid "Guinea-Bissau"
+msgstr ""
+
+#: includes/functions.php:173
+msgid "Guyana"
+msgstr ""
+
+#: includes/functions.php:174
+msgid "Haiti"
+msgstr ""
+
+#: includes/functions.php:175
+msgid "Heard Island and McDonald Islands"
+msgstr ""
+
+#: includes/functions.php:176
+msgid "Holy See"
+msgstr ""
+
+#: includes/functions.php:177
+msgid "Honduras"
+msgstr ""
+
+#: includes/functions.php:178
+msgid "Hong Kong"
+msgstr ""
+
+#: includes/functions.php:179
+msgid "Hungary"
+msgstr ""
+
+#: includes/functions.php:180
+msgid "Iceland"
+msgstr ""
+
+#: includes/functions.php:181
+msgid "India"
+msgstr ""
+
+#: includes/functions.php:182
+msgid "Indonesia"
+msgstr ""
+
+#: includes/functions.php:183
+msgid "Iran"
+msgstr ""
+
+#: includes/functions.php:184
+msgid "Iraq"
+msgstr ""
+
+#: includes/functions.php:185
+msgid "Ireland"
+msgstr ""
+
+#: includes/functions.php:186
+msgid "Isle of Man"
+msgstr ""
+
+#: includes/functions.php:187
+msgid "Israel"
+msgstr ""
+
+#: includes/functions.php:188
+msgid "Italy"
+msgstr ""
+
+#: includes/functions.php:189
+msgid "Jamaica"
+msgstr ""
+
+#: includes/functions.php:190
+msgid "Japan"
+msgstr ""
+
+#: includes/functions.php:191
+msgid "Jersey"
+msgstr ""
+
+#: includes/functions.php:192
+msgid "Jordan"
+msgstr ""
+
+#: includes/functions.php:193
+msgid "Kazakhstan"
+msgstr ""
+
+#: includes/functions.php:194
+msgid "Kenya"
+msgstr ""
+
+#: includes/functions.php:195
+msgid "Kiribati"
+msgstr ""
+
+#: includes/functions.php:196
+msgid "Korea (Democratic People's Republic)"
+msgstr ""
+
+#: includes/functions.php:197
+msgid "Korea (Republic)"
+msgstr ""
+
+#: includes/functions.php:198
+msgid "Kuwait"
+msgstr ""
+
+#: includes/functions.php:199
+msgid "Kyrgyzstan"
+msgstr ""
+
+#: includes/functions.php:200
+msgid "Lao People's Democratic Republic"
+msgstr ""
+
+#: includes/functions.php:201
+msgid "Latvia"
+msgstr ""
+
+#: includes/functions.php:202
+msgid "Lebanon"
+msgstr ""
+
+#: includes/functions.php:203
+msgid "Lesotho"
+msgstr ""
+
+#: includes/functions.php:204
+msgid "Liberia"
+msgstr ""
+
+#: includes/functions.php:205
+msgid "Libya"
+msgstr ""
+
+#: includes/functions.php:206
+msgid "Liechtenstein"
+msgstr ""
+
+#: includes/functions.php:207
+msgid "Lithuania"
+msgstr ""
+
+#: includes/functions.php:208
+msgid "Luxembourg"
+msgstr ""
+
+#: includes/functions.php:209
+msgid "Macao"
+msgstr ""
+
+#: includes/functions.php:210
+msgid "Madagascar"
+msgstr ""
+
+#: includes/functions.php:211
+msgid "Malawi"
+msgstr ""
+
+#: includes/functions.php:212
+msgid "Malaysia"
+msgstr ""
+
+#: includes/functions.php:213
+msgid "Maldives"
+msgstr ""
+
+#: includes/functions.php:214
+msgid "Mali"
+msgstr ""
+
+#: includes/functions.php:215
+msgid "Malta"
+msgstr ""
+
+#: includes/functions.php:216
+msgid "Marshall Islands"
+msgstr ""
+
+#: includes/functions.php:217
+msgid "Martinique"
+msgstr ""
+
+#: includes/functions.php:218
+msgid "Mauritania"
+msgstr ""
+
+#: includes/functions.php:219
+msgid "Mauritius"
+msgstr ""
+
+#: includes/functions.php:220
+msgid "Mayotte"
+msgstr ""
+
+#: includes/functions.php:221
+msgid "Mexico"
+msgstr ""
+
+#: includes/functions.php:222
+msgid "Micronesia"
+msgstr ""
+
+#: includes/functions.php:223
+msgid "Moldova"
+msgstr ""
+
+#: includes/functions.php:224
+msgid "Monaco"
+msgstr ""
+
+#: includes/functions.php:225
+msgid "Mongolia"
+msgstr ""
+
+#: includes/functions.php:226
+msgid "Montenegro"
+msgstr ""
+
+#: includes/functions.php:227
+msgid "Montserrat"
+msgstr ""
+
+#: includes/functions.php:228
+msgid "Morocco"
+msgstr ""
+
+#: includes/functions.php:229
+msgid "Mozambique"
+msgstr ""
+
+#: includes/functions.php:230
+msgid "Myanmar"
+msgstr ""
+
+#: includes/functions.php:231
+msgid "Namibia"
+msgstr ""
+
+#: includes/functions.php:232
+msgid "Nauru"
+msgstr ""
+
+#: includes/functions.php:233
+msgid "Nepal"
+msgstr ""
+
+#: includes/functions.php:234
+msgid "Netherlands"
+msgstr ""
+
+#: includes/functions.php:235
+msgid "New Caledonia"
+msgstr ""
+
+#: includes/functions.php:236
+msgid "New Zealand"
+msgstr ""
+
+#: includes/functions.php:237
+msgid "Nicaragua"
+msgstr ""
+
+#: includes/functions.php:238
+msgid "Niger"
+msgstr ""
+
+#: includes/functions.php:239
+msgid "Nigeria"
+msgstr ""
+
+#: includes/functions.php:240
+msgid "Niue"
+msgstr ""
+
+#: includes/functions.php:241
+msgid "Norfolk Island"
+msgstr ""
+
+#: includes/functions.php:242
+msgid "North Macedonia"
+msgstr ""
+
+#: includes/functions.php:243
+msgid "Northern Mariana Islands"
+msgstr ""
+
+#: includes/functions.php:244
+msgid "Norway"
+msgstr ""
+
+#: includes/functions.php:245
+msgid "Oman"
+msgstr ""
+
+#: includes/functions.php:246
+msgid "Pakistan"
+msgstr ""
+
+#: includes/functions.php:247
+msgid "Palau"
+msgstr ""
+
+#: includes/functions.php:248
+msgid "Palestine, State of"
+msgstr ""
+
+#: includes/functions.php:249
+msgid "Panama"
+msgstr ""
+
+#: includes/functions.php:250
+msgid "Papua New Guinea"
+msgstr ""
+
+#: includes/functions.php:251
+msgid "Paraguay"
+msgstr ""
+
+#: includes/functions.php:252
+msgid "Peru"
+msgstr ""
+
+#: includes/functions.php:253
+msgid "Philippines"
+msgstr ""
+
+#: includes/functions.php:254
+msgid "Pitcairn"
+msgstr ""
+
+#: includes/functions.php:255
+msgid "Poland"
+msgstr ""
+
+#: includes/functions.php:256
+msgid "Portugal"
+msgstr ""
+
+#: includes/functions.php:257
+msgid "Puerto Rico"
+msgstr ""
+
+#: includes/functions.php:258
+msgid "Qatar"
+msgstr ""
+
+#: includes/functions.php:259
+msgid "Réunion"
+msgstr ""
+
+#: includes/functions.php:260
+msgid "Romania"
+msgstr ""
+
+#: includes/functions.php:261
+msgid "Russian Federation"
+msgstr ""
+
+#: includes/functions.php:262
+msgid "Rwanda"
+msgstr ""
+
+#: includes/functions.php:263
+msgid "Saint Barthélemy"
+msgstr ""
+
+#: includes/functions.php:264
+msgid "Saint Helena, Ascension and Tristan da Cunha"
+msgstr ""
+
+#: includes/functions.php:265
+msgid "Saint Kitts and Nevis"
+msgstr ""
+
+#: includes/functions.php:266
+msgid "Saint Lucia"
+msgstr ""
+
+#: includes/functions.php:267
+msgid "Saint Martin (French part)"
+msgstr ""
+
+#: includes/functions.php:268
+msgid "Saint Pierre and Miquelon"
+msgstr ""
+
+#: includes/functions.php:269
+msgid "Saint Vincent and the Grenadines"
+msgstr ""
+
+#: includes/functions.php:270
+msgid "Samoa"
+msgstr ""
+
+#: includes/functions.php:271
+msgid "San Marino"
+msgstr ""
+
+#: includes/functions.php:272
+msgid "Sao Tome and Principe"
+msgstr ""
+
+#: includes/functions.php:273
+msgid "Saudi Arabia"
+msgstr ""
+
+#: includes/functions.php:274
+msgid "Senegal"
+msgstr ""
+
+#: includes/functions.php:275
+msgid "Serbia"
+msgstr ""
+
+#: includes/functions.php:276
+msgid "Seychelles"
+msgstr ""
+
+#: includes/functions.php:277
+msgid "Sierra Leone"
+msgstr ""
+
+#: includes/functions.php:278
+msgid "Singapore"
+msgstr ""
+
+#: includes/functions.php:279
+msgid "Sint Maarten (Dutch part)"
+msgstr ""
+
+#: includes/functions.php:280
+msgid "Slovakia"
+msgstr ""
+
+#: includes/functions.php:281
+msgid "Slovenia"
+msgstr ""
+
+#: includes/functions.php:282
+msgid "Solomon Islands"
+msgstr ""
+
+#: includes/functions.php:283
+msgid "Somalia"
+msgstr ""
+
+#: includes/functions.php:284
+msgid "South Africa"
+msgstr ""
+
+#: includes/functions.php:285
+msgid "South Georgia and the South Sandwich Islands"
+msgstr ""
+
+#: includes/functions.php:286
+msgid "South Sudan"
+msgstr ""
+
+#: includes/functions.php:287
+msgid "Spain"
+msgstr ""
+
+#: includes/functions.php:288
+msgid "Sri Lanka"
+msgstr ""
+
+#: includes/functions.php:289
+msgid "Sudan"
+msgstr ""
+
+#: includes/functions.php:290
+msgid "Suriname"
+msgstr ""
+
+#: includes/functions.php:291
+msgid "Svalbard and Jan Mayen"
+msgstr ""
+
+#: includes/functions.php:292
+msgid "Sweden"
+msgstr ""
+
+#: includes/functions.php:293
+msgid "Switzerland"
+msgstr ""
+
+#: includes/functions.php:294
+msgid "Syrian Arab Republic"
+msgstr ""
+
+#: includes/functions.php:295
+msgid "Taiwan"
+msgstr ""
+
+#: includes/functions.php:296
+msgid "Tajikistan"
+msgstr ""
+
+#: includes/functions.php:297
+msgid "Tanzania"
+msgstr ""
+
+#: includes/functions.php:298
+msgid "Thailand"
+msgstr ""
+
+#: includes/functions.php:299
+msgid "Timor-Leste"
+msgstr ""
+
+#: includes/functions.php:300
+msgid "Togo"
+msgstr ""
+
+#: includes/functions.php:301
+msgid "Tokelau"
+msgstr ""
+
+#: includes/functions.php:302
+msgid "Tonga"
+msgstr ""
+
+#: includes/functions.php:303
+msgid "Trinidad and Tobago"
+msgstr ""
+
+#: includes/functions.php:304
+msgid "Tunisia"
+msgstr ""
+
+#: includes/functions.php:305
+msgid "Turkey"
+msgstr ""
+
+#: includes/functions.php:306
+msgid "Turkmenistan"
+msgstr ""
+
+#: includes/functions.php:307
+msgid "Turks and Caicos Islands"
+msgstr ""
+
+#: includes/functions.php:308
+msgid "Tuvalu"
+msgstr ""
+
+#: includes/functions.php:309
+msgid "Uganda"
+msgstr ""
+
+#: includes/functions.php:310
+msgid "Ukraine"
+msgstr ""
+
+#: includes/functions.php:311
+msgid "United Arab Emirates"
+msgstr ""
+
+#: includes/functions.php:312
+msgid "United Kingdom"
+msgstr ""
+
+#: includes/functions.php:313
+msgid "United States"
+msgstr ""
+
+#: includes/functions.php:314
+msgid "United States Minor Outlying Islands"
+msgstr ""
+
+#: includes/functions.php:315
+msgid "Uruguay"
+msgstr ""
+
+#: includes/functions.php:316
+msgid "Uzbekistan"
+msgstr ""
+
+#: includes/functions.php:317
+msgid "Vanuatu"
+msgstr ""
+
+#: includes/functions.php:318
+msgid "Venezuela"
+msgstr ""
+
+#: includes/functions.php:319
+msgid "Vietnam"
+msgstr ""
+
+#: includes/functions.php:320
+msgid "Virgin Islands (British)"
+msgstr ""
+
+#: includes/functions.php:321
+msgid "Virgin Islands (U.S.)"
+msgstr ""
+
+#: includes/functions.php:322
+msgid "Wallis and Futuna"
+msgstr ""
+
+#: includes/functions.php:323
+msgid "Western Sahara"
+msgstr ""
+
+#: includes/functions.php:324
+msgid "Yemen"
+msgstr ""
+
+#: includes/functions.php:325
+msgid "Zambia"
+msgstr ""
+
+#: includes/functions.php:326
+msgid "Zimbabwe"
 msgstr ""
 
 #. Plugin URI of the plugin/theme
@@ -158,4 +1552,44 @@ msgstr ""
 
 #. Author URI of the plugin/theme
 msgid "https://beautifulplugins.com"
+msgstr ""
+
+#: includes/PostTypes.php:32
+msgctxt "post type general name"
+msgid "Contacts"
+msgstr ""
+
+#: includes/PostTypes.php:33
+msgctxt "post type singular name"
+msgid "Contact"
+msgstr ""
+
+#: includes/PostTypes.php:34
+msgctxt "admin menu"
+msgid "Contacts"
+msgstr ""
+
+#: includes/PostTypes.php:72
+msgctxt "admin menu"
+msgid "Contact Tags"
+msgstr ""
+
+#: includes/PostTypes.php:35
+msgctxt "add new on admin bar"
+msgid "Contact"
+msgstr ""
+
+#: includes/PostTypes.php:36
+msgctxt "contact"
+msgid "Add New"
+msgstr ""
+
+#: includes/PostTypes.php:70
+msgctxt "taxonomy general name"
+msgid "Contact Tags"
+msgstr ""
+
+#: includes/PostTypes.php:71
+msgctxt "taxonomy singular name"
+msgid "Contact Tag"
 msgstr ""

@@ -19,6 +19,7 @@ class Actions {
 	 */
 	public function __construct() {
 		add_action( 'admin_post_sendemails_send_emails', array( __CLASS__, 'handle_send_emails' ) );
+		add_action( 'admin_post_sende_update_contact', array( __CLASS__, 'update_contact' ) );
 	}
 
 	/**
@@ -56,8 +57,8 @@ class Actions {
 		}
 
 		// Get "From" details from settings.
-		$from_name  = sendemails_get_settings( 'from_name' );
-		$from_email = sendemails_get_settings( 'from_email' );
+		$from_name  = sende_get_settings( 'from_name' );
+		$from_email = sende_get_settings( 'from_email' );
 
 		// Set up email headers.
 		$headers   = array();
@@ -143,6 +144,97 @@ class Actions {
 				'message' => $result ? 'success' : 'error',
 			),
 			$referer
+		);
+
+		wp_safe_redirect( $referer );
+		exit;
+	}
+
+	/**
+	 * Update or create a new contact.
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
+	public static function update_contact() {
+		check_admin_referer( 'sende_update_contact' );
+		$referer = wp_get_referer();
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			send_emails()->flash_notice( __( 'You do not have permission to process this action', 'send-emails' ), 'error' );
+			wp_safe_redirect( $referer );
+			exit;
+		}
+
+		$contact_id = isset( $_POST['contact_id'] ) ? absint( wp_unslash( $_POST['contact_id'] ) ) : 0;
+		$email      = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+		$notes      = isset( $_POST['notes'] ) ? sanitize_textarea_field( wp_unslash( $_POST['notes'] ) ) : '';
+
+		if ( empty( $email ) ) {
+			send_emails()->flash_notice( __( 'The email field is required. Please enter a valid email address.', 'send-emails' ), 'error' );
+			wp_safe_redirect( $referer );
+			exit;
+		}
+
+		// Create or Update contact.
+		$post_args = array(
+			'post_type'    => 'sende_contact',
+			'post_title'   => wp_strip_all_tags( $email ),
+			'post_name'    => sanitize_title( $email ),
+			'post_content' => wp_kses_post( $notes ),
+			'post_status'  => 'publish',
+		);
+
+		if ( $contact_id ) {
+			$post_args['ID'] = $contact_id;
+		}
+
+		// Create or update the contact post.
+		$post = wp_insert_post( $post_args );
+
+		if ( is_wp_error( $post ) ) {
+			send_emails()->flash_notice( $post->get_error_message(), 'error' );
+			wp_safe_redirect( $referer );
+			exit;
+		}
+
+		// Save meta fields.
+		$first_name          = isset( $_POST['first_name'] ) ? sanitize_text_field( wp_unslash( $_POST['first_name'] ) ) : '';
+		$last_name           = isset( $_POST['last_name'] ) ? sanitize_text_field( wp_unslash( $_POST['last_name'] ) ) : '';
+		$phone               = isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '';
+		$company             = isset( $_POST['company'] ) ? sanitize_text_field( wp_unslash( $_POST['company'] ) ) : '';
+		$job_title           = isset( $_POST['job_title'] ) ? sanitize_text_field( wp_unslash( $_POST['job_title'] ) ) : '';
+		$website             = isset( $_POST['website'] ) ? esc_url_raw( wp_unslash( $_POST['website'] ) ) : '';
+		$country             = isset( $_POST['country'] ) ? sanitize_text_field( wp_unslash( $_POST['country'] ) ) : '';
+		$date_of_birth       = isset( $_POST['date_of_birth'] ) ? sanitize_text_field( wp_unslash( $_POST['date_of_birth'] ) ) : '';
+		$subscription_status = isset( $_POST['subscription_status'] ) ? sanitize_text_field( wp_unslash( $_POST['subscription_status'] ) ) : 'subscribed';
+		$source              = isset( $_POST['source'] ) ? sanitize_text_field( wp_unslash( $_POST['source'] ) ) : '';
+		$contact_tags        = isset( $_POST['contact_tags'] ) ? array_map( 'absint', $_POST['contact_tags'] ) : array();
+
+		update_post_meta( $post, '_sende_first_name', $first_name );
+		update_post_meta( $post, '_sende_last_name', $last_name );
+		update_post_meta( $post, '_sende_phone', $phone );
+		update_post_meta( $post, '_sende_company', $company );
+		update_post_meta( $post, '_sende_job_title', $job_title );
+		update_post_meta( $post, '_sende_website', $website );
+		update_post_meta( $post, '_sende_country', $country );
+		update_post_meta( $post, '_sende_date_of_birth', $date_of_birth );
+		update_post_meta( $post, '_sende_subscription_status', $subscription_status );
+		update_post_meta( $post, '_sende_source', $source );
+
+		// Save taxonomy tags.
+		wp_set_post_terms( $post, $contact_tags, 'sende_contact_tag' );
+
+		// Flash success message and redirect.
+		if ( $contact_id ) {
+			send_emails()->flash_notice( __( 'Contact updated successfully.', 'send-emails' ) );
+		} else {
+			send_emails()->flash_notice( __( 'Contact added successfully.', 'send-emails' ) );
+		}
+
+		$referer = add_query_arg(
+			array( 'edit' => absint( $post ) ),
+			remove_query_arg( 'add', $referer )
 		);
 
 		wp_safe_redirect( $referer );

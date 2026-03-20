@@ -6,14 +6,12 @@
   "license": "GPL-2.0-or-later",
   "prefer-stable": true,
   "minimum-stability": "dev",
-  "repositories": [],
-  "require-dev": {},
   "require": {
     "php": ">=7.4"
   },
   "autoload": {
     "psr-4": {
-      "SendEmails\\": [ "includes/" ]
+      "SendEmails\\": ["includes/"]
     }
   },
   "config": {
@@ -31,6 +29,5 @@
     "post-update-cmd": [
       "composer dump-autoload"
     ]
-  },
-  "extra": {}
+  }
 }

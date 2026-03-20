@@ -224,9 +224,12 @@ class Plugin {
 	 * @return void
 	 */
 	public function init() {
+		new PostTypes();
+
 		// Load the admin classes if it's an admin area.
 		if ( is_admin() ) {
 			new Admin\Admin();
+			new Admin\Menu();
 			new Admin\Actions();
 		}
 	}

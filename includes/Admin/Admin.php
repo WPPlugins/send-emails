@@ -2,6 +2,8 @@
 
 namespace SendEmails\Admin;
 
+use SendEmails\Admin\ListTables\ContactsTable;
+
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
 /**
@@ -11,21 +13,17 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
  * @package SendEmails/Admin
  */
 class Admin {
+
 	/**
 	 * Constructor.
 	 */
 	public function __construct() {
-		// Add menu page.
 		add_action( 'admin_menu', array( $this, 'add_menu' ) );
-
-		// Create admin settings page under the primary menu.
-		add_action( 'admin_menu', array( $this, 'add_settings_page' ) );
-
-		// Register settings.
+		add_filter( 'set-screen-option', array( $this, 'screen_option' ), 10, 3 );
+		add_action( 'load-send-emails_page_sende-contacts', array( $this, 'handle_list_table_actions' ) );
+		add_action( 'admin_menu', array( $this, 'add_settings_page' ), 99 );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
-
-		// Add admin scripts.
-		add_action( 'admin_enqueue_scripts', array( $this, 'admin_scripts' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 	}
 
 	/**
@@ -44,6 +42,77 @@ class Admin {
 			'dashicons-email-alt',
 			30
 		);
+	}
+
+	/**
+	 * Set screen option.
+	 *
+	 * @param mixed  $status Screen option value. Default false.
+	 * @param string $option Option name.
+	 * @param mixed  $value New option value.
+	 *
+	 * @since 1.0.0
+	 * @return mixed
+	 */
+	public function screen_option( $status, $option, $value ) {
+		$options = apply_filters(
+			'sende_set_screen_options',
+			array(
+				'sende_contacts_per_page',
+			)
+		);
+
+		if ( in_array( $option, $options, true ) ) {
+			return $value;
+		}
+
+		return $status;
+	}
+
+	/**
+	 * Handle list table actions.
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
+	public function handle_list_table_actions() {
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			send_emails()->flash_notice( esc_html__( 'You do not have permission to perform this action.', 'send-emails' ), 'error' );
+			$redirect_url = remove_query_arg( array( 'action', 'action2', 'ids', '_wpnonce', '_wp_http_referer' ) );
+			wp_safe_redirect( $redirect_url );
+			exit;
+		}
+
+		$list_table = new ContactsTable();
+		$list_table->process_bulk_action();
+
+		if ( 'delete' === $list_table->current_action() ) {
+			check_admin_referer( 'bulk-contacts' );
+
+			$ids       = isset( $_GET['ids'] ) ? map_deep( wp_unslash( $_GET['ids'] ), 'intval' ) : array();
+			$ids       = wp_parse_id_list( $ids );
+			$performed = 0;
+
+			foreach ( $ids as $id ) {
+				$contact = sende_get_contact( $id );
+				if ( $contact && wp_delete_post( $contact->ID, true ) ) {
+					++$performed;
+				}
+			}
+
+			if ( ! empty( $performed ) ) {
+				// translators: %s: number of accounts.
+				send_emails()->flash_notice( sprintf( esc_html__( '%s item(s) deleted successfully.', 'send-emails' ), number_format_i18n( $performed ) ) );
+			}
+
+			if ( ! headers_sent() ) {
+				// Redirect to avoid resubmission.
+				$redirect_url = remove_query_arg( array( 'action', 'action2', 'ids', '_wpnonce', '_wp_http_referer' ) );
+				wp_safe_redirect( $redirect_url );
+				exit;
+			}
+		}
 	}
 
 	/**
@@ -83,6 +152,8 @@ class Admin {
 			} elseif ( isset( $_GET['message'] ) && 'error' === $_GET['message'] ) {
 				echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'Failed to send email. Please try again.', 'send-emails' ) . '</p></div>';
 			}
+
+			$recipient_email = isset( $_GET['recipient_email'] ) ? sanitize_email( wp_unslash( $_GET['recipient_email'] ) ) : '';
 			?>
 
 			<form id="send-emails-form" method="POST" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -101,7 +172,7 @@ class Admin {
 							<label for="email_to"><?php esc_html_e( 'To', 'send-emails' ); ?> <span class="required">*</span></label>
 						</th>
 						<td>
-							<input type="text" id="email_to" name="email_to" class="regular-text" required />
+							<input type="text" id="email_to" name="email_to" class="regular-text" value="<?php echo esc_attr( $recipient_email ); ?>" required />
 							<p class="description"><?php esc_html_e( 'Enter the receiver email address. Multiple emails can be separated by commas.', 'send-emails' ); ?></p>
 						</td>
 					</tr>
@@ -245,7 +316,7 @@ class Admin {
 	 * @return void
 	 */
 	public function from_name() {
-		$from_name = sendemails_get_settings( 'from_name' );
+		$from_name = sende_get_settings( 'from_name' );
 		?>
 		<input type="text" name="sendemails_settings[from_name]" id="sendemails_settings[from_name]" value="<?php echo esc_attr( $from_name ); ?>" class="regular-text" />
 		<p class="description"><?php esc_html_e( 'Enter the from name for the email. This will be displayed as the sender name.', 'send-emails' ); ?></p>
@@ -259,7 +330,7 @@ class Admin {
 	 * @return void
 	 */
 	public function from_email() {
-		$from_email = sendemails_get_settings( 'from_email' );
+		$from_email = sende_get_settings( 'from_email' );
 		?>
 		<input type="email" name="sendemails_settings[from_email]" id="sendemails_settings[from_email]" value="<?php echo esc_attr( $from_email ); ?>" class="regular-text" />
 		<p class="description"><?php esc_html_e( 'Enter the from email for the email. This will be used as the sender email.', 'send-emails' ); ?></p>
@@ -280,20 +351,32 @@ class Admin {
 		// Sanitize the progress bar color.
 		$sanitized_settings['from_name'] = isset( $settings['from_name'] ) ? sanitize_text_field( $settings['from_name'] ) : '';
 
-		// Sanitize the from email.
+		// Sanitize the form email.
 		$sanitized_settings['from_email'] = isset( $settings['from_email'] ) ? sanitize_email( $settings['from_email'] ) : '';
 
 		return $sanitized_settings;
 	}
 
 	/**
-	 * Admin scripts.
+	 * Enqueue admin scripts and styles.
+	 *
+	 * @param string $hook The current admin page hook.
 	 *
 	 * @since 1.0.0
 	 * @return void
 	 */
-	public function admin_scripts() {
-		wp_enqueue_style( 'sendemails-admin', SENDEMAILS_URL . 'assets/css/admin.css', array(), SENDEMAILS_VERSION );
-		wp_enqueue_script( 'sendemails-admin', SENDEMAILS_URL . 'assets/js/admin.js', array( 'jquery' ), SENDEMAILS_VERSION, true );
+	public function enqueue_scripts( $hook ) {
+		$screen_ids = array(
+			'toplevel_page_send-emails',
+			'send-emails_page_sende-contacts',
+			'send-emails_page_send-emails-settings',
+		);
+
+		if ( ! in_array( $hook, $screen_ids, true ) ) {
+			return;
+		}
+
+		wp_enqueue_style( 'sende-admin', SENDEMAILS_URL . 'assets/css/admin.css', array(), SENDEMAILS_VERSION );
+		wp_enqueue_script( 'sende-admin', SENDEMAILS_URL . 'assets/js/admin.js', array( 'jquery' ), SENDEMAILS_VERSION, true );
 	}
 }

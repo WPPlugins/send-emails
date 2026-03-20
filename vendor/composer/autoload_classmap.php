@@ -9,5 +9,8 @@ return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
     'SendEmails\\Admin\\Actions' => $baseDir . '/includes/Admin/Actions.php',
     'SendEmails\\Admin\\Admin' => $baseDir . '/includes/Admin/Admin.php',
+    'SendEmails\\Admin\\ListTables\\ContactsTable' => $baseDir . '/includes/Admin/ListTables/ContactsTable.php',
+    'SendEmails\\Admin\\Menu' => $baseDir . '/includes/Admin/Menu.php',
     'SendEmails\\Plugin' => $baseDir . '/includes/Plugin.php',
+    'SendEmails\\PostTypes' => $baseDir . '/includes/PostTypes.php',
 );
