@@ -2,7 +2,7 @@
 Contributors: beautifulplugins
 Tags: email, email marketing, newsletter, automation, send emails
 Tested up to: 6.9
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -159,6 +159,9 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 2. Plugin Settings Page
 
 == Changelog ==
+= 1.1.1 (9 April 2026) =
+* Fix: Few known issues.
+
 = 1.1.0 (20 March 2026) =
 * New: Added contacts management feature to easily manage email lists and subscribers.
 * Fix: Few minor bugs and performance improvements.
