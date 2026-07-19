@@ -2,12 +2,13 @@
 
 namespace SendEmails\Admin;
 
-use SendEmails\Admin\ListTables\ContactsTable;
-
 defined( 'ABSPATH' ) || exit;
 
 /**
  * Class Menu
+ *
+ * Registers the Compose, Contacts, Tags and Logs submenu pages, all
+ * rendered by the React admin app. (Dashboard and Settings live in Admin.)
  *
  * @since 1.0.0
  * @package SendEmails\Admin
@@ -18,51 +19,98 @@ class Menu {
 	 * Constructor
 	 */
 	public function __construct() {
-		add_action( 'admin_menu', array( $this, 'add_contacts_menu' ) );
-		add_action( 'admin_menu', array( $this, 'add_tags_menu' ) );
-		add_filter( 'parent_file', array( $this, 'fix_taxonomy_highlight' ) );
-		add_filter( 'submenu_file', array( $this, 'fix_taxonomy_submenu_file' ) );
+		add_action( 'admin_menu', array( $this, 'register_menus' ) );
 	}
 
 	/**
-	 * Add contacts menu.
+	 * Register the submenu pages in display order.
 	 *
-	 * @since 1.0.0
+	 * @since 2.1.0
 	 * @return void
 	 */
-	public function add_contacts_menu() {
-		$load = add_submenu_page(
+	public function register_menus() {
+		add_submenu_page(
+			'send-emails',
+			__( 'Compose', 'send-emails' ),
+			__( 'Compose', 'send-emails' ),
+			sende_get_capability(),
+			'sende-compose',
+			array( $this, 'compose_page' )
+		);
+
+		add_submenu_page(
+			'send-emails',
+			__( 'Campaigns', 'send-emails' ),
+			__( 'Campaigns', 'send-emails' ),
+			sende_get_capability(),
+			'sende-campaigns',
+			array( $this, 'campaigns_page' )
+		);
+
+		add_submenu_page(
 			'send-emails',
 			__( 'Contacts', 'send-emails' ),
 			__( 'Contacts', 'send-emails' ),
-			'manage_options',
+			sende_get_capability(),
 			'sende-contacts',
-			array( $this, 'contacts_page' ),
+			array( $this, 'contacts_page' )
 		);
 
-		// Load screen options.
-		add_action( 'load-' . $load, array( __CLASS__, 'load_pages' ) );
+		add_submenu_page(
+			'send-emails',
+			__( 'Tags', 'send-emails' ),
+			__( '└ Tags', 'send-emails' ),
+			sende_get_capability(),
+			'sende-tags',
+			array( $this, 'tags_page' )
+		);
+
+		add_submenu_page(
+			'send-emails',
+			__( 'Automations', 'send-emails' ),
+			__( 'Automations', 'send-emails' ),
+			sende_get_capability(),
+			'sende-automations',
+			array( $this, 'automations_page' )
+		);
+
+		add_submenu_page(
+			'send-emails',
+			__( 'Logs', 'send-emails' ),
+			__( 'Logs', 'send-emails' ),
+			sende_get_capability(),
+			'sende-logs',
+			array( $this, 'logs_page' )
+		);
+
+		add_submenu_page(
+			'send-emails',
+			__( 'Integrations', 'send-emails' ),
+			__( 'Integrations', 'send-emails' ),
+			sende_get_capability(),
+			'sende-integrations',
+			array( $this, 'integrations_page' )
+		);
 	}
 
 	/**
-	 * Load pages & set screen options.
+	 * Render compose page.
 	 *
-	 * @since 1.0.0
+	 * @since 2.1.0
 	 * @return void
 	 */
-	public static function load_pages() {
-		$screen = get_current_screen();
+	public function compose_page() {
+		Admin::render_app( 'compose' );
+	}
 
-		if ( 'send-emails_page_sende-contacts' === $screen->id ) {
-			add_screen_option(
-				'per_page',
-				array(
-					'label'   => __( 'Contacts per page', 'send-emails' ),
-					'default' => 20,
-					'option'  => 'sende_contacts_per_page',
-				)
-			);
-		}
+	/**
+	 * Render campaigns page.
+	 *
+	 * @since 2.2.0
+	 * @return void
+	 */
+	public function campaigns_page() {
+		Admin::render_app( 'campaigns' );
 	}
 
 	/**
@@ -72,92 +120,46 @@ class Menu {
 	 * @return void
 	 */
 	public function contacts_page() {
-		$edit    = self::is_edit_screen();
-		$contact = ! empty( $edit ) ? sende_get_contact( $edit ) : '';
-
-		if ( ! empty( $edit ) && empty( $contact ) ) {
-			wp_safe_redirect( remove_query_arg( 'edit' ) );
-			exit();
-		}
-
-		if ( self::is_add_screen() ) {
-			include __DIR__ . '/views/add-contact.php';
-		} elseif ( $edit ) {
-			include __DIR__ . '/views/edit-contact.php';
-		} else {
-			$list_table = new ContactsTable();
-			$list_table->prepare_items();
-			include __DIR__ . '/views/contacts.php';
-		}
+		Admin::render_app( 'contacts' );
 	}
 
 	/**
-	 * Add tags submenu
+	 * Render tags page.
 	 *
 	 * @since 1.0.0
 	 * @return void
 	 */
-	public function add_tags_menu() {
-		add_submenu_page(
-			'send-emails',
-			__( 'Tags', 'send-emails' ),
-			__( '└ Tags', 'send-emails' ),
-			'manage_options',
-			'edit-tags.php?taxonomy=sende_contact_tag&post_type=sende_contact',
-		);
+	public function tags_page() {
+		Admin::render_app( 'tags' );
 	}
 
 	/**
-	 * Fix the submenu highlight for custom taxonomy pages.
+	 * Render automations page.
 	 *
-	 * @param string $parent_file The parent menu slug.
-	 *
-	 * @return mixed|string
+	 * @since 2.4.0
+	 * @return void
 	 */
-	public function fix_taxonomy_highlight( $parent_file ) {
-		global $current_screen;
-
-		if ( 'sende_contact_tag' === $current_screen->taxonomy ) {
-			$parent_file = 'send-emails';
-		}
-
-		return $parent_file;
+	public function automations_page() {
+		Admin::render_app( 'automations' );
 	}
 
 	/**
-	 * Fix the submenu file for custom taxonomy pages.
+	 * Render email logs page.
 	 *
-	 * @param string $submenu_file The submenu slug.
-	 *
-	 * @return mixed|string
+	 * @since 2.1.0
+	 * @return void
 	 */
-	public function fix_taxonomy_submenu_file( $submenu_file ) {
-		global $current_screen;
-
-		if ( 'sende_contact_tag' === $current_screen->taxonomy ) {
-			$submenu_file = 'edit-tags.php?taxonomy=sende_contact_tag&post_type=sende_contact';
-		}
-
-		return $submenu_file;
+	public function logs_page() {
+		Admin::render_app( 'logs' );
 	}
 
 	/**
-	 * Check whether current page is add screen or not.
+	 * Render integrations page.
 	 *
-	 * @since 1.0.0
-	 * @return bool True if add screen, false otherwise.
+	 * @since 2.3.0
+	 * @return void
 	 */
-	public static function is_add_screen() {
-		return filter_input( INPUT_GET, 'add' ) !== null;
-	}
-
-	/**
-	 * Check whether current page is edit screen or not.
-	 *
-	 * @since 1.0.0
-	 * @return false|int The ID if edit screen, false otherwise.
-	 */
-	public static function is_edit_screen() {
-		return filter_input( INPUT_GET, 'edit', FILTER_VALIDATE_INT );
+	public function integrations_page() {
+		Admin::render_app( 'integrations' );
 	}
 }

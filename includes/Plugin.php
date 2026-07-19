@@ -129,6 +129,10 @@ class Plugin {
 		add_action( 'init', array( $this, 'load_textdomain' ) );
 		add_action( 'admin_notices', array( $this, 'display_flash_notices' ), 12 );
 		add_action( 'init', array( $this, 'init' ), 0 );
+		add_action( 'rest_api_init', array( $this, 'register_rest_controllers' ) );
+
+		// Register custom tables with $wpdb as early as possible.
+		Installer::register_tables();
 	}
 
 	/**
@@ -141,14 +145,18 @@ class Plugin {
 	public function activate() {
 		update_option( 'sendemails_version', SENDEMAILS_VERSION );
 
-		// Default settings.
-		$from_email       = 'email@' . wp_parse_url( get_site_url(), PHP_URL_HOST );
-		$default_settings = array(
-			'from_name'  => get_bloginfo( 'name' ),
-			'from_email' => $from_email,
-		);
-		// Update the default settings.
-		update_option( 'sendemails_settings', $default_settings );
+		// Default settings (only when not set yet, so re-activation keeps user values).
+		if ( ! get_option( 'sendemails_settings' ) ) {
+			$from_email       = 'email@' . wp_parse_url( get_site_url(), PHP_URL_HOST );
+			$default_settings = array(
+				'from_name'  => get_bloginfo( 'name' ),
+				'from_email' => $from_email,
+			);
+			update_option( 'sendemails_settings', $default_settings );
+		}
+
+		// Create/upgrade custom tables and queue the v1.x migration.
+		Installer::install();
 	}
 
 	/**
@@ -224,7 +232,12 @@ class Plugin {
 	 * @return void
 	 */
 	public function init() {
+		// CPT registration is kept for one release so the v1.x migration can read from it.
 		new PostTypes();
+		new Installer();
+		new Emails\Queue();
+		new Automations\Engine();
+		Integrations\Integrations::instance();
 
 		// Load the admin classes if it's an admin area.
 		if ( is_admin() ) {
@@ -232,5 +245,65 @@ class Plugin {
 			new Admin\Menu();
 			new Admin\Actions();
 		}
+
+		/**
+		 * Fires after the plugin is initialized.
+		 *
+		 * Extension point for add-ons (e.g. Send Emails Pro) to bootstrap
+		 * once the free plugin is fully loaded.
+		 *
+		 * @param Plugin $plugin The plugin instance.
+		 *
+		 * @since 2.0.0
+		 */
+		do_action( 'send_emails_init', $this );
+	}
+
+	/**
+	 * Register the REST API controllers.
+	 *
+	 * @since 2.0.0
+	 * @return void
+	 */
+	public function register_rest_controllers() {
+		/**
+		 * Filter the REST controllers registered by the plugin.
+		 *
+		 * Extension point for add-ons to register their own sende/v1
+		 * controllers.
+		 *
+		 * @param array $controllers List of controller class names.
+		 *
+		 * @since 2.0.0
+		 */
+		$controllers = apply_filters(
+			'sende_rest_controllers',
+			array(
+				API\Contacts::class,
+				API\Tags::class,
+				API\Settings::class,
+				API\Emails::class,
+				API\Campaigns::class,
+				API\Automations::class,
+				API\Integrations::class,
+				API\Tracking::class,
+			)
+		);
+
+		foreach ( $controllers as $controller ) {
+			if ( class_exists( $controller ) ) {
+				( new $controller() )->register_routes();
+			}
+		}
+	}
+
+	/**
+	 * Get the plugin version.
+	 *
+	 * @since 2.0.0
+	 * @return string
+	 */
+	public function get_version() {
+		return $this->version;
 	}
 }

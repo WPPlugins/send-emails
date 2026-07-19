@@ -327,3 +327,98 @@ function sende_get_countries() {
 		)
 	);
 }
+
+/**
+ * Get the capability required to manage the plugin.
+ *
+ * Filterable so the Pro add-on can grant access to marketing roles
+ * without manage_options.
+ *
+ * @since 2.0.0
+ * @return string
+ */
+function sende_get_capability() {
+	return apply_filters( 'sende_manager_capability', 'manage_options' );
+}
+
+/**
+ * Record a purchase on a contact: aggregate meta, revenue attribution and
+ * the trigger context.
+ *
+ * Shared by the WooCommerce and EDD integrations. Aggregates live in
+ * sende_contactmeta: _sende_orders_count, _sende_total_spent,
+ * _sende_last_order_date, _sende_product_ids.
+ *
+ * @param SendEmails\Models\Contact $contact The contact.
+ * @param float                     $total Order/payment total.
+ * @param int[]                     $product_ids Purchased product IDs.
+ * @param string                    $source "woocommerce" or "edd".
+ *
+ * @since 2.5.0
+ * @return array Purchase context { source, total, product_ids, first }.
+ */
+function sende_record_purchase( $contact, $total, $product_ids, $source ) {
+	$count = (int) $contact->get_meta( '_sende_orders_count' );
+	$first = 0 === $count;
+
+	$contact->update_meta( '_sende_orders_count', $count + 1 );
+	$contact->update_meta( '_sende_total_spent', round( (float) $contact->get_meta( '_sende_total_spent' ) + $total, 2 ) );
+	$contact->update_meta( '_sende_last_order_date', current_time( 'mysql' ) );
+
+	$known = array_map( 'intval', (array) $contact->get_meta( '_sende_product_ids' ) );
+	$contact->update_meta( '_sende_product_ids', array_values( array_unique( array_merge( $known, wp_parse_id_list( $product_ids ) ) ) ) );
+
+	// Revenue attribution: count the order when the contact clicked a
+	// tracked email within the attribution window.
+	$clicked = SendEmails\Models\Email::results(
+		array(
+			'contact_id' => $contact->get_id(),
+			'status'     => 'clicked',
+			'orderby'    => 'updated_at',
+			'order'      => 'DESC',
+			'per_page'   => 1,
+		)
+	);
+
+	if ( ! empty( $clicked ) ) {
+		/**
+		 * Filter the click-to-purchase attribution window in days.
+		 *
+		 * @param int $days Default 7.
+		 *
+		 * @since 2.5.0
+		 */
+		$window = max( 1, (int) apply_filters( 'sende_attribution_window', 7 ) );
+		$since  = gmdate( 'Y-m-d H:i:s', strtotime( current_time( 'mysql' ) ) - $window * DAY_IN_SECONDS );
+
+		if ( $clicked[0]->updated_at && $clicked[0]->updated_at >= $since ) {
+			$revenue = (float) get_option( 'sendemails_attributed_revenue', 0 );
+			update_option( 'sendemails_attributed_revenue', round( $revenue + $total, 2 ), false );
+		}
+	}
+
+	return array(
+		'source'      => $source,
+		'total'       => (float) $total,
+		'product_ids' => wp_parse_id_list( $product_ids ),
+		'first'       => $first,
+	);
+}
+
+/**
+ * Send an email using the plugin settings and filters.
+ *
+ * Thin wrapper around the logged Mailer — the single choke point used by
+ * the REST API and the legacy admin-post handler.
+ *
+ * @param array $args Email args: to, cc, bcc, subject, message, headers, attachments.
+ * @param array $files Optional uploaded files in $_FILES format (key "attachments").
+ *
+ * @since 2.0.0
+ * @return true|WP_Error
+ */
+function sende_send_email( $args, $files = array() ) {
+	$result = \SendEmails\Emails\Mailer::send( $args, $files );
+
+	return is_wp_error( $result ) ? $result : true;
+}

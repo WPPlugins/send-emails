@@ -1,17 +1,19 @@
-=== Send Emails - Newsletters, Automation & Email Marketing for WordPress ===
+=== Send Emails — Newsletters, Automation & Email Marketing for WordPress ===
 Contributors: beautifulplugins
 Tags: email, email marketing, newsletter, automation, send emails
-Tested up to: 6.9
-Stable tag: 1.1.1
+Tested up to: 7.0
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Send Emails is a powerful and easy-to-use WordPress plugin that helps you manage email marketing directly from your WordPress dashboard.
+[**Send Emails**](https://beautifulplugins.com/plugins/send-emails-pro/) is a powerful and easy-to-use WordPress plugin that helps you manage email marketing directly from your WordPress dashboard.
 
 == Description ==
 Send Emails is a powerful and easy-to-use WordPress plugin that helps you manage email marketing directly from your WordPress dashboard. Create and send newsletters, automate email sequences, and track campaign performance effortlessly.
 
-Send Emails - Email Marketing Plugin is a straightforward solution for WordPress administrators who need to send emails quickly and efficiently directly from the WordPress admin dashboard. Send Emails is a simple and efficient email marketing plugin that allows administrators to easily send emails directly from the WordPress admin panel. With support for multiple recipients, CC, BCC, attachments, and rich text editing, this plugin makes it easy to manage and send personalized email campaigns. Send Emails is fully responsive, customizable, and lightweight, making it the perfect solution for managing your email marketing efforts. Download Send Emails today and start sending emails, creating email campaigns, and tracking email performance on your website!
+Send Emails — Email Marketing Plugin is a straightforward solution for WordPress administrators who need to send emails quickly and efficiently directly from the WordPress admin dashboard. Send Emails is a simple and efficient email marketing plugin that allows administrators to easily send emails directly from the WordPress admin panel. With support for multiple recipients, CC, BCC, attachments, and rich text editing, this plugin makes it easy to manage and send personalized email campaigns. Send Emails is fully responsive, customizable, and lightweight, making it the perfect solution for managing your email marketing efforts. Download Send Emails today and start sending emails, creating email campaigns, and tracking email performance on your website!
+
+[**🚀 Upgrade to Pro**](https://beautifulplugins.com/plugins/send-emails-pro/) | [**📄 Plugin Documentation**](https://beautifulplugins.com/docs/send-emails/) | [**💻 Support**](https://beautifulplugins.com/support/)
 
 === ✨ Key Features of Send Emails ===
 - **Newsletter Campaigns** - Design and send professional newsletters.
@@ -92,12 +94,20 @@ The plugin is translation-ready. Contributions for translations are welcome!
 == For Developers ==
 Send Emails offers various hooks and filters for developers to extend its functionality.
 
+Since 2.0.0 the plugin stores contacts, tags and email logs in custom, indexed database tables (never wp_posts/wp_postmeta), exposes everything through the `sende/v1` REST API, and renders its admin as a React app built entirely on official `@wordpress/*` packages.
+
 Below are some of the available hooks and filters:
 * `sendemails_email_to` - Filter the recipient email addresses.
 * `sendemails_email_subject` - Filter the email subject.
 * `sendemails_email_body` - Filter the email body content.
 * `sendemails_email_headers` - Filter the email headers.
 * `sendemails_email_attachments` - Filter the email attachments array.
+* `sende_email_sent` / `sende_email_failed` - Actions fired after a send is logged.
+* `sende_rest_controllers` - Register additional `sende/v1` REST controllers.
+* `sende_settings_fields` - Register additional settings keys and sanitizers.
+* `sende_admin_app_data` - Extend the boot data passed to the React admin app.
+* `sende_manager_capability` - Change the capability required to manage the plugin.
+* Model lifecycle hooks: `sende_inserted_{type}`, `sende_updated_{type}`, `sende_deleted_{type}` and status transition hooks such as `sende_contact_status_transition`.
 
 == Frequently Asked Questions ==
 = How do I use Send Emails? =
@@ -155,10 +165,58 @@ Yes, you can create email automation workflows to send emails based on user acti
 Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 
 == Screenshots ==
-1. Email Composition Interface
-2. Plugin Settings Page
+1. Dashboard — Overview of email campaigns, stats, and quick actions.
+2. Compose Email — Create and send emails with rich text formatting and attachments.
+3. Campaigns — Manage and track email campaigns with detailed statistics.
+4. Contacts — Manage your email lists and subscribers with ease.
+5. Automations — Set up automated email sequences based on user actions.
+6. Logs — View detailed logs of sent emails, including status and errors.
+7. Integrations — Connect with popular form plugins and e-commerce platforms for lead capture and customer engagement.
+8. Settings — Configure plugin settings, sender details, and email preferences.
 
 == Changelog ==
+= 2.5.0 (19 July 2026) =
+* New: WooCommerce and Easy Digital Downloads integrations — paying customers sync to contacts (opt-in) with order aggregates (total spent, order count, last order, purchased products) as contact meta.
+* New: Purchase automation triggers — order placed, first purchase, specific product purchased.
+* New: Campaign purchase filter — send only to customers or only to non-customers.
+* New: Dashboard shows revenue attributed to tracked email clicks.
+* New: Contacts CSV import — upload a file, adjust the auto-detected column mapping, assign tags and watch batched progress; existing contacts are updated (empty fields filled, tags appended), never duplicated.
+* New: Contacts CSV export — download all contacts or the current filtered view, tags included, fetched in batches so large lists export reliably.
+
+= 2.4.0 =
+* New: Automations — trigger → conditions → steps. Triggers: form submitted, tag added, contact created/subscribed, user registered.
+* New: Actions — send email (merge tags), add/remove tag, wait (minutes/hours/days), update contact field. Conditions: has/doesn't have tag, field equals, subscription status.
+* New: Automations screen with a vertical step-list editor, activate/deactivate toggle and per-automation run log.
+* New: Delayed steps resume via WP-Cron with an admin-request fallback, so automations finish even on hosts with broken cron.
+
+= 2.3.0 =
+* New: Form integrations — capture leads from BeautyForms Form Builder (first-class), Contact Form 7, WPForms, Gravity Forms, Ninja Forms, Fluent Forms, Formidable Forms and WordPress registrations/comments.
+* New: Integrations screen with per-integration enable toggles, tag assignment, opt-in (consent) field and contact field mapping with auto-detection.
+* New: Submissions never create duplicates — existing contacts are updated and tags appended; the contact source records which form created it.
+* Developer: `sendemails_form_submitted` action and `sende_form_integrations` filter for custom integrations.
+
+= 2.2.0 =
+* New: Campaigns — one-time bulk sends to all subscribers or contacts with specific tags, sent in resumable background batches.
+* New: Campaign scheduling, pause/resume, test sends and per-campaign stats (sent, failed, opens, clicks).
+* New: Merge tags in subject and body ({{first_name}}, {{email}}, {{company}}, …) with the `sendemails_merge_tags` filter.
+* New: Legally required unsubscribe handling — tokenized unsubscribe link (auto-appended footer), one-click List-Unsubscribe headers, public confirmation page.
+* New: "Emails per hour" rate limit setting for campaign sending.
+
+= 2.1.0 =
+* New: Email logs — every send is recorded with sent/failed status and the failure reason.
+* New: Open and click tracking (optional, off by default in your privacy policy's favor — enable under Settings > Tracking).
+* New: Dashboard with sending stats (sent, failed, open rate, click rate) and a per-day chart.
+* New: Email Logs screen with filters, detail view and one-click resend.
+* New: Modern app header with quick navigation on all plugin screens.
+* New: Delete-data-on-uninstall setting; the plugin now cleans up after itself when you opt in.
+
+= 2.0.0 =
+* New: Complete rewrite of the admin as a React app built on official WordPress packages.
+* New: Contacts, tags and settings are managed through the new `sende/v1` REST API.
+* New: Contacts and tags now live in fast custom database tables; existing contacts are migrated automatically in the background.
+* Improved: Contact list with instant search, filters, sorting and bulk actions.
+* Developer: New extension points for add-ons (REST controllers, settings fields, admin app data, capabilities).
+
 = 1.1.1 (9 April 2026) =
 * Fix: Few known issues.
 
@@ -180,6 +238,9 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 * Initial release of the plugin.
 
 == Upgrade Notice ==
+= 2.0.0 =
+* Major rewrite: new React admin, REST API and custom-table storage. Contacts are migrated automatically in the background. Please backup your site before updating.
+
 = 1.1.0 =
 * Major update with new features and improvements. Please backup your site before updating.
 

@@ -1,7 +1,7 @@
 {
   "name": "beautifulplugins/send-emails",
   "description": "Send Emails is a powerful and easy-to-use WordPress plugin that helps you manage email marketing directly from your WordPress dashboard.",
-  "homepage": "https://beautifulplugins.com/send-emails",
+  "homepage": "https://beautifulplugins.com/plugins/send-emails-pro/",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",
   "prefer-stable": true,
@@ -11,7 +11,7 @@
   },
   "autoload": {
     "psr-4": {
-      "SendEmails\\": ["includes/"]
+      "SendEmails\\": "includes/"
     }
   },
   "config": {
