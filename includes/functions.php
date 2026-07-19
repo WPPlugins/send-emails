@@ -60,7 +60,7 @@ function sende_get_contacts( $args = array(), $count = false ) {
  * @retun mixed|null
  */
 function sende_get_settings( $option, $default_value = null ) {
-	$options = get_option( 'sendemails_settings', array() );
+	$options = get_option( 'sende_settings', array() );
 
 	return isset( $options[ $option ] ) ? $options[ $option ] : $default_value;
 }
@@ -392,8 +392,8 @@ function sende_record_purchase( $contact, $total, $product_ids, $source ) {
 		$since  = gmdate( 'Y-m-d H:i:s', strtotime( current_time( 'mysql' ) ) - $window * DAY_IN_SECONDS );
 
 		if ( $clicked[0]->updated_at && $clicked[0]->updated_at >= $since ) {
-			$revenue = (float) get_option( 'sendemails_attributed_revenue', 0 );
-			update_option( 'sendemails_attributed_revenue', round( $revenue + $total, 2 ), false );
+			$revenue = (float) get_option( 'sende_attributed_revenue', 0 );
+			update_option( 'sende_attributed_revenue', round( $revenue + $total, 2 ), false );
 		}
 	}
 

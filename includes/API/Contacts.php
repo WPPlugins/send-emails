@@ -396,7 +396,7 @@ class Contacts extends Controller {
 		);
 		// Never autoloaded: import state is only needed by the import
 		// endpoints themselves.
-		add_option( 'sendemails_import_' . $key, $state, '', false );
+		add_option( 'sende_import_' . $key, $state, '', false );
 
 		return rest_ensure_response(
 			array(
@@ -423,7 +423,7 @@ class Contacts extends Controller {
 	 */
 	public function import_process( $request ) {
 		$key    = sanitize_key( $request['key'] );
-		$option = 'sendemails_import_' . $key;
+		$option = 'sende_import_' . $key;
 		$state  = get_option( $option );
 
 		if ( empty( $state['file'] ) || ! file_exists( $state['file'] ) ) {
@@ -834,7 +834,7 @@ class Contacts extends Controller {
 	protected function cleanup_stale_imports() {
 		global $wpdb;
 
-		$names = $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE 'sendemails\\_import\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$names = $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE 'sende\\_import\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 		foreach ( $names as $name ) {
 			$state = get_option( $name );

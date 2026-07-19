@@ -115,11 +115,17 @@ class Actions {
 		}
 
 		// Filter to allow modification of email parameters before sending.
-		$to          = apply_filters( 'sendemails_email_to', $to );
-		$subject     = apply_filters( 'sendemails_email_subject', $subject );
-		$message     = apply_filters( 'sendemails_email_body', $message );
-		$headers     = apply_filters( 'sendemails_email_headers', $headers );
-		$attachments = apply_filters( 'sendemails_email_attachments', $attachments );
+		/** This filter is documented in includes/Emails/Mailer.php */
+		$to          = apply_filters( 'sende_email_to', $to );
+		$to          = apply_filters_deprecated( 'sendemails_email_to', array( $to ), '2.6.0', 'sende_email_to' );
+		$subject     = apply_filters( 'sende_email_subject', $subject );
+		$subject     = apply_filters_deprecated( 'sendemails_email_subject', array( $subject ), '2.6.0', 'sende_email_subject' );
+		$message     = apply_filters( 'sende_email_body', $message );
+		$message     = apply_filters_deprecated( 'sendemails_email_body', array( $message ), '2.6.0', 'sende_email_body' );
+		$headers     = apply_filters( 'sende_email_headers', $headers );
+		$headers     = apply_filters_deprecated( 'sendemails_email_headers', array( $headers ), '2.6.0', 'sende_email_headers' );
+		$attachments = apply_filters( 'sende_email_attachments', $attachments );
+		$attachments = apply_filters_deprecated( 'sendemails_email_attachments', array( $attachments ), '2.6.0', 'sende_email_attachments' );
 
 		// Send email.
 		$result = wp_mail( $to, $subject, $message, $headers, $attachments );

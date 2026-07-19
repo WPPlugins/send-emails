@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Send Emails 2.5.0\n"
+"Project-Id-Version: Send Emails 2.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/send-emails\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-19T05:58:59+00:00\n"
+"POT-Creation-Date: 2026-07-19T10:16:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: send-emails\n"
@@ -46,19 +46,19 @@ msgstr ""
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/Admin/Actions.php:164
+#: includes/Admin/Actions.php:170
 msgid "You do not have permission to process this action"
 msgstr ""
 
-#: includes/Admin/Actions.php:174
+#: includes/Admin/Actions.php:180
 msgid "The email field is required. Please enter a valid email address."
 msgstr ""
 
-#: includes/Admin/Actions.php:230
+#: includes/Admin/Actions.php:236
 msgid "Contact updated successfully."
 msgstr ""
 
-#: includes/Admin/Actions.php:232
+#: includes/Admin/Actions.php:238
 msgid "Contact added successfully."
 msgstr ""
 
@@ -344,13 +344,13 @@ msgid "Recipient and subject are required."
 msgstr ""
 
 #. translators: %s: mailer error message.
-#: includes/Emails/Mailer.php:126
-#: includes/Emails/Mailer.php:156
+#: includes/Emails/Mailer.php:137
+#: includes/Emails/Mailer.php:167
 msgid "The email could not be sent. Check your mail configuration."
 msgstr ""
 
 #. translators: %s: mailer error message.
-#: includes/Emails/Mailer.php:155
+#: includes/Emails/Mailer.php:166
 #, php-format
 msgid "The email could not be sent: %s"
 msgstr ""
@@ -1357,7 +1357,7 @@ msgstr ""
 msgid "Zimbabwe"
 msgstr ""
 
-#: includes/Installer.php:483
+#: includes/Installer.php:534
 msgid "Send Emails is migrating your contacts to the new storage in the background. Everything keeps working while this runs."
 msgstr ""
 
@@ -1381,41 +1381,41 @@ msgstr ""
 msgid "Formidable Forms"
 msgstr ""
 
-#: includes/Integrations/FormIntegration.php:301
+#: includes/Integrations/FormIntegration.php:303
 #: assets/js/admin-app.js:159
 #: assets/js/admin-app.js:163
 msgid "Email"
 msgstr ""
 
-#: includes/Integrations/FormIntegration.php:302
+#: includes/Integrations/FormIntegration.php:304
 #: assets/js/admin-app.js:159
 #: assets/js/admin-app.js:163
 msgid "First name"
 msgstr ""
 
-#: includes/Integrations/FormIntegration.php:303
+#: includes/Integrations/FormIntegration.php:305
 #: assets/js/admin-app.js:159
 #: assets/js/admin-app.js:163
 msgid "Last name"
 msgstr ""
 
-#: includes/Integrations/FormIntegration.php:304
+#: includes/Integrations/FormIntegration.php:306
 #: assets/js/admin-app.js:159
 msgid "Phone"
 msgstr ""
 
-#: includes/Integrations/FormIntegration.php:305
+#: includes/Integrations/FormIntegration.php:307
 #: assets/js/admin-app.js:159
 #: assets/js/admin-app.js:163
 msgid "Company"
 msgstr ""
 
-#: includes/Integrations/FormIntegration.php:306
+#: includes/Integrations/FormIntegration.php:308
 #: assets/js/admin-app.js:159
 msgid "Website"
 msgstr ""
 
-#: includes/Integrations/FormIntegration.php:307
+#: includes/Integrations/FormIntegration.php:309
 #: assets/js/admin-app.js:159
 msgid "Country"
 msgstr ""

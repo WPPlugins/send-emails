@@ -50,9 +50,12 @@ class MergeTags {
 		 * @param array        $values Map of tag => value.
 		 * @param Contact|null $contact The contact being rendered for.
 		 *
+		 * @since 2.6.0 Renamed from `sendemails_merge_tags` (deprecated, still fires).
 		 * @since 2.2.0
 		 */
-		return apply_filters( 'sendemails_merge_tags', $values, $contact );
+		$values = apply_filters( 'sende_merge_tags', $values, $contact );
+
+		return apply_filters_deprecated( 'sendemails_merge_tags', array( $values, $contact ), '2.6.0', 'sende_merge_tags' );
 	}
 
 	/**

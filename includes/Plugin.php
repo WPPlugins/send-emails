@@ -143,16 +143,16 @@ class Plugin {
 	 * @return void
 	 */
 	public function activate() {
-		update_option( 'sendemails_version', SENDEMAILS_VERSION );
+		update_option( 'sende_version', SENDEMAILS_VERSION );
 
 		// Default settings (only when not set yet, so re-activation keeps user values).
-		if ( ! get_option( 'sendemails_settings' ) ) {
+		if ( ! get_option( 'sende_settings' ) ) {
 			$from_email       = 'email@' . wp_parse_url( get_site_url(), PHP_URL_HOST );
 			$default_settings = array(
 				'from_name'  => get_bloginfo( 'name' ),
 				'from_email' => $from_email,
 			);
-			update_option( 'sendemails_settings', $default_settings );
+			update_option( 'sende_settings', $default_settings );
 		}
 
 		// Create/upgrade custom tables and queue the v1.x migration.
@@ -181,7 +181,7 @@ class Plugin {
 	 * @return void
 	 */
 	public function flash_notice( $notice = '', $type = 'success', $dismissible = true ) {
-		$notices          = get_option( 'sendemails_flash_notices', array() );
+		$notices          = get_option( 'sende_flash_notices', array() );
 		$dismissible_text = ( $dismissible ) ? 'is-dismissible' : '';
 
 		// Add new notice.
@@ -195,7 +195,7 @@ class Plugin {
 		);
 
 		// Update the notices array.
-		update_option( 'sendemails_flash_notices', $notices );
+		update_option( 'sende_flash_notices', $notices );
 	}
 
 	/**
@@ -205,7 +205,7 @@ class Plugin {
 	 * @return void
 	 */
 	public function display_flash_notices() {
-		$notices = get_option( 'sendemails_flash_notices', array() );
+		$notices = get_option( 'sende_flash_notices', array() );
 
 		foreach ( $notices as $notice ) {
 			echo wp_kses_post(
@@ -220,7 +220,7 @@ class Plugin {
 
 		// Reset options to prevent notices being displayed forever.
 		if ( ! empty( $notices ) ) {
-			delete_option( 'sendemails_flash_notices', array() );
+			delete_option( 'sende_flash_notices' );
 		}
 	}
 

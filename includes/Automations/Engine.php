@@ -43,7 +43,7 @@ class Engine {
 	 */
 	public function __construct() {
 		// Trigger hooks.
-		add_action( 'sendemails_form_submitted', array( $this, 'on_form_submitted' ), 10, 4 );
+		add_action( 'sende_form_submitted', array( $this, 'on_form_submitted' ), 10, 4 );
 		add_action( 'sende_contact_tag_added', array( $this, 'on_tag_added' ), 10, 2 );
 		add_action( 'sende_inserted_contact', array( $this, 'on_contact_created' ) );
 		add_action( 'sende_contact_status_subscribed', array( $this, 'on_contact_subscribed' ) );

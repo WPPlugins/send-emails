@@ -2,14 +2,14 @@
 Contributors: beautifulplugins
 Tags: email, email marketing, newsletter, automation, send emails
 Tested up to: 7.0
-Stable tag: 2.5.0
+Stable tag: 2.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-[**Send Emails**](https://beautifulplugins.com/plugins/send-emails-pro/) is a powerful and easy-to-use WordPress plugin that helps you manage email marketing directly from your WordPress dashboard.
+Newsletter, Automation & Email Marketing for WordPress to send emails, create email campaigns, and track email performance on your website.
 
 == Description ==
-Send Emails is a powerful and easy-to-use WordPress plugin that helps you manage email marketing directly from your WordPress dashboard. Create and send newsletters, automate email sequences, and track campaign performance effortlessly.
+[**Send Emails**](https://beautifulplugins.com/plugins/send-emails-pro/) is a powerful and easy-to-use WordPress plugin that helps you manage email marketing directly from your WordPress dashboard. Create and send newsletters, automate email sequences, and track campaign performance effortlessly.
 
 Send Emails — Email Marketing Plugin is a straightforward solution for WordPress administrators who need to send emails quickly and efficiently directly from the WordPress admin dashboard. Send Emails is a simple and efficient email marketing plugin that allows administrators to easily send emails directly from the WordPress admin panel. With support for multiple recipients, CC, BCC, attachments, and rich text editing, this plugin makes it easy to manage and send personalized email campaigns. Send Emails is fully responsive, customizable, and lightweight, making it the perfect solution for managing your email marketing efforts. Download Send Emails today and start sending emails, creating email campaigns, and tracking email performance on your website!
 
@@ -97,11 +97,11 @@ Send Emails offers various hooks and filters for developers to extend its functi
 Since 2.0.0 the plugin stores contacts, tags and email logs in custom, indexed database tables (never wp_posts/wp_postmeta), exposes everything through the `sende/v1` REST API, and renders its admin as a React app built entirely on official `@wordpress/*` packages.
 
 Below are some of the available hooks and filters:
-* `sendemails_email_to` - Filter the recipient email addresses.
-* `sendemails_email_subject` - Filter the email subject.
-* `sendemails_email_body` - Filter the email body content.
-* `sendemails_email_headers` - Filter the email headers.
-* `sendemails_email_attachments` - Filter the email attachments array.
+* `sende_email_to` - Filter the recipient email addresses.
+* `sende_email_subject` - Filter the email subject.
+* `sende_email_body` - Filter the email body content.
+* `sende_email_headers` - Filter the email headers.
+* `sende_email_attachments` - Filter the email attachments array.
 * `sende_email_sent` / `sende_email_failed` - Actions fired after a send is logged.
 * `sende_rest_controllers` - Register additional `sende/v1` REST controllers.
 * `sende_settings_fields` - Register additional settings keys and sanitizers.
@@ -175,6 +175,10 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 8. Settings — Configure plugin settings, sender details, and email preferences.
 
 == Changelog ==
+= 2.6.0 (19 July 2026) =
+* Dev: All option names now use the plugin's canonical `sende_` prefix (was `sendemails_`); existing values migrate automatically on update.
+* Dev: The `sendemails_email_to/subject/body/headers/attachments`, `sendemails_merge_tags` and `sendemails_form_submitted` hooks are renamed to `sende_email_*`, `sende_merge_tags` and `sende_form_submitted`. The old names still fire but are deprecated — update your snippets.
+
 = 2.5.0 (19 July 2026) =
 * New: WooCommerce and Easy Digital Downloads integrations — paying customers sync to contacts (opt-in) with order aggregates (total spent, order count, last order, purchased products) as contact meta.
 * New: Purchase automation triggers — order placed, first purchase, specific product purchased.

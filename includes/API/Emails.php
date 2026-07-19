@@ -338,7 +338,7 @@ class Emails extends Controller {
 				'click_rate'         => $totals['sent'] > 0 ? round( 100 * $totals['clicked'] / $totals['sent'], 1 ) : 0,
 				// All-time revenue attributed to tracked email clicks
 				// (populated by the Woo/EDD integrations).
-				'attributed_revenue' => (float) get_option( 'sendemails_attributed_revenue', 0 ),
+				'attributed_revenue' => (float) get_option( 'sende_attributed_revenue', 0 ),
 				'series'             => $series,
 			);
 

@@ -85,7 +85,7 @@ abstract class FormIntegration {
 	 * @return array { enabled, tag_ids, optin_field, field_map }
 	 */
 	public function get_settings() {
-		$all = get_option( 'sendemails_integrations', array() );
+		$all = get_option( 'sende_integrations', array() );
 
 		return wp_parse_args(
 			isset( $all[ $this->id ] ) ? (array) $all[ $this->id ] : array(),
@@ -173,9 +173,11 @@ abstract class FormIntegration {
 		 * @param string  $integration The integration ID.
 		 * @param string  $form_id The form identifier.
 		 *
+		 * @since 2.6.0 Renamed from `sendemails_form_submitted` (deprecated, still fires).
 		 * @since 2.3.0
 		 */
-		do_action( 'sendemails_form_submitted', $contact, $data, $this->id, (string) $form_id );
+		do_action( 'sende_form_submitted', $contact, $data, $this->id, (string) $form_id );
+		do_action_deprecated( 'sendemails_form_submitted', array( $contact, $data, $this->id, (string) $form_id ), '2.6.0', 'sende_form_submitted' );
 
 		return $contact;
 	}

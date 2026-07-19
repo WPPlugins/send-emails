@@ -61,16 +61,27 @@ class Mailer {
 
 		$attachments = array_merge( (array) $args['attachments'], $uploaded );
 
-		/** This filter is documented in includes/Admin/Actions.php */
-		$to = apply_filters( 'sendemails_email_to', $args['to'] );
-		/** This filter is documented in includes/Admin/Actions.php */
-		$subject = apply_filters( 'sendemails_email_subject', $args['subject'] );
-		/** This filter is documented in includes/Admin/Actions.php */
-		$message = self::normalize_body( apply_filters( 'sendemails_email_body', $args['message'] ) );
-		/** This filter is documented in includes/Admin/Actions.php */
-		$headers = apply_filters( 'sendemails_email_headers', $headers );
-		/** This filter is documented in includes/Admin/Actions.php */
-		$attachments = apply_filters( 'sendemails_email_attachments', $attachments );
+		/**
+		 * Filter the email parameters before sending.
+		 *
+		 * The legacy `sendemails_email_*` names still fire (deprecated since
+		 * 2.6.0) so existing snippets keep working.
+		 *
+		 * @param mixed $value The recipient list, subject, body, headers or attachments.
+		 *
+		 * @since 2.6.0
+		 */
+		$to      = apply_filters( 'sende_email_to', $args['to'] );
+		$to      = apply_filters_deprecated( 'sendemails_email_to', array( $to ), '2.6.0', 'sende_email_to' );
+		$subject = apply_filters( 'sende_email_subject', $args['subject'] );
+		$subject = apply_filters_deprecated( 'sendemails_email_subject', array( $subject ), '2.6.0', 'sende_email_subject' );
+		$message = apply_filters( 'sende_email_body', $args['message'] );
+		$message = self::normalize_body( apply_filters_deprecated( 'sendemails_email_body', array( $message ), '2.6.0', 'sende_email_body' ) );
+		$headers = apply_filters( 'sende_email_headers', $headers );
+		$headers = apply_filters_deprecated( 'sendemails_email_headers', array( $headers ), '2.6.0', 'sende_email_headers' );
+
+		$attachments = apply_filters( 'sende_email_attachments', $attachments );
+		$attachments = apply_filters_deprecated( 'sendemails_email_attachments', array( $attachments ), '2.6.0', 'sende_email_attachments' );
 
 		// Link the log to a known contact when possible.
 		$contact_id = (int) $args['contact_id'];

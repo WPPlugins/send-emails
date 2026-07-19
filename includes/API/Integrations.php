@@ -111,9 +111,9 @@ class Integrations extends Controller {
 			$settings['field_map'] = $field_map;
 		}
 
-		$all                             = get_option( 'sendemails_integrations', array() );
+		$all                             = get_option( 'sende_integrations', array() );
 		$all[ $integration->get_id() ]   = $settings;
-		update_option( 'sendemails_integrations', $all, false );
+		update_option( 'sende_integrations', $all, false );
 
 		return rest_ensure_response( $this->prepare_item( $integration ) );
 	}

@@ -28,7 +28,7 @@ class Installer {
 	 *
 	 * @since 2.0.0
 	 */
-	const DB_VERSION_OPTION = 'sendemails_db_version';
+	const DB_VERSION_OPTION = 'sende_db_version';
 
 	/**
 	 * Current database version.
@@ -57,6 +57,9 @@ class Installer {
 	 * @since 2.0.0
 	 */
 	public function __construct() {
+		// Rename pre-2.6 options before anything reads the new names.
+		self::maybe_rename_legacy_options();
+
 		add_action( 'init', array( $this, 'check_update' ), 5 );
 		add_action( self::MIGRATION_HOOK, array( $this, 'run_migration_batch' ) );
 		add_action( 'admin_init', array( $this, 'maybe_run_fallback_batch' ) );
@@ -74,13 +77,61 @@ class Installer {
 	public static function install() {
 		self::create_tables();
 		update_option( self::DB_VERSION_OPTION, self::DB_VERSION );
-		update_option( 'sendemails_version', SENDEMAILS_VERSION );
+		update_option( 'sende_version', SENDEMAILS_VERSION );
 
 		// Queue the v1.x CPT migration if there is anything to migrate.
 		if ( self::needs_migration() && ! wp_next_scheduled( self::MIGRATION_HOOK ) ) {
-			update_option( 'sendemails_migration_status', 'pending' );
+			update_option( 'sende_migration_status', 'pending' );
 			wp_schedule_single_event( time() + 10, self::MIGRATION_HOOK );
 		}
+	}
+
+	/**
+	 * Rename pre-2.6 options from the legacy `sendemails_*` prefix to the
+	 * canonical `sende_*` prefix used everywhere else in the plugin.
+	 *
+	 * Runs once: the guard is the presence of the old version option and the
+	 * absence of the new one. Values (including migration state) carry over
+	 * unchanged so a half-finished CPT migration is never re-queued.
+	 *
+	 * @since 2.6.0
+	 * @return void
+	 */
+	public static function maybe_rename_legacy_options() {
+		if ( false === get_option( 'sendemails_version' ) || false !== get_option( 'sende_version' ) ) {
+			return;
+		}
+
+		$map = array(
+			'sendemails_version'            => 'sende_version',
+			'sendemails_db_version'         => 'sende_db_version',
+			'sendemails_settings'           => 'sende_settings',
+			'sendemails_flash_notices'      => 'sende_flash_notices',
+			'sendemails_migration_status'   => 'sende_migration_status',
+			'sendemails_tags_migrated'      => 'sende_tags_migrated',
+			'sendemails_attributed_revenue' => 'sende_attributed_revenue',
+			'sendemails_integrations'       => 'sende_integrations',
+		);
+
+		// Options written with autoload disabled keep it disabled.
+		$no_autoload = array( 'sendemails_attributed_revenue', 'sendemails_integrations' );
+
+		foreach ( $map as $old => $new ) {
+			$value = get_option( $old );
+			if ( false !== $value && false === get_option( $new ) ) {
+				if ( in_array( $old, $no_autoload, true ) ) {
+					update_option( $new, $value, false );
+				} else {
+					update_option( $new, $value );
+				}
+			}
+			delete_option( $old );
+		}
+
+		// Carry over any in-flight import session state.
+		global $wpdb;
+		$wpdb->query( "UPDATE {$wpdb->options} SET option_name = REPLACE( option_name, 'sendemails_import_', 'sende_import_' ) WHERE option_name LIKE 'sendemails\\_import\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		wp_cache_delete( 'alloptions', 'options' );
 	}
 
 	/**
@@ -97,7 +148,7 @@ class Installer {
 		}
 
 		// Re-schedule a stalled migration (lost single event, cleared cron, …).
-		if ( in_array( get_option( 'sendemails_migration_status' ), array( 'pending', 'running' ), true ) && ! wp_next_scheduled( self::MIGRATION_HOOK ) ) {
+		if ( in_array( get_option( 'sende_migration_status' ), array( 'pending', 'running' ), true ) && ! wp_next_scheduled( self::MIGRATION_HOOK ) ) {
 			wp_schedule_single_event( time() + 30, self::MIGRATION_HOOK );
 		}
 	}
@@ -118,7 +169,7 @@ class Installer {
 			return;
 		}
 
-		if ( ! in_array( get_option( 'sendemails_migration_status' ), array( 'pending', 'running' ), true ) ) {
+		if ( ! in_array( get_option( 'sende_migration_status' ), array( 'pending', 'running' ), true ) ) {
 			return;
 		}
 
@@ -328,12 +379,12 @@ KEY meta_key (meta_key(191))
 	public function run_migration_batch() {
 		global $wpdb;
 
-		update_option( 'sendemails_migration_status', 'running' );
+		update_option( 'sende_migration_status', 'running' );
 
 		// Migrate taxonomy terms to tags once, first.
-		if ( ! get_option( 'sendemails_tags_migrated' ) ) {
+		if ( ! get_option( 'sende_tags_migrated' ) ) {
 			$this->migrate_tags();
-			update_option( 'sendemails_tags_migrated', 1 );
+			update_option( 'sende_tags_migrated', 1 );
 		}
 
 		$post_ids = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
@@ -354,7 +405,7 @@ KEY meta_key (meta_key(191))
 		if ( self::needs_migration() ) {
 			wp_schedule_single_event( time() + 15, self::MIGRATION_HOOK );
 		} else {
-			update_option( 'sendemails_migration_status', 'done' );
+			update_option( 'sende_migration_status', 'done' );
 
 			/**
 			 * Fires when the v1.x CPT migration is finished.
@@ -475,7 +526,7 @@ KEY meta_key (meta_key(191))
 			return;
 		}
 
-		$status = get_option( 'sendemails_migration_status' );
+		$status = get_option( 'sende_migration_status' );
 		if ( ! in_array( $status, array( 'pending', 'running' ), true ) ) {
 			return;
 		}

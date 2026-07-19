@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Class Settings.
  *
- * Reads and updates the sendemails_settings option.
+ * Reads and updates the sende_settings option.
  *
  * @since 2.0.0
  */
@@ -104,7 +104,7 @@ class Settings extends Controller {
 	 * @return \WP_REST_Response
 	 */
 	public function update_items( $request ) {
-		$stored = get_option( 'sendemails_settings', array() );
+		$stored = get_option( 'sende_settings', array() );
 
 		foreach ( $this->get_settings_fields() as $key => $sanitizer ) {
 			if ( null !== $request[ $key ] ) {
@@ -112,7 +112,7 @@ class Settings extends Controller {
 			}
 		}
 
-		update_option( 'sendemails_settings', $stored );
+		update_option( 'sende_settings', $stored );
 
 		return $this->get_items( $request );
 	}
