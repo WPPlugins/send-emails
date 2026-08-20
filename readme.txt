@@ -1,8 +1,8 @@
 === Send Emails — Newsletters, Automation & Email Marketing for WordPress ===
 Contributors: beautifulplugins
 Tags: email, email marketing, newsletter, automation, send emails
-Tested up to: 7.0
-Stable tag: 2.6.0
+Tested up to: 7.1
+Stable tag: 2.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,7 +70,7 @@ Choosing Send Emails is the best decision you can make for your website. Downloa
 Install Send Emails from the WordPress plugin repository and activate it on your website. Once activated, you can configure the plugin settings and start sending emails directly from your WordPress admin panel. Download Send Emails today and start sending emails, creating email campaigns, and tracking email performance on your website!
 
 = Requirements =
-* WordPress 5.0 or higher
+* WordPress 6.5 or higher
 * PHP 7.4 or higher
 * A properly configured email system on your hosting
 * A working WordPress installation
@@ -175,6 +175,9 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 8. Settings — Configure plugin settings, sender details, and email preferences.
 
 == Changelog ==
+= 2.6.1 (21 August 2026) =
+* Compatibility: Tested with WordPress 7.1.
+
 = 2.6.0 (19 July 2026) =
 * Dev: All option names now use the plugin's canonical `sende_` prefix (was `sendemails_`); existing values migrate automatically on update.
 * Dev: The `sendemails_email_to/subject/body/headers/attachments`, `sendemails_merge_tags` and `sendemails_form_submitted` hooks are renamed to `sende_email_*`, `sende_merge_tags` and `sende_form_submitted`. The old names still fire but are deprecated — update your snippets.
