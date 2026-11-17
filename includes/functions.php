@@ -3,51 +3,59 @@
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
 /**
- * Get contact post object.
+ * Get a contact.
  *
- * @param mixed $data The data.
+ * Since 2.7.0 contacts live only in the custom tables, so this returns a
+ * Contact model (the v1.x CPT is gone).
+ *
+ * @param mixed $data Contact ID, email address or Contact model.
  *
  * @since 1.0.0
- * @return WP_Post|false The contact object, or false if not found.
+ * @return \SendEmails\Models\Contact|false The contact, or false if not found.
  */
 function sende_get_contact( $data ) {
-
-	if ( is_numeric( $data ) ) {
-		$data = get_post( $data );
-	}
-
-	if ( $data instanceof WP_Post && 'sende_contact' === $data->post_type ) {
+	if ( $data instanceof \SendEmails\Models\Contact ) {
 		return $data;
 	}
 
-	return false;
+	if ( is_numeric( $data ) ) {
+		$contact = \SendEmails\Models\Contact::find( $data );
+	} elseif ( is_string( $data ) && is_email( $data ) ) {
+		$contact = \SendEmails\Models\Contact::find_by_email( $data );
+	} else {
+		$contact = null;
+	}
+
+	return $contact ? $contact : false;
 }
 
 /**
  * Get contacts.
  *
- * @param array $args The args.
+ * Since 2.7.0 this queries the custom contacts table and accepts the Model
+ * query args (search, status, per_page, page, orderby, order, …).
+ *
+ * @param array $args Query args.
  * @param bool  $count Whether to return a count.
  *
  * @since 1.0.0
- * @return array|int The contacts.
+ * @return \SendEmails\Models\Contact[]|int The contacts or their count.
  */
 function sende_get_contacts( $args = array(), $count = false ) {
-	$defaults = array(
-		'post_type'      => 'sende_contact',
-		'posts_per_page' => - 1,
-		'orderby'        => 'date',
-		'order'          => 'ASC',
+	$args = wp_parse_args(
+		$args,
+		array(
+			'orderby'  => 'id',
+			'order'    => 'ASC',
+			'per_page' => -1, // v1.x returned every contact; pass per_page/page to paginate.
+		)
 	);
 
-	$args  = wp_parse_args( $args, $defaults );
-	$query = new WP_Query( $args );
-
 	if ( $count ) {
-		return $query->found_posts;
+		return \SendEmails\Models\Contact::count( $args );
 	}
 
-	return array_map( 'sende_get_contact', $query->posts );
+	return \SendEmails\Models\Contact::results( $args );
 }
 
 /**

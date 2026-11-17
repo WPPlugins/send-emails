@@ -19,6 +19,7 @@ return array(
     'SendEmails\\Admin\\Actions' => $baseDir . '/includes/Admin/Actions.php',
     'SendEmails\\Admin\\Admin' => $baseDir . '/includes/Admin/Admin.php',
     'SendEmails\\Admin\\Menu' => $baseDir . '/includes/Admin/Menu.php',
+    'SendEmails\\Admin\\Notices' => $baseDir . '/includes/Admin/Notices.php',
     'SendEmails\\Automations\\Engine' => $baseDir . '/includes/Automations/Engine.php',
     'SendEmails\\Emails\\Mailer' => $baseDir . '/includes/Emails/Mailer.php',
     'SendEmails\\Emails\\MergeTags' => $baseDir . '/includes/Emails/MergeTags.php',
@@ -30,6 +31,7 @@ return array(
     'SendEmails\\Integrations\\FluentForms' => $baseDir . '/includes/Integrations/FluentForms.php',
     'SendEmails\\Integrations\\FormIntegration' => $baseDir . '/includes/Integrations/FormIntegration.php',
     'SendEmails\\Integrations\\Formidable' => $baseDir . '/includes/Integrations/Formidable.php',
+    'SendEmails\\Integrations\\Forming' => $baseDir . '/includes/Integrations/Forming.php',
     'SendEmails\\Integrations\\GravityForms' => $baseDir . '/includes/Integrations/GravityForms.php',
     'SendEmails\\Integrations\\Integrations' => $baseDir . '/includes/Integrations/Integrations.php',
     'SendEmails\\Integrations\\NinjaForms' => $baseDir . '/includes/Integrations/NinjaForms.php',
@@ -44,5 +46,4 @@ return array(
     'SendEmails\\Models\\Model' => $baseDir . '/includes/Models/Model.php',
     'SendEmails\\Models\\Tag' => $baseDir . '/includes/Models/Tag.php',
     'SendEmails\\Plugin' => $baseDir . '/includes/Plugin.php',
-    'SendEmails\\PostTypes' => $baseDir . '/includes/PostTypes.php',
 );

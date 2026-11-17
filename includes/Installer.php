@@ -35,7 +35,7 @@ class Installer {
 	 *
 	 * @since 2.0.0
 	 */
-	const DB_VERSION = '2.4.0';
+	const DB_VERSION = '2.7.0';
 
 	/**
 	 * Migration cron hook.
@@ -52,6 +52,38 @@ class Installer {
 	const MIGRATION_BATCH_SIZE = 50;
 
 	/**
+	 * Legacy data cleanup cron hook.
+	 *
+	 * @since 2.7.0
+	 * @var string
+	 */
+	const CLEANUP_HOOK = 'sende_cleanup_legacy_contacts';
+
+	/**
+	 * Number of legacy posts deleted per cleanup tick.
+	 *
+	 * @since 2.7.0
+	 * @var int
+	 */
+	const CLEANUP_BATCH_SIZE = 200;
+
+	/**
+	 * Legacy v1.x post type (no longer registered since 2.7.0).
+	 *
+	 * @since 2.7.0
+	 * @var string
+	 */
+	const LEGACY_POST_TYPE = 'sende_contact';
+
+	/**
+	 * Legacy v1.x taxonomy (no longer registered since 2.7.0).
+	 *
+	 * @since 2.7.0
+	 * @var string
+	 */
+	const LEGACY_TAXONOMY = 'sende_contact_tag';
+
+	/**
 	 * Constructor.
 	 *
 	 * @since 2.0.0
@@ -62,8 +94,9 @@ class Installer {
 
 		add_action( 'init', array( $this, 'check_update' ), 5 );
 		add_action( self::MIGRATION_HOOK, array( $this, 'run_migration_batch' ) );
+		add_action( self::CLEANUP_HOOK, array( $this, 'run_cleanup_batch' ) );
 		add_action( 'admin_init', array( $this, 'maybe_run_fallback_batch' ) );
-		add_action( 'admin_notices', array( $this, 'migration_notice' ) );
+		add_action( 'admin_init', array( $this, 'maybe_run_fallback_cleanup' ) );
 	}
 
 	/**
@@ -84,6 +117,9 @@ class Installer {
 			update_option( 'sende_migration_status', 'pending' );
 			wp_schedule_single_event( time() + 10, self::MIGRATION_HOOK );
 		}
+
+		// Queue removal of already-migrated v1.x data (no-op while a migration runs).
+		self::maybe_queue_cleanup();
 	}
 
 	/**
@@ -150,6 +186,11 @@ class Installer {
 		// Re-schedule a stalled migration (lost single event, cleared cron, …).
 		if ( in_array( get_option( 'sende_migration_status' ), array( 'pending', 'running' ), true ) && ! wp_next_scheduled( self::MIGRATION_HOOK ) ) {
 			wp_schedule_single_event( time() + 30, self::MIGRATION_HOOK );
+		}
+
+		// Re-schedule a stalled legacy cleanup.
+		if ( 'pending' === get_option( 'sende_legacy_cleanup' ) && ! self::is_migrating() && ! wp_next_scheduled( self::CLEANUP_HOOK ) ) {
+			wp_schedule_single_event( time() + 60, self::CLEANUP_HOOK );
 		}
 	}
 
@@ -330,6 +371,15 @@ PRIMARY KEY  (meta_id),
 KEY sende_email_id (sende_email_id),
 KEY meta_key (meta_key(191))
 ) $collate;
+CREATE TABLE {$wpdb->prefix}sende_campaignmeta (
+meta_id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+sende_campaign_id bigint(20) unsigned NOT NULL DEFAULT 0,
+meta_key varchar(191) DEFAULT NULL,
+meta_value longtext,
+PRIMARY KEY  (meta_id),
+KEY sende_campaign_id (sende_campaign_id),
+KEY meta_key (meta_key(191))
+) $collate;
 ";
 
 		dbDelta( $tables );
@@ -344,10 +394,12 @@ KEY meta_key (meta_key(191))
 	public static function register_tables() {
 		global $wpdb;
 
-		$wpdb->sende_contactmeta = $wpdb->prefix . 'sende_contactmeta';
-		$wpdb->sende_emailmeta   = $wpdb->prefix . 'sende_emailmeta';
-		$wpdb->tables[]          = 'sende_contactmeta';
-		$wpdb->tables[]          = 'sende_emailmeta';
+		$wpdb->sende_contactmeta  = $wpdb->prefix . 'sende_contactmeta';
+		$wpdb->sende_emailmeta    = $wpdb->prefix . 'sende_emailmeta';
+		$wpdb->sende_campaignmeta = $wpdb->prefix . 'sende_campaignmeta';
+		$wpdb->tables[]           = 'sende_contactmeta';
+		$wpdb->tables[]           = 'sende_emailmeta';
+		$wpdb->tables[]           = 'sende_campaignmeta';
 	}
 
 	/**
@@ -413,6 +465,8 @@ KEY meta_key (meta_key(191))
 			 * @since 2.0.0
 			 */
 			do_action( 'sende_cpt_migration_done' );
+
+			self::maybe_queue_cleanup();
 		}
 	}
 
@@ -423,18 +477,19 @@ KEY meta_key (meta_key(191))
 	 * @return void
 	 */
 	protected function migrate_tags() {
-		$terms = get_terms(
-			array(
-				'taxonomy'   => 'sende_contact_tag',
-				'hide_empty' => false,
+		global $wpdb;
+
+		// Read terms with SQL: the legacy taxonomy is no longer registered.
+		$terms = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->prepare(
+				"SELECT t.name, t.slug, tt.description FROM {$wpdb->terms} t
+				 INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_id = t.term_id
+				 WHERE tt.taxonomy = %s",
+				self::LEGACY_TAXONOMY
 			)
 		);
 
-		if ( is_wp_error( $terms ) ) {
-			return;
-		}
-
-		foreach ( $terms as $term ) {
+		foreach ( (array) $terms as $term ) {
 			if ( Tag::find_by_slug( $term->slug ) ) {
 				continue;
 			}
@@ -451,8 +506,8 @@ KEY meta_key (meta_key(191))
 	/**
 	 * Migrate a single CPT contact into the sende_contacts table.
 	 *
-	 * The source post is kept for one release and flagged with _sende_migrated
-	 * so the migration is resumable and reversible.
+	 * The source post is flagged with _sende_migrated so the migration is
+	 * resumable; flagged posts are removed later by the legacy cleanup.
 	 *
 	 * @param int $post_id The contact post ID.
 	 *
@@ -461,7 +516,7 @@ KEY meta_key (meta_key(191))
 	 */
 	protected function migrate_contact( $post_id ) {
 		$post = get_post( $post_id );
-		if ( ! $post || 'sende_contact' !== $post->post_type ) {
+		if ( ! $post || self::LEGACY_POST_TYPE !== $post->post_type ) {
 			return;
 		}
 
@@ -499,38 +554,197 @@ KEY meta_key (meta_key(191))
 			}
 		}
 
-		// Map taxonomy terms to the new tags.
-		$terms = wp_get_object_terms( $post_id, 'sende_contact_tag' );
-		if ( ! is_wp_error( $terms ) && ! empty( $terms ) ) {
-			$tag_ids = array();
-			foreach ( $terms as $term ) {
-				$tag = Tag::find_by_slug( $term->slug );
-				if ( $tag ) {
-					$tag_ids[] = $tag->get_id();
-				}
+		// Map taxonomy terms to the new tags (SQL: the taxonomy is not registered).
+		global $wpdb;
+		$slugs = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->prepare(
+				"SELECT t.slug FROM {$wpdb->term_relationships} tr
+				 INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id
+				 INNER JOIN {$wpdb->terms} t ON t.term_id = tt.term_id
+				 WHERE tr.object_id = %d AND tt.taxonomy = %s",
+				$post_id,
+				self::LEGACY_TAXONOMY
+			)
+		);
+
+		$tag_ids = array();
+		foreach ( (array) $slugs as $slug ) {
+			$tag = Tag::find_by_slug( $slug );
+			if ( $tag ) {
+				$tag_ids[] = $tag->get_id();
 			}
-			if ( ! empty( $tag_ids ) ) {
-				$contact->set_tag_ids( array_merge( $contact->get_tag_ids(), $tag_ids ) );
-			}
+		}
+		if ( ! empty( $tag_ids ) ) {
+			$contact->set_tag_ids( array_merge( $contact->get_tag_ids(), $tag_ids ) );
 		}
 	}
 
 	/**
-	 * Show a progress notice while the migration runs.
+	 * Whether the v1.x migration is still in progress.
 	 *
-	 * @since 2.0.0
+	 * @since 2.7.0
+	 * @return bool
+	 */
+	public static function is_migrating() {
+		return in_array( get_option( 'sende_migration_status' ), array( 'pending', 'running' ), true );
+	}
+
+	/**
+	 * Whether any legacy v1.x posts or taxonomy terms are left in the database.
+	 *
+	 * @since 2.7.0
+	 * @return bool
+	 */
+	public static function has_legacy_data() {
+		global $wpdb;
+
+		$post = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s LIMIT 1", self::LEGACY_POST_TYPE ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		if ( $post ) {
+			return true;
+		}
+
+		$term = $wpdb->get_var( $wpdb->prepare( "SELECT term_taxonomy_id FROM {$wpdb->term_taxonomy} WHERE taxonomy = %s LIMIT 1", self::LEGACY_TAXONOMY ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		return ! empty( $term );
+	}
+
+	/**
+	 * Queue the background removal of migrated v1.x data.
+	 *
+	 * Called after install/upgrade and when the migration finishes. Waits
+	 * while a migration is still running (it re-queues itself when done).
+	 *
+	 * @since 2.7.0
 	 * @return void
 	 */
-	public function migration_notice() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+	public static function maybe_queue_cleanup() {
+		if ( self::is_migrating() ) {
 			return;
 		}
 
-		$status = get_option( 'sende_migration_status' );
-		if ( ! in_array( $status, array( 'pending', 'running' ), true ) ) {
+		/**
+		 * Filter whether migrated v1.x contact posts and tag terms are deleted.
+		 *
+		 * Return false to keep the legacy rows (e.g. to take a manual backup first).
+		 *
+		 * @param bool $cleanup Whether to clean up. Default true.
+		 *
+		 * @since 2.7.0
+		 */
+		if ( ! apply_filters( 'sende_cleanup_legacy_data', true ) || ! self::has_legacy_data() ) {
+			update_option( 'sende_legacy_cleanup', 'done' );
 			return;
 		}
 
-		echo '<div class="notice notice-info"><p>' . esc_html__( 'Send Emails is migrating your contacts to the new storage in the background. Everything keeps working while this runs.', 'send-emails' ) . '</p></div>';
+		update_option( 'sende_legacy_cleanup', 'pending' );
+		if ( ! wp_next_scheduled( self::CLEANUP_HOOK ) ) {
+			wp_schedule_single_event( time() + 30, self::CLEANUP_HOOK );
+		}
+	}
+
+	/**
+	 * Delete a batch of migrated v1.x contact posts, then the legacy terms.
+	 *
+	 * Only posts flagged `_sende_migrated` are removed, so data that has not
+	 * been migrated is never lost. Re-schedules itself until nothing is left.
+	 *
+	 * @since 2.7.0
+	 * @return void
+	 */
+	public function run_cleanup_batch() {
+		global $wpdb;
+
+		if ( 'pending' !== get_option( 'sende_legacy_cleanup' ) || self::is_migrating() ) {
+			return;
+		}
+
+		$post_ids = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->prepare(
+				"SELECT p.ID FROM {$wpdb->posts} p
+				 INNER JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key = '_sende_migrated'
+				 WHERE p.post_type = %s
+				 ORDER BY p.ID ASC
+				 LIMIT %d",
+				self::LEGACY_POST_TYPE,
+				self::CLEANUP_BATCH_SIZE
+			)
+		);
+
+		if ( ! empty( $post_ids ) ) {
+			$ids = implode( ',', array_map( 'absint', $post_ids ) );
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE post_id IN ( {$ids} )" );
+			$wpdb->query( "DELETE FROM {$wpdb->term_relationships} WHERE object_id IN ( {$ids} )" );
+			$wpdb->query( "DELETE FROM {$wpdb->posts} WHERE ID IN ( {$ids} )" );
+			// phpcs:enable
+			foreach ( $post_ids as $post_id ) {
+				clean_post_cache( (int) $post_id );
+			}
+
+			wp_schedule_single_event( time() + 15, self::CLEANUP_HOOK );
+			return;
+		}
+
+		// Unmigrated posts still exist (e.g. re-added by an old snippet): keep their terms.
+		$remaining = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s LIMIT 1", self::LEGACY_POST_TYPE ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		if ( ! $remaining ) {
+			self::delete_legacy_terms();
+		}
+
+		update_option( 'sende_legacy_cleanup', 'done' );
+
+		/**
+		 * Fires when migrated v1.x data has been removed.
+		 *
+		 * @since 2.7.0
+		 */
+		do_action( 'sende_legacy_cleanup_done' );
+	}
+
+	/**
+	 * Delete every term of the legacy taxonomy with SQL.
+	 *
+	 * @since 2.7.0
+	 * @return void
+	 */
+	public static function delete_legacy_terms() {
+		global $wpdb;
+
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT term_id, term_taxonomy_id FROM {$wpdb->term_taxonomy} WHERE taxonomy = %s", self::LEGACY_TAXONOMY ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		if ( empty( $rows ) ) {
+			return;
+		}
+
+		$tt_ids   = implode( ',', array_map( 'absint', wp_list_pluck( $rows, 'term_taxonomy_id' ) ) );
+		$term_ids = implode( ',', array_map( 'absint', wp_list_pluck( $rows, 'term_id' ) ) );
+
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$wpdb->query( "DELETE FROM {$wpdb->term_relationships} WHERE term_taxonomy_id IN ( {$tt_ids} )" );
+		$wpdb->query( "DELETE FROM {$wpdb->term_taxonomy} WHERE term_taxonomy_id IN ( {$tt_ids} )" );
+		// Shared terms (pre-4.3 split-term edge case) stay while another taxonomy uses them.
+		$wpdb->query( "DELETE FROM {$wpdb->termmeta} WHERE term_id IN ( {$term_ids} ) AND term_id NOT IN ( SELECT term_id FROM {$wpdb->term_taxonomy} )" );
+		$wpdb->query( "DELETE FROM {$wpdb->terms} WHERE term_id IN ( {$term_ids} ) AND term_id NOT IN ( SELECT term_id FROM {$wpdb->term_taxonomy} )" );
+		// phpcs:enable
+
+		wp_cache_set_last_changed( 'terms' );
+	}
+
+	/**
+	 * Run a cleanup batch inline on admin requests as a WP-Cron fallback.
+	 *
+	 * @since 2.7.0
+	 * @return void
+	 */
+	public function maybe_run_fallback_cleanup() {
+		if ( wp_doing_ajax() || wp_doing_cron() || 'pending' !== get_option( 'sende_legacy_cleanup' ) || self::is_migrating() ) {
+			return;
+		}
+
+		if ( get_transient( 'sende_cleanup_lock' ) ) {
+			return;
+		}
+
+		set_transient( 'sende_cleanup_lock', 1, MINUTE_IN_SECONDS );
+		$this->run_cleanup_batch();
 	}
 }

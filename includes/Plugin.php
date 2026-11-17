@@ -127,7 +127,6 @@ class Plugin {
 	protected function init_hooks() {
 		register_activation_hook( SENDEMAILS_FILE, array( $this, 'activate' ) );
 		add_action( 'init', array( $this, 'load_textdomain' ) );
-		add_action( 'admin_notices', array( $this, 'display_flash_notices' ), 12 );
 		add_action( 'init', array( $this, 'init' ), 0 );
 		add_action( 'rest_api_init', array( $this, 'register_rest_controllers' ) );
 
@@ -181,47 +180,8 @@ class Plugin {
 	 * @return void
 	 */
 	public function flash_notice( $notice = '', $type = 'success', $dismissible = true ) {
-		$notices          = get_option( 'sende_flash_notices', array() );
-		$dismissible_text = ( $dismissible ) ? 'is-dismissible' : '';
-
-		// Add new notice.
-		array_push(
-			$notices,
-			array(
-				'notice'      => wp_kses_post( $notice ),
-				'type'        => sanitize_key( $type ),
-				'dismissible' => $dismissible_text,
-			)
-		);
-
-		// Update the notices array.
-		update_option( 'sende_flash_notices', $notices );
-	}
-
-	/**
-	 * Display flash notices after that, remove the option to prevent notices being displayed forever.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public function display_flash_notices() {
-		$notices = get_option( 'sende_flash_notices', array() );
-
-		foreach ( $notices as $notice ) {
-			echo wp_kses_post(
-				sprintf(
-					'<div class="notice notice-%1$s %2$s"><p>%3$s</p></div>',
-					esc_attr( $notice['type'] ),
-					esc_attr( $notice['dismissible'] ),
-					esc_html( $notice['notice'] ),
-				)
-			);
-		}
-
-		// Reset options to prevent notices being displayed forever.
-		if ( ! empty( $notices ) ) {
-			delete_option( 'sende_flash_notices' );
-		}
+		// All admin notices live in Admin\Notices since 2.7.0.
+		Admin\Notices::add_flash( $notice, $type, $dismissible );
 	}
 
 	/**
@@ -232,8 +192,6 @@ class Plugin {
 	 * @return void
 	 */
 	public function init() {
-		// CPT registration is kept for one release so the v1.x migration can read from it.
-		new PostTypes();
 		new Installer();
 		new Emails\Queue();
 		new Automations\Engine();
@@ -244,6 +202,7 @@ class Plugin {
 			new Admin\Admin();
 			new Admin\Menu();
 			new Admin\Actions();
+			new Admin\Notices();
 		}
 
 		/**

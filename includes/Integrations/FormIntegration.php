@@ -69,6 +69,18 @@ abstract class FormIntegration {
 	abstract public function is_available();
 
 	/**
+	 * Whether the target plugin is no longer maintained. Deprecated
+	 * integrations keep working while their plugin is active but are hidden
+	 * otherwise, and the UI suggests the replacement.
+	 *
+	 * @since 2.7.0
+	 * @return bool
+	 */
+	public function is_deprecated() {
+		return false;
+	}
+
+	/**
 	 * Hook the target plugin's submission event. Called only when the
 	 * integration is available AND enabled — inactive integrations cost
 	 * nothing at runtime.

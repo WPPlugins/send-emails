@@ -133,6 +133,7 @@ class Integrations extends Controller {
 			'id'          => $integration->get_id(),
 			'name'        => $integration->get_name(),
 			'available'   => $integration->is_available(),
+			'deprecated'  => $integration->is_deprecated(),
 			'enabled'     => ! empty( $settings['enabled'] ),
 			'tag_ids'     => wp_parse_id_list( $settings['tag_ids'] ),
 			'optin_field' => (string) $settings['optin_field'],

@@ -34,6 +34,7 @@ $sende_tables = array(
 	'sende_emails',
 	'sende_emailmeta',
 	'sende_campaigns',
+	'sende_campaignmeta',
 	'sende_automations',
 	'sende_automation_runs',
 );
@@ -42,25 +43,22 @@ foreach ( $sende_tables as $sende_table ) {
 	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}{$sende_table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 }
 
-// Remove legacy v1.x CPT contacts and their meta.
-$sende_post_ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'sende_contact'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-foreach ( $sende_post_ids as $sende_post_id ) {
-	wp_delete_post( (int) $sende_post_id, true );
-}
+// Remove legacy v1.x CPT contacts and their meta (left over if the cleanup never finished).
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+$wpdb->query( "DELETE pm FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE p.post_type = 'sende_contact'" );
+$wpdb->query( "DELETE tr FROM {$wpdb->term_relationships} tr INNER JOIN {$wpdb->posts} p ON p.ID = tr.object_id WHERE p.post_type = 'sende_contact'" );
+$wpdb->query( "DELETE FROM {$wpdb->posts} WHERE post_type = 'sende_contact'" );
 
-// Remove legacy taxonomy terms.
-$sende_terms = get_terms(
-	array(
-		'taxonomy'   => 'sende_contact_tag',
-		'hide_empty' => false,
-		'fields'     => 'ids',
-	)
-);
-if ( ! is_wp_error( $sende_terms ) ) {
-	foreach ( $sende_terms as $sende_term_id ) {
-		wp_delete_term( (int) $sende_term_id, 'sende_contact_tag' );
-	}
+// Remove legacy taxonomy terms with SQL (the taxonomy is no longer registered).
+$sende_term_ids = $wpdb->get_col( "SELECT term_id FROM {$wpdb->term_taxonomy} WHERE taxonomy = 'sende_contact_tag'" );
+$wpdb->query( "DELETE tr FROM {$wpdb->term_relationships} tr INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id WHERE tt.taxonomy = 'sende_contact_tag'" );
+$wpdb->query( "DELETE FROM {$wpdb->term_taxonomy} WHERE taxonomy = 'sende_contact_tag'" );
+if ( ! empty( $sende_term_ids ) ) {
+	$sende_term_ids = implode( ',', array_map( 'absint', $sende_term_ids ) );
+	$wpdb->query( "DELETE FROM {$wpdb->termmeta} WHERE term_id IN ( {$sende_term_ids} ) AND term_id NOT IN ( SELECT term_id FROM {$wpdb->term_taxonomy} )" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	$wpdb->query( "DELETE FROM {$wpdb->terms} WHERE term_id IN ( {$sende_term_ids} ) AND term_id NOT IN ( SELECT term_id FROM {$wpdb->term_taxonomy} )" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 }
+// phpcs:enable
 
 // Delete plugin options (current names plus the pre-2.6 `sendemails_*` names).
 $sende_options = array(
@@ -70,6 +68,7 @@ $sende_options = array(
 	'sende_flash_notices',
 	'sende_migration_status',
 	'sende_tags_migrated',
+	'sende_legacy_cleanup',
 	'sende_attributed_revenue',
 	'sende_integrations',
 	'sendemails_version',
@@ -91,3 +90,8 @@ $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'sende\\_impo
 
 // Clear scheduled migration events.
 wp_clear_scheduled_hook( 'sende_migrate_cpt_contacts' );
+wp_clear_scheduled_hook( 'sende_cleanup_legacy_contacts' );
+
+// Remove admin notice state (dismissed / remind-later flags).
+$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'sende\_notice\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+delete_transient( 'sende_notices_last_cleanup' );

@@ -218,6 +218,23 @@ class Queue {
 	 * @return int Number of emails attempted.
 	 */
 	protected function process_campaign( Campaign $campaign, $limit ) {
+		/**
+		 * Filter how many emails a sending campaign may send this tick.
+		 *
+		 * Return 0 to hold the campaign (e.g. Pro A/B testing caps the test
+		 * slice, then moves the campaign to its own waiting status). An
+		 * add-on that changes the status here stops the batch too.
+		 *
+		 * @param int      $limit Max emails for this campaign now.
+		 * @param Campaign $campaign The campaign.
+		 *
+		 * @since 2.7.0
+		 */
+		$limit = (int) apply_filters( 'sende_campaign_batch_limit', $limit, $campaign );
+		if ( $limit <= 0 || 'sending' !== $campaign->status ) {
+			return 0;
+		}
+
 		$contacts = $this->get_pending_recipients( $campaign, $limit );
 
 		if ( empty( $contacts ) ) {
@@ -256,7 +273,30 @@ class Queue {
 	public static function send_to_contact( Campaign $campaign, Contact $contact ) {
 		// Normalize before the footer is appended — its <p> tag would otherwise
 		// make the Mailer treat a plain-text body as HTML and skip it.
-		$body = Mailer::normalize_body( (string) $campaign->body );
+		/**
+		 * Filter a campaign's subject and body for one recipient, before
+		 * merge tags and the unsubscribe footer are applied.
+		 *
+		 * Pro A/B testing swaps in the variant assigned to the contact.
+		 *
+		 * @param array    $content  Keys `subject` and `body`.
+		 * @param Campaign $campaign The campaign.
+		 * @param Contact  $contact  The recipient.
+		 *
+		 * @since 2.7.0
+		 */
+		$content = (array) apply_filters(
+			'sende_campaign_content',
+			array(
+				'subject' => (string) $campaign->subject,
+				'body'    => (string) $campaign->body,
+			),
+			$campaign,
+			$contact
+		);
+		$subject = isset( $content['subject'] ) ? (string) $content['subject'] : (string) $campaign->subject;
+
+		$body = Mailer::normalize_body( isset( $content['body'] ) ? (string) $content['body'] : (string) $campaign->body );
 
 		// Bulk email must carry an unsubscribe link; append the footer when
 		// the author did not place the merge tag themselves.
@@ -287,7 +327,7 @@ class Queue {
 		return Mailer::send(
 			array(
 				'to'          => $contact->email,
-				'subject'     => MergeTags::parse( $campaign->subject, $contact ),
+				'subject'     => MergeTags::parse( $subject, $contact ),
 				'message'     => MergeTags::parse( $body, $contact ),
 				'headers'     => array(
 					'List-Unsubscribe: <' . $unsubscribe_url . '>',
@@ -373,6 +413,24 @@ class Queue {
 		} elseif ( 'contacts' === $query['type'] ) {
 			$contact_ids = ! empty( $query['contact_ids'] ) ? implode( ',', wp_parse_id_list( $query['contact_ids'] ) ) : '0';
 			$where      .= " AND c.id IN ({$contact_ids})";
+		}
+
+		/**
+		 * Filter the JOIN/WHERE SQL fragments that select campaign recipients.
+		 *
+		 * Add-on recipient types (Pro segments) scope recipients here. The
+		 * fragments run unprepared: escape every value you add. The contacts
+		 * table is aliased `c`; subscribed-only is always re-enforced.
+		 *
+		 * @param array $sql   [ string $join, string $where ].
+		 * @param array $query Normalized recipient query.
+		 *
+		 * @since 2.7.0
+		 */
+		$sql = (array) apply_filters( 'sende_campaign_recipient_sql', array( $join, $where ), $query );
+		if ( 2 === count( $sql ) ) {
+			list( $join, $where ) = array_values( $sql );
+			$where                = "c.status = 'subscribed' AND ( {$where} )";
 		}
 
 		// Purchase-based filter (Woo/EDD sync writes _sende_orders_count).

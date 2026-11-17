@@ -72,6 +72,7 @@ class Integrations {
 		$classes = apply_filters(
 			'sende_form_integrations',
 			array(
+				Forming::class,
 				BeautyForms::class,
 				ContactForm7::class,
 				WPForms::class,
@@ -91,6 +92,11 @@ class Integrations {
 			}
 
 			$integration = new $class();
+
+			// Unmaintained plugins are only listed while they are still active.
+			if ( $integration->is_deprecated() && ! $integration->is_available() ) {
+				continue;
+			}
 
 			$this->integrations[ $integration->get_id() ] = $integration;
 

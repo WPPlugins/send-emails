@@ -47,6 +47,14 @@ class Campaign extends Model {
 	protected $object_type = 'campaign';
 
 	/**
+	 * Meta type (`sende_campaignmeta`, add-on data such as A/B variants).
+	 *
+	 * @since 2.7.0
+	 * @var string
+	 */
+	protected $meta_type = 'sende_campaign';
+
+	/**
 	 * Columns with defaults.
 	 *
 	 * @var array
@@ -99,12 +107,26 @@ class Campaign extends Model {
 	 * @return array
 	 */
 	public static function get_statuses() {
-		return array(
-			'draft'     => __( 'Draft', 'send-emails' ),
-			'scheduled' => __( 'Scheduled', 'send-emails' ),
-			'sending'   => __( 'Sending', 'send-emails' ),
-			'sent'      => __( 'Sent', 'send-emails' ),
-			'paused'    => __( 'Paused', 'send-emails' ),
+		/**
+		 * Filter the campaign statuses.
+		 *
+		 * Add-ons add their own holding status (e.g. Pro "ab_testing" while
+		 * an A/B test waits for results). The queue only sends `sending`
+		 * campaigns, so a custom status pauses delivery by construction.
+		 *
+		 * @param array $statuses Status => label.
+		 *
+		 * @since 2.7.0
+		 */
+		return apply_filters(
+			'sende_campaign_statuses',
+			array(
+				'draft'     => __( 'Draft', 'send-emails' ),
+				'scheduled' => __( 'Scheduled', 'send-emails' ),
+				'sending'   => __( 'Sending', 'send-emails' ),
+				'sent'      => __( 'Sent', 'send-emails' ),
+				'paused'    => __( 'Paused', 'send-emails' ),
+			)
 		);
 	}
 
@@ -135,12 +157,37 @@ class Campaign extends Model {
 	public function get_recipient_query() {
 		$recipients = (array) $this->recipients;
 
-		return array(
-			'type'        => isset( $recipients['type'] ) && in_array( $recipients['type'], array( 'all', 'tags', 'contacts' ), true ) ? $recipients['type'] : 'all',
+		/**
+		 * Filter the recipient types a campaign may target.
+		 *
+		 * Add-ons add their own type (e.g. Pro "segment") and scope it via
+		 * the `sende_campaign_recipient_sql` filter.
+		 *
+		 * @param string[] $types Recipient types.
+		 *
+		 * @since 2.7.0
+		 */
+		$types = (array) apply_filters( 'sende_campaign_recipient_types', array( 'all', 'tags', 'contacts' ) );
+
+		$query = array(
+			'type'        => isset( $recipients['type'] ) && in_array( $recipients['type'], $types, true ) ? $recipients['type'] : 'all',
 			'tag_ids'     => isset( $recipients['tag_ids'] ) ? wp_parse_id_list( $recipients['tag_ids'] ) : array(),
 			'contact_ids' => isset( $recipients['contact_ids'] ) ? wp_parse_id_list( $recipients['contact_ids'] ) : array(),
 			'purchased'   => isset( $recipients['purchased'] ) && in_array( $recipients['purchased'], array( 'yes', 'no' ), true ) ? $recipients['purchased'] : '',
 		);
+
+		/**
+		 * Filter the normalized campaign recipient query.
+		 *
+		 * Add-ons keep their own keys here (e.g. `segment_id`); unknown keys
+		 * are dropped unless this filter restores them from `$recipients`.
+		 *
+		 * @param array $query Normalized query.
+		 * @param array $recipients Raw stored recipients.
+		 *
+		 * @since 2.7.0
+		 */
+		return (array) apply_filters( 'sende_campaign_recipient_query', $query, $recipients );
 	}
 
 	/**

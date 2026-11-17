@@ -181,6 +181,18 @@ class Campaigns extends Controller {
 			return $saved;
 		}
 
+		/**
+		 * Fires after a campaign was created or updated through the REST API.
+		 *
+		 * Add-ons save their own request fields here (into campaign meta).
+		 *
+		 * @param Campaign         $campaign The campaign.
+		 * @param \WP_REST_Request $request The request.
+		 *
+		 * @since 2.7.0
+		 */
+		do_action( 'sende_rest_campaign_saved', $campaign, $request );
+
 		return rest_ensure_response( $this->prepare_item( $campaign, true ) );
 	}
 
@@ -210,6 +222,9 @@ class Campaigns extends Controller {
 			$saved->add_data( array( 'status' => 400 ) );
 			return $saved;
 		}
+
+		/** This action is documented in includes/API/Campaigns.php */
+		do_action( 'sende_rest_campaign_saved', $campaign, $request );
 
 		return rest_ensure_response( $this->prepare_item( $campaign, true ) );
 	}
@@ -427,12 +442,16 @@ class Campaigns extends Controller {
 			$data['body'] = wp_kses_post( $request['body'] );
 		}
 		if ( null !== $request['recipients'] ) {
-			$recipients         = (array) $request['recipients'];
-			$data['recipients'] = array(
-				'type'        => isset( $recipients['type'] ) ? sanitize_key( $recipients['type'] ) : 'all',
-				'tag_ids'     => isset( $recipients['tag_ids'] ) ? wp_parse_id_list( $recipients['tag_ids'] ) : array(),
-				'contact_ids' => isset( $recipients['contact_ids'] ) ? wp_parse_id_list( $recipients['contact_ids'] ) : array(),
-				'purchased'   => isset( $recipients['purchased'] ) ? sanitize_key( $recipients['purchased'] ) : '',
+			$recipients = (array) $request['recipients'];
+			// Extra keys (add-on recipient types, e.g. Pro `segment_id`) are kept, sanitized.
+			$data['recipients'] = array_merge(
+				map_deep( $recipients, 'sanitize_text_field' ),
+				array(
+					'type'        => isset( $recipients['type'] ) ? sanitize_key( $recipients['type'] ) : 'all',
+					'tag_ids'     => isset( $recipients['tag_ids'] ) ? wp_parse_id_list( $recipients['tag_ids'] ) : array(),
+					'contact_ids' => isset( $recipients['contact_ids'] ) ? wp_parse_id_list( $recipients['contact_ids'] ) : array(),
+					'purchased'   => isset( $recipients['purchased'] ) ? sanitize_key( $recipients['purchased'] ) : '',
+				)
 			);
 		}
 

@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit14cad4ecd67aa56b5ab27195ca28e8d2
+class ComposerStaticInit6c2dbaf62e883c4b0e3c12ef28d871c9
 {
     public static $prefixLengthsPsr4 = array (
         'S' =>
@@ -34,6 +34,7 @@ class ComposerStaticInit14cad4ecd67aa56b5ab27195ca28e8d2
         'SendEmails\\Admin\\Actions' => __DIR__ . '/../..' . '/includes/Admin/Actions.php',
         'SendEmails\\Admin\\Admin' => __DIR__ . '/../..' . '/includes/Admin/Admin.php',
         'SendEmails\\Admin\\Menu' => __DIR__ . '/../..' . '/includes/Admin/Menu.php',
+        'SendEmails\\Admin\\Notices' => __DIR__ . '/../..' . '/includes/Admin/Notices.php',
         'SendEmails\\Automations\\Engine' => __DIR__ . '/../..' . '/includes/Automations/Engine.php',
         'SendEmails\\Emails\\Mailer' => __DIR__ . '/../..' . '/includes/Emails/Mailer.php',
         'SendEmails\\Emails\\MergeTags' => __DIR__ . '/../..' . '/includes/Emails/MergeTags.php',
@@ -45,6 +46,7 @@ class ComposerStaticInit14cad4ecd67aa56b5ab27195ca28e8d2
         'SendEmails\\Integrations\\FluentForms' => __DIR__ . '/../..' . '/includes/Integrations/FluentForms.php',
         'SendEmails\\Integrations\\FormIntegration' => __DIR__ . '/../..' . '/includes/Integrations/FormIntegration.php',
         'SendEmails\\Integrations\\Formidable' => __DIR__ . '/../..' . '/includes/Integrations/Formidable.php',
+        'SendEmails\\Integrations\\Forming' => __DIR__ . '/../..' . '/includes/Integrations/Forming.php',
         'SendEmails\\Integrations\\GravityForms' => __DIR__ . '/../..' . '/includes/Integrations/GravityForms.php',
         'SendEmails\\Integrations\\Integrations' => __DIR__ . '/../..' . '/includes/Integrations/Integrations.php',
         'SendEmails\\Integrations\\NinjaForms' => __DIR__ . '/../..' . '/includes/Integrations/NinjaForms.php',
@@ -59,15 +61,14 @@ class ComposerStaticInit14cad4ecd67aa56b5ab27195ca28e8d2
         'SendEmails\\Models\\Model' => __DIR__ . '/../..' . '/includes/Models/Model.php',
         'SendEmails\\Models\\Tag' => __DIR__ . '/../..' . '/includes/Models/Tag.php',
         'SendEmails\\Plugin' => __DIR__ . '/../..' . '/includes/Plugin.php',
-        'SendEmails\\PostTypes' => __DIR__ . '/../..' . '/includes/PostTypes.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit14cad4ecd67aa56b5ab27195ca28e8d2::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit14cad4ecd67aa56b5ab27195ca28e8d2::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit14cad4ecd67aa56b5ab27195ca28e8d2::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit6c2dbaf62e883c4b0e3c12ef28d871c9::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit6c2dbaf62e883c4b0e3c12ef28d871c9::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit6c2dbaf62e883c4b0e3c12ef28d871c9::$classMap;
 
         }, null, ClassLoader::class);
     }

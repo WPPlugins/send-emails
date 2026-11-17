@@ -13,9 +13,12 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Class BeautyForms.
  *
- * First-class integration with our BeautyForms block form builder.
+ * Integration with the BeautyForms block form builder.
  *
  * @since 2.3.0
+ * @deprecated 2.7.0 BeautyForms is no longer maintained; Forming Forms
+ *                   (Integrations\Forming) is the recommended replacement.
+ *                   Kept so sites still running BeautyForms keep capturing leads.
  */
 class BeautyForms extends FormIntegration {
 
@@ -32,7 +35,17 @@ class BeautyForms extends FormIntegration {
 	 * @since 2.3.0
 	 */
 	public function __construct() {
-		$this->name = __( 'BeautyForms', 'send-emails' );
+		$this->name = __( 'BeautyForms (no longer maintained)', 'send-emails' );
+	}
+
+	/**
+	 * BeautyForms is no longer maintained.
+	 *
+	 * @since 2.7.0
+	 * @return bool
+	 */
+	public function is_deprecated() {
+		return true;
 	}
 
 	/**

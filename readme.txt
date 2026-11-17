@@ -2,7 +2,7 @@
 Contributors: beautifulplugins
 Tags: email, email marketing, newsletter, automation, send emails
 Tested up to: 7.1
-Stable tag: 2.6.1
+Stable tag: 2.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ Newsletter, Automation & Email Marketing for WordPress to send emails, create em
 
 Send Emails — Email Marketing Plugin is a straightforward solution for WordPress administrators who need to send emails quickly and efficiently directly from the WordPress admin dashboard. Send Emails is a simple and efficient email marketing plugin that allows administrators to easily send emails directly from the WordPress admin panel. With support for multiple recipients, CC, BCC, attachments, and rich text editing, this plugin makes it easy to manage and send personalized email campaigns. Send Emails is fully responsive, customizable, and lightweight, making it the perfect solution for managing your email marketing efforts. Download Send Emails today and start sending emails, creating email campaigns, and tracking email performance on your website!
 
-[**🚀 Upgrade to Pro**](https://beautifulplugins.com/plugins/send-emails-pro/) | [**📄 Plugin Documentation**](https://beautifulplugins.com/docs/send-emails/) | [**💻 Support**](https://beautifulplugins.com/support/)
+[**🚀 Upgrade to Pro**](https://beautifulplugins.com/plugins/send-emails-pro/) | [**💻 Live Demo Site**](https://demo.beautifulplugins.com/send-emails/) | [**📄 Plugin Documentation**](https://beautifulplugins.com/docs/send-emails/) | [**🎧 Support**](https://beautifulplugins.com/support/)
 
 === ✨ Key Features of Send Emails ===
 - **Newsletter Campaigns** - Design and send professional newsletters.
@@ -175,6 +175,16 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 8. Settings — Configure plugin settings, sender details, and email preferences.
 
 == Changelog ==
+= 2.7.0 =
+* New: Forming Forms (forming-form-builder) is now the first-class form integration, with an Install / Activate button on the Integrations screen. BeautyForms is no longer maintained: sites still running it keep capturing leads and see a notice recommending Forming.
+* New: Visual email editor for Compose, Campaigns and Automations — formatting toolbar, HTML source view, live preview, one-click merge tags and starter templates (plain, newsletter, announcement).
+* New: All admin notices are handled by one Notices class: promotional notices (with Remind Me Later / Dismiss), one-time flash messages and the migration progress notice. Promotional notices load their script only when shown and never appear while Send Emails Pro is active.
+* New: Helpful sidebar on Settings, Compose and Integrations with documentation, support and recommended plugins.
+* Improvement: The old v1.x contact data (already migrated to the new tables) is cleaned up automatically in the background. Filter `sende_cleanup_legacy_data` keeps it.
+* Improvement: Legacy contact helpers and form handlers now use the new contact tables.
+* Dev: New campaign extension points — `sende_campaign_recipient_types`, `sende_campaign_recipient_query`, `sende_campaign_recipient_sql`, `sende_campaign_content`, `sende_campaign_batch_limit`, `sende_campaign_statuses`, `sende_rest_campaign_saved`, campaign meta (`sende_campaignmeta`), and JS filters for the campaign editor, contacts columns, email templates and sidebar.
+* Dev: PHPUnit test suite (`composer test`).
+
 = 2.6.1 (21 August 2026) =
 * Compatibility: Tested with WordPress 7.1.
 

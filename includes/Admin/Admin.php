@@ -167,6 +167,23 @@ class Admin {
 			true
 		);
 
+		/**
+		 * Filter the screens that load the email editor (core TinyMCE +
+		 * media library) used by the EmailEditor component.
+		 *
+		 * @param string[] $screen_ids Screen IDs.
+		 *
+		 * @since 2.7.0
+		 */
+		$editor_screens = apply_filters(
+			'sende_admin_editor_screen_ids',
+			array( 'send-emails_page_sende-compose', 'send-emails_page_sende-campaigns', 'send-emails_page_sende-automations' )
+		);
+		if ( in_array( $hook, $editor_screens, true ) ) {
+			wp_enqueue_editor();
+			wp_enqueue_media();
+		}
+
 		wp_enqueue_style( 'wp-components' );
 		wp_enqueue_style(
 			'sende-dataviews',
@@ -194,11 +211,26 @@ class Admin {
 		 *
 		 * @since 2.0.0
 		 */
-		// Direct wordpress.org installer when the user may install plugins,
-		// otherwise the plugin-information screen for the same slug.
-		$beautyforms_install_url = current_user_can( 'install_plugins' )
-			? wp_nonce_url( self_admin_url( 'update.php?action=install-plugin&plugin=beautyforms-form-builder' ), 'install-plugin_beautyforms-form-builder' )
-			: self_admin_url( 'plugin-install.php?tab=plugin-information&plugin=beautyforms-form-builder' );
+		// Forming Forms (recommended form builder): activate it when already
+		// installed, otherwise the wordpress.org installer (or its info screen
+		// for users who may not install plugins).
+		$forming_file = 'forming-form-builder/forming-form-builder.php';
+		if ( file_exists( WP_PLUGIN_DIR . '/' . $forming_file ) && current_user_can( 'activate_plugins' ) ) {
+			$forming = array(
+				'action' => 'activate',
+				'url'    => wp_nonce_url( self_admin_url( 'plugins.php?action=activate&plugin=' . rawurlencode( $forming_file ) ), 'activate-plugin_' . $forming_file ),
+			);
+		} elseif ( current_user_can( 'install_plugins' ) ) {
+			$forming = array(
+				'action' => 'install',
+				'url'    => wp_nonce_url( self_admin_url( 'update.php?action=install-plugin&plugin=forming-form-builder' ), 'install-plugin_forming-form-builder' ),
+			);
+		} else {
+			$forming = array(
+				'action' => 'view',
+				'url'    => self_admin_url( 'plugin-install.php?tab=plugin-information&plugin=forming-form-builder' ),
+			);
+		}
 
 		$data = apply_filters(
 			'sende_admin_app_data',
@@ -215,7 +247,7 @@ class Admin {
 					'conditions' => \SendEmails\Automations\Engine::get_condition_types(),
 					'statuses'   => \SendEmails\Models\AutomationRun::get_statuses(),
 				),
-				'beautyformsInstallUrl' => $beautyforms_install_url,
+				'forming'               => $forming,
 				'countries'             => sende_get_countries(),
 				'composeUrl'            => admin_url( 'admin.php?page=sende-compose' ),
 				'menu'                  => array(
@@ -267,6 +299,28 @@ class Admin {
 				),
 				'supportUrl'            => 'https://beautifulplugins.com/support/',
 				'upgradeUrl'            => 'https://beautifulplugins.com/plugins/send-emails-pro/',
+				/**
+				 * Filter the admin pages that show the right-hand sidebar
+				 * (Pro promo, support, other plugins). Keep list pages out.
+				 *
+				 * @param string[] $pages Page slugs.
+				 *
+				 * @since 2.7.0
+				 */
+				'sidebarPages'          => array_values( (array) apply_filters( 'sende_admin_sidebar_pages', array( 'settings', 'compose', 'integrations' ) ) ),
+				'links'                 => array(
+					'pro'     => add_query_arg(
+						array(
+							'utm_source'   => 'plugin',
+							'utm_medium'   => 'sidebar',
+							'utm_campaign' => 'go-pro',
+						),
+						'https://beautifulplugins.com/plugins/send-emails-pro/'
+					),
+					'docs'    => 'https://beautifulplugins.com/docs/send-emails/',
+					'support' => 'https://beautifulplugins.com/support/',
+					'review'  => 'https://wordpress.org/support/plugin/send-emails/reviews/#new-post',
+				),
 			)
 		);
 
