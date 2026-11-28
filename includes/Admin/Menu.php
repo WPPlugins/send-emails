@@ -31,6 +31,24 @@ class Menu {
 	public function register_menus() {
 		add_submenu_page(
 			'send-emails',
+			__( 'Campaigns', 'send-emails' ),
+			__( 'Campaigns', 'send-emails' ),
+			sende_get_capability(),
+			'sende-campaigns',
+			array( $this, 'campaigns_page' )
+		);
+
+		add_submenu_page(
+			'send-emails',
+			__( 'Automations', 'send-emails' ),
+			__( 'Automations', 'send-emails' ),
+			sende_get_capability(),
+			'sende-automations',
+			array( $this, 'automations_page' )
+		);
+
+		add_submenu_page(
+			'send-emails',
 			__( 'Compose', 'send-emails' ),
 			__( 'Compose', 'send-emails' ),
 			sende_get_capability(),
@@ -40,11 +58,11 @@ class Menu {
 
 		add_submenu_page(
 			'send-emails',
-			__( 'Campaigns', 'send-emails' ),
-			__( 'Campaigns', 'send-emails' ),
+			__( 'Email Templates', 'send-emails' ),
+			__( 'Templates', 'send-emails' ),
 			sende_get_capability(),
-			'sende-campaigns',
-			array( $this, 'campaigns_page' )
+			'sende-templates',
+			array( $this, 'templates_page' )
 		);
 
 		add_submenu_page(
@@ -63,15 +81,6 @@ class Menu {
 			sende_get_capability(),
 			'sende-tags',
 			array( $this, 'tags_page' )
-		);
-
-		add_submenu_page(
-			'send-emails',
-			__( 'Automations', 'send-emails' ),
-			__( 'Automations', 'send-emails' ),
-			sende_get_capability(),
-			'sende-automations',
-			array( $this, 'automations_page' )
 		);
 
 		add_submenu_page(
@@ -111,6 +120,16 @@ class Menu {
 	 */
 	public function campaigns_page() {
 		Admin::render_app( 'campaigns' );
+	}
+
+	/**
+	 * Render the email templates page.
+	 *
+	 * @since 2.8.0
+	 * @return void
+	 */
+	public function templates_page() {
+		Admin::render_app( 'templates' );
 	}
 
 	/**

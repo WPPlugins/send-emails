@@ -9,6 +9,8 @@
 namespace SendEmails\API;
 
 use SendEmails\Emails\Mailer;
+use SendEmails\Emails\MergeTags;
+use SendEmails\Models\Contact;
 use SendEmails\Models\Email;
 
 defined( 'ABSPATH' ) || exit;
@@ -56,6 +58,16 @@ class Emails extends Controller {
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'send' ),
 				'permission_callback' => array( $this, 'create_item_permissions_check' ),
+			)
+		);
+
+		register_rest_route(
+			$this->namespace,
+			'/' . $this->rest_base . '/onboarding',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'get_onboarding' ),
+				'permission_callback' => array( $this, 'get_items_permissions_check' ),
 			)
 		);
 
@@ -129,13 +141,19 @@ class Emails extends Controller {
 			return new \WP_Error( 'missing_fields', __( 'The "to" and "subject" fields are required.', 'send-emails' ), array( 'status' => 400 ) );
 		}
 
+		// Merge tags (templates use them): personalised for a single known
+		// contact, otherwise only site-level tags resolve (contact tags are
+		// stripped rather than sent as literal {{tags}}).
+		$recipients = wp_parse_list( $to );
+		$contact    = 1 === count( $recipients ) ? Contact::find_by_email( sanitize_email( $recipients[0] ) ) : null;
+
 		$result = Mailer::send(
 			array(
 				'to'      => $to,
 				'cc'      => sanitize_text_field( (string) $request['cc'] ),
 				'bcc'     => sanitize_text_field( (string) $request['bcc'] ),
-				'subject' => $subject,
-				'message' => wp_kses_post( (string) $request['message'] ),
+				'subject' => MergeTags::parse( $subject, $contact ),
+				'message' => MergeTags::parse( wp_kses_post( (string) $request['message'] ), $contact ),
 			),
 			$request->get_file_params()
 		);
@@ -146,6 +164,36 @@ class Emails extends Controller {
 		}
 
 		return rest_ensure_response( array( 'sent' => true ) );
+	}
+
+	/**
+	 * Getting-started checklist for the dashboard.
+	 *
+	 * @since 2.8.0
+	 * @return \WP_REST_Response
+	 */
+	public function get_onboarding() {
+		$from_email = (string) sende_get_settings( 'from_email', '' );
+		$default    = 'email@' . wp_parse_url( get_site_url(), PHP_URL_HOST );
+
+		$capture = (bool) sende_get_settings( 'enable_subscribe_api', false );
+		if ( ! $capture ) {
+			foreach ( \SendEmails\Integrations\Integrations::instance()->get_all() as $integration ) {
+				if ( $integration->is_available() && $integration->is_enabled() ) {
+					$capture = true;
+					break;
+				}
+			}
+		}
+
+		return rest_ensure_response(
+			array(
+				'sender'   => is_email( $from_email ) && $from_email !== $default,
+				'contacts' => Contact::count( array( 'per_page' => 1 ) ) > 0,
+				'capture'  => $capture,
+				'campaign' => \SendEmails\Models\Campaign::count( array( 'status' => array( 'sent', 'sending' ) ) ) > 0,
+			)
+		);
 	}
 
 	/**

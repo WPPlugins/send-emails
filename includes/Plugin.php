@@ -194,6 +194,7 @@ class Plugin {
 	public function init() {
 		new Installer();
 		new Emails\Queue();
+		new Emails\Engagement();
 		new Automations\Engine();
 		Integrations\Integrations::instance();
 
@@ -246,6 +247,8 @@ class Plugin {
 				API\Automations::class,
 				API\Integrations::class,
 				API\Tracking::class,
+				API\Subscribe::class,
+				API\Templates::class,
 			)
 		);
 

@@ -132,7 +132,8 @@ class Tag extends Model {
 		$count     = wp_cache_get( $cache_key, 'sende_contact_tags' );
 
 		if ( false === $count ) {
-			$count = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}sende_contact_tags WHERE tag_id = %d", $this->get_id() ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			// Join contacts so stale pivot rows can never inflate the count.
+			$count = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}sende_contact_tags ct INNER JOIN {$wpdb->prefix}sende_contacts c ON c.id = ct.contact_id WHERE ct.tag_id = %d", $this->get_id() ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			wp_cache_set( $cache_key, $count, 'sende_contact_tags' );
 		}
 

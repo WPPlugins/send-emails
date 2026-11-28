@@ -35,7 +35,7 @@ class Installer {
 	 *
 	 * @since 2.0.0
 	 */
-	const DB_VERSION = '2.7.0';
+	const DB_VERSION = '2.8.1';
 
 	/**
 	 * Migration cron hook.
@@ -181,6 +181,11 @@ class Installer {
 
 		if ( version_compare( (string) $db_version, self::DB_VERSION, '<' ) ) {
 			self::install();
+
+			// 2.8.0 added the contact engagement columns: fill them from the log.
+			if ( $db_version && version_compare( (string) $db_version, '2.8.0', '<' ) ) {
+				Emails\Engagement::backfill();
+			}
 		}
 
 		// Re-schedule a stalled migration (lost single event, cleared cron, …).
@@ -253,12 +258,18 @@ source varchar(50) NOT NULL DEFAULT 'manual',
 notes longtext,
 user_id bigint(20) unsigned NOT NULL DEFAULT 0,
 uuid varchar(36) NOT NULL,
+engagement varchar(20) NOT NULL DEFAULT 'new',
+unengaged_count smallint(5) unsigned NOT NULL DEFAULT 0,
+last_sent_at datetime DEFAULT NULL,
+last_opened_at datetime DEFAULT NULL,
+last_clicked_at datetime DEFAULT NULL,
 created_at datetime DEFAULT NULL,
 updated_at datetime DEFAULT NULL,
 PRIMARY KEY  (id),
 UNIQUE KEY email (email),
 UNIQUE KEY uuid (uuid),
 KEY status (status),
+KEY engagement (engagement),
 KEY source (source),
 KEY user_id (user_id),
 KEY created_at (created_at)
@@ -370,6 +381,16 @@ meta_value longtext,
 PRIMARY KEY  (meta_id),
 KEY sende_email_id (sende_email_id),
 KEY meta_key (meta_key(191))
+) $collate;
+CREATE TABLE {$wpdb->prefix}sende_templates (
+id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+name varchar(191) NOT NULL DEFAULT '',
+description text,
+html longtext,
+created_at datetime DEFAULT NULL,
+updated_at datetime DEFAULT NULL,
+PRIMARY KEY  (id),
+KEY name (name)
 ) $collate;
 CREATE TABLE {$wpdb->prefix}sende_campaignmeta (
 meta_id bigint(20) unsigned NOT NULL AUTO_INCREMENT,

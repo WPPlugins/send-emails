@@ -742,6 +742,14 @@ abstract class Model {
 			$where[] = "`{$this->primary_key}` NOT IN (" . implode( ',', $exclude ) . ')';
 		}
 
+		// Extra SQL conditions supplied by trusted callers (already prepared,
+		// never raw request input), e.g. the contacts tag filter.
+		if ( ! empty( $args['where'] ) ) {
+			foreach ( (array) $args['where'] as $condition ) {
+				$where[] = '(' . $condition . ')';
+			}
+		}
+
 		$where_sql = implode( ' AND ', $where );
 
 		if ( 'count' === $return_type ) {

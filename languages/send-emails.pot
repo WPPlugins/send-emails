@@ -2,22 +2,22 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Send Emails 2.7.0\n"
+"Project-Id-Version: Send Emails 2.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/send-emails\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-17T12:45:48+00:00\n"
+"POT-Creation-Date: 2026-11-28T17:55:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: send-emails\n"
 
 #. Plugin Name of the plugin
 #: send-emails.php
-#: includes/Admin/Admin.php:72
 #: includes/Admin/Admin.php:73
+#: includes/Admin/Admin.php:74
 #: assets/js/admin-app.js:1
 msgid "Send Emails"
 msgstr ""
@@ -62,72 +62,116 @@ msgstr ""
 msgid "Contact added successfully."
 msgstr ""
 
-#: includes/Admin/Admin.php:84
 #: includes/Admin/Admin.php:85
-#: includes/Admin/Admin.php:256
-#: assets/js/admin-app.js:3
+#: includes/Admin/Admin.php:86
+#: includes/Admin/Admin.php:265
+#: assets/js/admin-app.js:5
 msgid "Dashboard"
 msgstr ""
 
-#: includes/Admin/Admin.php:101
 #: includes/Admin/Admin.php:102
-#: includes/Admin/Admin.php:296
-#: assets/js/admin-app.js:174
+#: includes/Admin/Admin.php:103
+#: includes/Admin/Admin.php:310
+#: includes/Admin/Admin.php:324
+#: assets/js/admin-app.js:184
+#: assets/js/admin-app.js:185
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/Admin.php:261
+#: includes/Admin/Admin.php:270
 #: includes/Admin/Menu.php:34
 #: includes/Admin/Menu.php:35
-msgid "Compose"
-msgstr ""
-
-#: includes/Admin/Admin.php:266
-#: includes/Admin/Menu.php:43
-#: includes/Admin/Menu.php:44
-#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:165
 msgid "Campaigns"
 msgstr ""
 
-#: includes/Admin/Admin.php:271
-#: includes/Admin/Menu.php:52
-#: includes/Admin/Menu.php:53
-#: assets/js/admin-app.js:165
-#: assets/js/admin-app.js:166
-msgid "Contacts"
-msgstr ""
-
 #: includes/Admin/Admin.php:276
-#: includes/Admin/Menu.php:61
-#: includes/API/Contacts.php:626
-#: assets/js/admin-app.js:156
-#: assets/js/admin-app.js:159
-#: assets/js/admin-app.js:163
-#: assets/js/admin-app.js:166
-msgid "Tags"
-msgstr ""
-
-#: includes/Admin/Admin.php:281
-#: includes/Admin/Menu.php:70
-#: includes/Admin/Menu.php:71
-#: assets/js/admin-app.js:169
+#: includes/Admin/Menu.php:43
+#: includes/Admin/Menu.php:44
+#: assets/js/admin-app.js:179
 msgid "Automations"
 msgstr ""
 
-#: includes/Admin/Admin.php:286
+#: includes/Admin/Admin.php:282
+#: includes/Admin/Menu.php:52
+#: includes/Admin/Menu.php:53
+msgid "Compose"
+msgstr ""
+
+#: includes/Admin/Admin.php:288
+#: includes/Admin/Menu.php:62
+#: assets/js/admin-app.js:6
+msgid "Templates"
+msgstr ""
+
+#: includes/Admin/Admin.php:293
+#: includes/Admin/Menu.php:70
+#: includes/Admin/Menu.php:71
+#: assets/js/admin-app.js:173
+#: assets/js/admin-app.js:175
+msgid "Contacts"
+msgstr ""
+
+#: includes/Admin/Admin.php:299
 #: includes/Admin/Menu.php:79
-#: includes/Admin/Menu.php:80
+#: includes/API/Contacts.php:719
+#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:171
+#: assets/js/admin-app.js:176
+msgid "Tags"
+msgstr ""
+
+#: includes/Admin/Admin.php:305
+#: includes/Admin/Menu.php:88
+#: includes/Admin/Menu.php:89
 msgid "Logs"
 msgstr ""
 
-#: includes/Admin/Admin.php:291
-#: includes/Admin/Menu.php:88
-#: includes/Admin/Menu.php:89
-#: assets/js/admin-app.js:171
+#: includes/Admin/Admin.php:316
+#: includes/Admin/Menu.php:97
+#: includes/Admin/Menu.php:98
+#: assets/js/admin-app.js:181
 msgid "Integrations"
 msgstr ""
 
-#: includes/Admin/Menu.php:62
+#: includes/Admin/Admin.php:322
+msgid "Emails"
+msgstr ""
+
+#: includes/Admin/Admin.php:323
+msgid "Audience"
+msgstr ""
+
+#: includes/Admin/Admin.php:329
+msgid "Campaign"
+msgstr ""
+
+#: includes/Admin/Admin.php:333
+msgid "Automation"
+msgstr ""
+
+#: includes/Admin/Admin.php:337
+#: includes/Integrations/FormIntegration.php:315
+#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:171
+msgid "Email"
+msgstr ""
+
+#: includes/Admin/Admin.php:341
+msgid "Template"
+msgstr ""
+
+#: includes/Admin/Admin.php:345
+#: assets/js/admin-app.js:178
+msgid "Contact"
+msgstr ""
+
+#: includes/Admin/Menu.php:61
+msgid "Email Templates"
+msgstr ""
+
+#: includes/Admin/Menu.php:80
 msgid "└ Tags"
 msgstr ""
 
@@ -181,98 +225,99 @@ msgstr ""
 msgid "Automation not found."
 msgstr ""
 
-#: includes/API/Campaigns.php:161
-#: includes/API/Campaigns.php:211
-#: includes/API/Campaigns.php:244
+#: includes/API/Campaigns.php:234
 #: includes/API/Campaigns.php:284
-#: includes/API/Campaigns.php:331
-#: includes/API/Campaigns.php:407
+#: includes/API/Campaigns.php:317
+#: includes/API/Campaigns.php:357
+#: includes/API/Campaigns.php:404
+#: includes/API/Campaigns.php:487
 msgid "Campaign not found."
 msgstr ""
 
-#: includes/API/Campaigns.php:215
+#: includes/API/Campaigns.php:288
 msgid "A campaign cannot be edited while sending or after it was sent."
 msgstr ""
 
-#: includes/API/Campaigns.php:288
+#: includes/API/Campaigns.php:361
 msgid "This campaign is already sending or sent."
 msgstr ""
 
-#: includes/API/Campaigns.php:292
+#: includes/API/Campaigns.php:365
 msgid "The campaign needs a subject and a body before sending."
 msgstr ""
 
-#: includes/API/Campaigns.php:342
+#: includes/API/Campaigns.php:415
 msgid "Test"
 msgstr ""
 
-#: includes/API/Campaigns.php:411
+#: includes/API/Campaigns.php:491
 msgid "The campaign is not in a state that allows this action."
 msgstr ""
 
-#: includes/API/Contacts.php:190
-#: includes/API/Contacts.php:245
-#: includes/API/Contacts.php:278
+#: includes/API/Contacts.php:261
+#: includes/API/Contacts.php:281
+#: includes/API/Contacts.php:336
+#: includes/API/Contacts.php:369
 msgid "Contact not found."
 msgstr ""
 
-#: includes/API/Contacts.php:329
+#: includes/API/Contacts.php:420
 msgid "Please upload a CSV file."
 msgstr ""
 
-#: includes/API/Contacts.php:333
+#: includes/API/Contacts.php:424
 msgid "Only .csv files can be imported."
 msgstr ""
 
-#: includes/API/Contacts.php:338
+#: includes/API/Contacts.php:429
 msgid "The uploaded file could not be read."
 msgstr ""
 
-#: includes/API/Contacts.php:349
+#: includes/API/Contacts.php:440
 msgid "The CSV file must start with a header row of column names."
 msgstr ""
 
-#: includes/API/Contacts.php:364
+#: includes/API/Contacts.php:455
 msgid "The CSV file contains no contact rows."
 msgstr ""
 
-#: includes/API/Contacts.php:369
+#: includes/API/Contacts.php:460
 msgid "The import directory could not be created."
 msgstr ""
 
-#: includes/API/Contacts.php:381
+#: includes/API/Contacts.php:472
 msgid "The uploaded file could not be stored."
 msgstr ""
 
-#: includes/API/Contacts.php:430
+#: includes/API/Contacts.php:521
 msgid "The import session has expired. Please upload the file again."
 msgstr ""
 
-#: includes/API/Contacts.php:442
+#: includes/API/Contacts.php:533
 msgid "Map a column to the Email field to import contacts."
 msgstr ""
 
-#: includes/API/Contacts.php:451
+#: includes/API/Contacts.php:542
 msgid "The import file could not be read."
 msgstr ""
 
-#: includes/API/Contacts.php:622
-#: assets/js/admin-app.js:159
+#: includes/API/Contacts.php:715
+#: assets/js/admin-app.js:167
 msgid "Job title"
 msgstr ""
 
-#: includes/API/Contacts.php:623
-#: assets/js/admin-app.js:159
+#: includes/API/Contacts.php:716
+#: assets/js/admin-app.js:167
 msgid "Date of birth"
 msgstr ""
 
-#: includes/API/Contacts.php:624
-#: assets/js/admin-app.js:159
+#: includes/API/Contacts.php:717
+#: assets/js/admin-app.js:167
 msgid "Subscription status"
 msgstr ""
 
-#: includes/API/Contacts.php:625
-#: assets/js/admin-app.js:159
+#: includes/API/Contacts.php:718
+#: assets/js/admin-app.js:167
 msgid "Notes"
 msgstr ""
 
@@ -280,13 +325,13 @@ msgstr ""
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: includes/API/Emails.php:129
+#: includes/API/Emails.php:141
 msgid "The \"to\" and \"subject\" fields are required."
 msgstr ""
 
-#: includes/API/Emails.php:198
-#: includes/API/Emails.php:216
-#: includes/API/Emails.php:241
+#: includes/API/Emails.php:246
+#: includes/API/Emails.php:264
+#: includes/API/Emails.php:289
 msgid "Email log not found."
 msgstr ""
 
@@ -294,13 +339,34 @@ msgstr ""
 msgid "Integration not found."
 msgstr ""
 
+#: includes/API/Subscribe.php:68
+msgid "Tag slugs to assign."
+msgstr ""
+
+#: includes/API/Subscribe.php:103
+msgid "The subscribe API is disabled."
+msgstr ""
+
+#: includes/API/Subscribe.php:110
+msgid "Invalid or missing API key."
+msgstr ""
+
+#: includes/API/Subscribe.php:159
+#: includes/Models/Contact.php:158
+msgid "A valid email address is required."
+msgstr ""
+
 #: includes/API/Tags.php:139
 #: includes/API/Tags.php:169
 msgid "Tag not found."
 msgstr ""
 
+#: includes/API/Templates.php:188
+msgid "Template not found."
+msgstr ""
+
 #: includes/API/Tracking.php:156
-#: includes/Models/Contact.php:120
+#: includes/Models/Contact.php:134
 msgid "Unsubscribed"
 msgstr ""
 
@@ -345,13 +411,14 @@ msgid "Specific product purchased (Woo/EDD)"
 msgstr ""
 
 #: includes/Automations/Engine.php:113
-#: assets/js/admin-app.js:3
-#: assets/js/admin-app.js:165
+#: assets/js/admin-app.js:6
+#: assets/js/admin-app.js:173
 msgid "Send email"
 msgstr ""
 
 #: includes/Automations/Engine.php:114
-#: assets/js/admin-app.js:166
+#: assets/js/admin-app.js:174
+#: assets/js/admin-app.js:176
 msgid "Add tag"
 msgstr ""
 
@@ -383,6 +450,24 @@ msgstr ""
 msgid "Subscription status is"
 msgstr ""
 
+#: includes/Emails/Engagement.php:67
+#: assets/js/admin-app.js:1
+msgid "New"
+msgstr ""
+
+#: includes/Emails/Engagement.php:68
+#: includes/Models/Automation.php:103
+#: assets/js/admin-app.js:177
+#: assets/js/admin-app.js:179
+msgid "Active"
+msgstr ""
+
+#: includes/Emails/Engagement.php:69
+#: includes/Models/Automation.php:104
+#: assets/js/admin-app.js:179
+msgid "Inactive"
+msgstr ""
+
 #: includes/Emails/Mailer.php:56
 msgid "Recipient and subject are required."
 msgstr ""
@@ -403,6 +488,150 @@ msgstr ""
 #: includes/Emails/Queue.php:316
 #, php-format
 msgid "You receive this email because you subscribed on our site. %1$sUnsubscribe%2$s"
+msgstr ""
+
+#: includes/Emails/Templates.php:98
+msgid "Thanks,"
+msgstr ""
+
+#: includes/Emails/Templates.php:103
+msgid "Plain message"
+msgstr ""
+
+#: includes/Emails/Templates.php:104
+msgid "A simple personal note, no design."
+msgstr ""
+
+#: includes/Emails/Templates.php:106
+#: includes/Emails/Templates.php:117
+#: includes/Emails/Templates.php:131
+#: includes/Emails/Templates.php:148
+msgid "Hi {{first_name}},"
+msgstr ""
+
+#: includes/Emails/Templates.php:107
+msgid "Write your message here."
+msgstr ""
+
+#: includes/Emails/Templates.php:112
+msgid "Welcome"
+msgstr ""
+
+#: includes/Emails/Templates.php:113
+msgid "Greet new subscribers and set expectations."
+msgstr ""
+
+#: includes/Emails/Templates.php:116
+msgid "Welcome to {{site_name}}!"
+msgstr ""
+
+#: includes/Emails/Templates.php:118
+msgid "Thanks for subscribing. You will hear from us about once a month with news, tips and the occasional special offer."
+msgstr ""
+
+#: includes/Emails/Templates.php:119
+msgid "While you are here, take a look at what is new:"
+msgstr ""
+
+#: includes/Emails/Templates.php:120
+msgid "Visit the site"
+msgstr ""
+
+#: includes/Emails/Templates.php:126
+msgid "Newsletter"
+msgstr ""
+
+#: includes/Emails/Templates.php:127
+msgid "A headline, two stories and a button."
+msgstr ""
+
+#: includes/Emails/Templates.php:130
+msgid "This month at {{site_name}}"
+msgstr ""
+
+#: includes/Emails/Templates.php:132
+msgid "Here is a quick round-up of what is new."
+msgstr ""
+
+#: includes/Emails/Templates.php:133
+msgid "Story one"
+msgstr ""
+
+#: includes/Emails/Templates.php:134
+msgid "A short summary that makes readers want more."
+msgstr ""
+
+#: includes/Emails/Templates.php:135
+msgid "Story two"
+msgstr ""
+
+#: includes/Emails/Templates.php:136
+msgid "Another highlight worth sharing."
+msgstr ""
+
+#: includes/Emails/Templates.php:137
+msgid "Read more"
+msgstr ""
+
+#: includes/Emails/Templates.php:142
+#: includes/Emails/Templates.php:146
+msgid "Announcement"
+msgstr ""
+
+#: includes/Emails/Templates.php:143
+msgid "One big message with a call to action."
+msgstr ""
+
+#: includes/Emails/Templates.php:147
+msgid "Something new is here"
+msgstr ""
+
+#: includes/Emails/Templates.php:149
+msgid "Tell your subscribers what changed and why it matters to them."
+msgstr ""
+
+#: includes/Emails/Templates.php:150
+msgid "Check it out"
+msgstr ""
+
+#: includes/Emails/Templates.php:205
+msgid "Product launch"
+msgstr ""
+
+#: includes/Emails/Templates.php:206
+msgid "Hero banner, feature list and a bold button."
+msgstr ""
+
+#: includes/Emails/Templates.php:210
+msgid "Sale & promotion"
+msgstr ""
+
+#: includes/Emails/Templates.php:211
+msgid "A big discount, a coupon code block and urgency."
+msgstr ""
+
+#: includes/Emails/Templates.php:215
+msgid "Event invitation"
+msgstr ""
+
+#: includes/Emails/Templates.php:216
+msgid "Date, time and place with an RSVP button."
+msgstr ""
+
+#: includes/Emails/Templates.php:220
+msgid "Review request"
+msgstr ""
+
+#: includes/Emails/Templates.php:221
+msgid "Ask happy customers for a star rating."
+msgstr ""
+
+#: includes/Emails/Templates.php:225
+msgid "Weekly digest"
+msgstr ""
+
+#: includes/Emails/Templates.php:226
+msgid "Three article cards in a clean digest layout."
 msgstr ""
 
 #: includes/functions.php:86
@@ -1426,42 +1655,36 @@ msgstr ""
 msgid "Forming Forms"
 msgstr ""
 
-#: includes/Integrations/FormIntegration.php:315
-#: assets/js/admin-app.js:159
-#: assets/js/admin-app.js:163
-msgid "Email"
-msgstr ""
-
 #: includes/Integrations/FormIntegration.php:316
-#: assets/js/admin-app.js:159
-#: assets/js/admin-app.js:163
+#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:171
 msgid "First name"
 msgstr ""
 
 #: includes/Integrations/FormIntegration.php:317
-#: assets/js/admin-app.js:159
-#: assets/js/admin-app.js:163
+#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:171
 msgid "Last name"
 msgstr ""
 
 #: includes/Integrations/FormIntegration.php:318
-#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:167
 msgid "Phone"
 msgstr ""
 
 #: includes/Integrations/FormIntegration.php:319
-#: assets/js/admin-app.js:159
-#: assets/js/admin-app.js:163
+#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:171
 msgid "Company"
 msgstr ""
 
 #: includes/Integrations/FormIntegration.php:320
-#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:167
 msgid "Website"
 msgstr ""
 
 #: includes/Integrations/FormIntegration.php:321
-#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:167
 msgid "Country"
 msgstr ""
 
@@ -1485,17 +1708,6 @@ msgstr ""
 msgid "WPForms"
 msgstr ""
 
-#: includes/Models/Automation.php:103
-#: assets/js/admin-app.js:167
-#: assets/js/admin-app.js:169
-msgid "Active"
-msgstr ""
-
-#: includes/Models/Automation.php:104
-#: assets/js/admin-app.js:169
-msgid "Inactive"
-msgstr ""
-
 #: includes/Models/Automation.php:116
 msgid "An automation name is required."
 msgstr ""
@@ -1514,8 +1726,6 @@ msgstr ""
 
 #: includes/Models/AutomationRun.php:97
 #: includes/Models/Email.php:139
-#: assets/js/admin-app.js:3
-#: assets/js/admin-app.js:158
 msgid "Failed"
 msgstr ""
 
@@ -1528,20 +1738,21 @@ msgid "Draft"
 msgstr ""
 
 #: includes/Models/Campaign.php:125
-#: assets/js/admin-app.js:158
-#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:163
+#: assets/js/admin-app.js:165
 msgid "Scheduled"
 msgstr ""
 
 #: includes/Models/Campaign.php:126
 #: includes/Models/Email.php:137
-#: assets/js/admin-app.js:174
+#: assets/js/admin-app.js:185
 msgid "Sending"
 msgstr ""
 
 #: includes/Models/Campaign.php:127
 #: includes/Models/Email.php:138
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:162
+#: assets/js/admin-app.js:165
 msgid "Sent"
 msgstr ""
 
@@ -1553,23 +1764,19 @@ msgstr ""
 msgid "A campaign name is required."
 msgstr ""
 
-#: includes/Models/Contact.php:119
+#: includes/Models/Contact.php:133
 msgid "Subscribed"
 msgstr ""
 
-#: includes/Models/Contact.php:121
+#: includes/Models/Contact.php:135
 msgid "Pending"
 msgstr ""
 
-#: includes/Models/Contact.php:122
+#: includes/Models/Contact.php:136
 msgid "Bounced"
 msgstr ""
 
-#: includes/Models/Contact.php:144
-msgid "A valid email address is required."
-msgstr ""
-
-#: includes/Models/Contact.php:160
+#: includes/Models/Contact.php:174
 msgid "A contact with this email address already exists."
 msgstr ""
 
@@ -1578,12 +1785,14 @@ msgid "Queued"
 msgstr ""
 
 #: includes/Models/Email.php:140
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:163
+#: assets/js/admin-app.js:165
 msgid "Opened"
 msgstr ""
 
 #: includes/Models/Email.php:141
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:163
+#: assets/js/admin-app.js:165
 msgid "Clicked"
 msgstr ""
 
@@ -1607,8 +1816,20 @@ msgstr ""
 msgid "A tag with this slug already exists."
 msgstr ""
 
+#: includes/Models/Template.php:88
+msgid "A template needs a name."
+msgstr ""
+
+#: includes/Models/Template.php:92
+msgid "A template needs some content."
+msgstr ""
+
 #: assets/js/admin-app.js:1
 msgid "Send Emails pages"
+msgstr ""
+
+#: assets/js/admin-app.js:1
+msgid "Create new"
 msgstr ""
 
 #: assets/js/admin-app.js:1
@@ -1712,1124 +1933,1707 @@ msgid "Popular plugins you may like"
 msgstr ""
 
 #: assets/js/admin-app.js:1
+msgid "Has not opened or clicked the last emails in a row. Campaigns skip this contact while the sunset policy is on — any new open or click makes it active again."
+msgstr ""
+
+#: assets/js/admin-app.js:1
+msgid "Opens or clicks your emails, but has missed the most recent ones."
+msgstr ""
+
+#: assets/js/admin-app.js:1
+msgid "Opens or clicks your emails."
+msgstr ""
+
+#: assets/js/admin-app.js:1
+msgid "Has not opened or clicked any tracked email yet."
+msgstr ""
+
+#: assets/js/admin-app.js:1
+msgid "Subscriber engagement"
+msgstr ""
+
+#. translators: %d: number of emails.
+#: assets/js/admin-app.js:2
+#, js-format
+msgid "Sunset policy on · inactive after %d emails"
+msgstr ""
+
+#: assets/js/admin-app.js:2
+msgid "Sunset policy off"
+msgstr ""
+
+#: assets/js/admin-app.js:2
+msgid "No subscribed contacts yet."
+msgstr ""
+
+#: assets/js/admin-app.js:2
+msgid "Open and click tracking are off, so engagement is not being measured."
+msgstr ""
+
+#: assets/js/admin-app.js:2
+msgid "Set your sender name and email"
+msgstr ""
+
+#: assets/js/admin-app.js:2
+msgid "Use an address on your own domain so emails reach the inbox."
+msgstr ""
+
+#: assets/js/admin-app.js:2
+msgid "Open settings"
+msgstr ""
+
+#: assets/js/admin-app.js:2
+msgid "Add your contacts"
+msgstr ""
+
+#: assets/js/admin-app.js:2
+msgid "Import a CSV or add people one by one."
+msgstr ""
+
+#: assets/js/admin-app.js:2
 #: assets/js/admin-app.js:3
+msgid "Add contacts"
+msgstr ""
+
+#: assets/js/admin-app.js:2
+msgid "Collect subscribers automatically"
+msgstr ""
+
+#: assets/js/admin-app.js:2
+msgid "Connect a form plugin, WooCommerce or the subscribe API."
+msgstr ""
+
+#: assets/js/admin-app.js:2
+msgid "Connect a form"
+msgstr ""
+
+#: assets/js/admin-app.js:2
+msgid "Send your first campaign"
+msgstr ""
+
+#: assets/js/admin-app.js:2
+msgid "Pick a template, choose who receives it and send."
+msgstr ""
+
+#: assets/js/admin-app.js:2
+#: assets/js/admin-app.js:165
+msgid "Create a campaign"
+msgstr ""
+
+#: assets/js/admin-app.js:2
+msgid "Get started"
+msgstr ""
+
+#. translators: 1: completed steps, 2: total steps.
+#: assets/js/admin-app.js:3
+#, js-format
+msgid "%1$d of %2$d done"
+msgstr ""
+
+#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:184
+msgid "Hide"
+msgstr ""
+
+#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:165
+msgid "New campaign"
+msgstr ""
+
+#: assets/js/admin-app.js:3
+msgid "Email many subscribers"
+msgstr ""
+
+#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:6
+msgid "Compose email"
+msgstr ""
+
+#: assets/js/admin-app.js:3
+msgid "Send a one-off message"
+msgstr ""
+
+#: assets/js/admin-app.js:3
+msgid "Import or add people"
+msgstr ""
+
+#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:166
+#: resources/admin/pages/templates/index.js:140
+msgid "Email templates"
+msgstr ""
+
+#: assets/js/admin-app.js:3
+msgid "Reusable designs"
+msgstr ""
+
+#: assets/js/admin-app.js:3
+msgid "Quick actions"
+msgstr ""
+
+#: assets/js/admin-app.js:3
+msgid "Recent campaigns"
+msgstr ""
+
+#: assets/js/admin-app.js:3
+msgid "View all"
+msgstr ""
+
+#: assets/js/admin-app.js:3
+msgid "No campaigns yet. Your latest campaigns and their results will show up here."
+msgstr ""
+
+#: assets/js/admin-app.js:3
+msgid "Create your first campaign →"
+msgstr ""
+
+#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:6
+msgid "Open rate"
+msgstr ""
+
+#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:6
 msgid "Emails sent per day"
 msgstr ""
 
 #. translators: %d: number of sent emails.
-#: assets/js/admin-app.js:2
+#: assets/js/admin-app.js:4
 #, js-format
 msgid "Sent: %d"
 msgstr ""
 
 #. translators: %d: number of failed emails.
-#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:5
 #, js-format
 msgid "Failed: %d"
 msgstr ""
 
-#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:5
+msgid "How your emails are doing, and what to do next."
+msgstr ""
+
+#: assets/js/admin-app.js:5
+msgid "Period"
+msgstr ""
+
+#: assets/js/admin-app.js:5
 msgid "Last 7 days"
 msgstr ""
 
-#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:5
 msgid "Last 30 days"
 msgstr ""
 
-#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:5
 msgid "Last 90 days"
 msgstr ""
 
-#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:5
 msgid "Could not load stats."
 msgstr ""
 
-#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:5
 msgid "Emails sent"
 msgstr ""
 
-#: assets/js/admin-app.js:3
-msgid "Open rate"
+#. translators: %d: failed emails.
+#. translators: %d: number of failed emails.
+#: assets/js/admin-app.js:6
+#: assets/js/admin-app.js:163
+#: assets/js/admin-app.js:164
+#, js-format
+msgid "%d failed"
 msgstr ""
 
-#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:6
+msgid "No failures"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+#: assets/js/admin-app.js:165
+msgid "Delivered"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+msgid "Accepted by your mail server"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+msgid "Of emails sent"
+msgstr ""
+
+#: assets/js/admin-app.js:6
 msgid "Click rate"
 msgstr ""
 
-#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:6
 msgid "Attributed revenue"
 msgstr ""
 
-#: assets/js/admin-app.js:3
-msgid "No emails sent in this period yet. Sent emails will show up here."
+#: assets/js/admin-app.js:6
+msgid "From email clicks"
 msgstr ""
 
-#: assets/js/admin-app.js:3
-msgid "Plain message"
+#: assets/js/admin-app.js:6
+msgid "Nothing sent in this period yet. Your daily sends will be charted here."
 msgstr ""
 
-#: assets/js/admin-app.js:3
-msgid "Simple personal note"
+#: assets/js/admin-app.js:6
+msgid "Saved to your templates."
 msgstr ""
 
-#: assets/js/admin-app.js:3
-msgid "Hi {{first_name}},"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Write your message here."
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Thanks,"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Newsletter"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Headline, sections and a button"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "This month at {{site_name}}"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Here is a quick round-up of what is new."
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Story one"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "A short summary that makes readers want more."
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Story two"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Another highlight worth sharing."
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Read more"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Announcement"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "One big message with a call to action"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Something new is here"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Tell your subscribers what changed and why it matters to them."
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Check it out"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "HTML source"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Email preview"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Visual"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "HTML"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Preview"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Insert merge tag"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Merge tag"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Start from a template"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Templates"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-msgid "Replace content"
-msgstr ""
-
-#: assets/js/admin-app.js:3
-#: assets/js/admin-app.js:159
-#: assets/js/admin-app.js:162
+#: assets/js/admin-app.js:6
 #: assets/js/admin-app.js:166
+#: resources/admin/pages/templates/index.js:107
+msgid "The template could not be saved."
+msgstr ""
+
+#: assets/js/admin-app.js:6
+msgid "Template name"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+msgid "Save"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+#: assets/js/admin-app.js:165
 #: assets/js/admin-app.js:167
-#: assets/js/admin-app.js:171
+#: assets/js/admin-app.js:170
+#: assets/js/admin-app.js:174
+#: assets/js/admin-app.js:177
+#: assets/js/admin-app.js:181
+#: resources/admin/pages/templates/card.js:114
+#: resources/admin/pages/templates/drawer.js:71
 msgid "Cancel"
 msgstr ""
 
-#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:6
+msgid "Save as template"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+msgid "HTML source"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+msgid "Email preview"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+msgid "Visual"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+msgid "HTML"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+msgid "Preview"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+msgid "Insert merge tag"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+msgid "Merge tag"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+msgid "Start from a template"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+#: assets/js/admin-app.js:166
+#: resources/admin/pages/templates/index.js:158
+msgid "My templates"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+#: assets/js/admin-app.js:166
+#: resources/admin/pages/templates/index.js:193
+msgid "Designs"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+msgid "Manage templates…"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+msgid "Replace content"
+msgstr ""
+
+#: assets/js/admin-app.js:6
 msgid "Applying a template replaces the current message."
 msgstr ""
 
-#: assets/js/admin-app.js:3
-msgid "Compose Email"
+#: assets/js/admin-app.js:6
+msgid "Send a one-off email to one or more people. For your whole list, create a campaign."
 msgstr ""
 
-#: assets/js/admin-app.js:3
-msgid "Compose and send an email to one or more recipients."
-msgstr ""
-
-#: assets/js/admin-app.js:3
-#: assets/js/admin-app.js:169
-#: assets/js/admin-app.js:170
+#: assets/js/admin-app.js:6
+#: assets/js/admin-app.js:179
+#: assets/js/admin-app.js:180
 msgid "To"
 msgstr ""
 
-#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:6
 msgid "Separate multiple emails with commas."
 msgstr ""
 
-#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:6
 msgid "CC"
 msgstr ""
 
-#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:6
 msgid "BCC"
 msgstr ""
 
-#: assets/js/admin-app.js:3
-#: assets/js/admin-app.js:157
-#: assets/js/admin-app.js:158
-#: assets/js/admin-app.js:159
-#: assets/js/admin-app.js:167
-#: assets/js/admin-app.js:169
-#: assets/js/admin-app.js:170
+#: assets/js/admin-app.js:6
+msgid "Add CC / BCC"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+#: assets/js/admin-app.js:161
+#: assets/js/admin-app.js:165
+#: assets/js/admin-app.js:177
+#: assets/js/admin-app.js:179
+#: assets/js/admin-app.js:180
 msgid "Subject"
 msgstr ""
 
-#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:6
 msgid "Message"
 msgstr ""
 
-#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:6
+msgid "Merge tags are personalised when you send to one contact; with several recipients only site tags (like {{site_name}}) are filled in."
+msgstr ""
+
+#: assets/js/admin-app.js:6
 msgid "Add attachments"
 msgstr ""
 
-#: assets/js/admin-app.js:3
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:6
+#: assets/js/admin-app.js:177
 msgid "Remove"
 msgstr ""
 
-#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:6
 msgid "Email sent successfully."
 msgstr ""
 
-#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:6
 msgid "The email could not be sent."
 msgstr ""
 
-#: assets/js/admin-app.js:3
+#: assets/js/admin-app.js:6
 msgid "Sending…"
 msgstr ""
 
 #. translators: 1: Current page number, 2: Total number of pages.
-#: assets/js/admin-app.js:156
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:159
+msgid "No items match your search or filters."
+msgstr ""
+
+#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:162
 msgid "Recipients"
 msgstr ""
 
-#: assets/js/admin-app.js:156
+#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:165
+#: resources/admin/pages/templates/drawer.js:64
 msgid "Content"
 msgstr ""
 
-#: assets/js/admin-app.js:156
+#: assets/js/admin-app.js:159
 msgid "Review & send"
 msgstr ""
 
-#: assets/js/admin-app.js:156
+#: assets/js/admin-app.js:159
 msgid "Edit campaign"
 msgstr ""
 
-#: assets/js/admin-app.js:156
 #: assets/js/admin-app.js:159
-msgid "New campaign"
-msgstr ""
-
-#: assets/js/admin-app.js:156
 msgid "Campaign name"
 msgstr ""
 
-#: assets/js/admin-app.js:156
+#: assets/js/admin-app.js:159
 msgid "Internal name, not shown to recipients."
 msgstr ""
 
-#: assets/js/admin-app.js:156
+#: assets/js/admin-app.js:159
 msgid "Send to"
 msgstr ""
 
-#: assets/js/admin-app.js:156
+#: assets/js/admin-app.js:159
 msgid "All subscribed contacts"
 msgstr ""
 
-#: assets/js/admin-app.js:156
+#: assets/js/admin-app.js:159
 msgid "Contacts with tags"
 msgstr ""
 
-#: assets/js/admin-app.js:156
+#: assets/js/admin-app.js:159
 msgid "Purchase filter"
 msgstr ""
 
-#: assets/js/admin-app.js:156
+#: assets/js/admin-app.js:159
 msgid "Requires the WooCommerce or EDD integration to be enabled so purchases are synced."
 msgstr ""
 
-#: assets/js/admin-app.js:156
+#: assets/js/admin-app.js:159
 msgid "Everyone"
 msgstr ""
 
-#: assets/js/admin-app.js:156
+#: assets/js/admin-app.js:159
 msgid "Has purchased"
 msgstr ""
 
-#: assets/js/admin-app.js:156
+#: assets/js/admin-app.js:159
 msgid "Has not purchased"
 msgstr ""
 
 #. translators: %d: number of matching subscribed contacts.
-#: assets/js/admin-app.js:157
+#: assets/js/admin-app.js:160
 #, js-format
 msgid "%d subscribed contact(s) will receive this campaign."
 msgstr ""
 
-#: assets/js/admin-app.js:157
-#: assets/js/admin-app.js:167
+#. translators: %d: number of inactive contacts skipped.
+#: assets/js/admin-app.js:161
+#, js-format
+msgid "%d inactive contact is skipped by the sunset policy (no opens or clicks in their last emails)."
+msgid_plural "%d inactive contacts are skipped by the sunset policy (no opens or clicks in their last emails)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin-app.js:161
+#: assets/js/admin-app.js:177
 msgid "Body"
 msgstr ""
 
-#: assets/js/admin-app.js:157
+#: assets/js/admin-app.js:161
 msgid "An unsubscribe link is appended automatically unless you place {{unsubscribe_url}} yourself."
 msgstr ""
 
-#: assets/js/admin-app.js:157
+#: assets/js/admin-app.js:161
 msgid "Subject:"
 msgstr ""
 
 #. translators: %d: number of recipients.
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:162
 #, js-format
 msgid "Will be sent to %d contact(s) in background batches."
 msgstr ""
 
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:162
 msgid "Test email sent to your address."
 msgstr ""
 
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:162
 msgid "The test email could not be sent."
 msgstr ""
 
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:162
 msgid "Send test to me"
 msgstr ""
 
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:162
 msgid "Schedule (leave empty to send now)"
 msgstr ""
 
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:162
 msgid "Back"
 msgstr ""
 
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:162
 msgid "Campaign saved."
 msgstr ""
 
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:162
 msgid "The campaign could not be saved."
 msgstr ""
 
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:162
 msgid "Save draft"
 msgstr ""
 
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:162
 msgid "Continue"
 msgstr ""
 
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:162
 msgid "Campaign scheduled."
 msgstr ""
 
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:162
 msgid "Campaign is sending in the background."
 msgstr ""
 
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:162
 msgid "The campaign could not be sent."
 msgstr ""
 
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:162
 msgid "Schedule"
 msgstr ""
 
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:162
 msgid "Send now"
 msgstr ""
 
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:162
 msgid "Campaign stats"
 msgstr ""
 
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:162
 msgid "Could not load the campaign."
 msgstr ""
 
-#: assets/js/admin-app.js:158
-#: assets/js/admin-app.js:159
-#: assets/js/admin-app.js:166
-#: assets/js/admin-app.js:167
-#: assets/js/admin-app.js:169
-msgid "Name"
-msgstr ""
-
-#: assets/js/admin-app.js:158
-#: assets/js/admin-app.js:159
 #: assets/js/admin-app.js:163
-#: assets/js/admin-app.js:167
-#: assets/js/admin-app.js:168
-#: assets/js/admin-app.js:169
-#: assets/js/admin-app.js:170
-msgid "Status"
-msgstr ""
-
-#: assets/js/admin-app.js:158
-#: assets/js/admin-app.js:159
 msgid "Finished"
 msgstr ""
 
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:163
+#: assets/js/admin-app.js:165
+#: assets/js/admin-app.js:179
+msgid "Created"
+msgstr ""
+
+#: assets/js/admin-app.js:164
 msgid "Could not load campaigns."
 msgstr ""
 
-#: assets/js/admin-app.js:158
+#: assets/js/admin-app.js:164
 msgid "The action failed."
 msgstr ""
 
 #. translators: %d: number of deleted campaigns.
-#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:165
 #, js-format
 msgid "%d campaign(s) deleted."
 msgstr ""
 
-#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:165
 msgid "Could not delete campaigns."
 msgstr ""
 
-#: assets/js/admin-app.js:159
 #: assets/js/admin-app.js:165
-#: assets/js/admin-app.js:166
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:174
+#: assets/js/admin-app.js:175
+#: assets/js/admin-app.js:177
+#: assets/js/admin-app.js:179
+#: resources/admin/pages/templates/drawer.js:46
+msgid "Name"
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: assets/js/admin-app.js:171
+#: assets/js/admin-app.js:177
+#: assets/js/admin-app.js:178
+#: assets/js/admin-app.js:179
+#: assets/js/admin-app.js:180
+msgid "Status"
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: assets/js/admin-app.js:173
+#: assets/js/admin-app.js:176
+#: assets/js/admin-app.js:179
+#: resources/admin/pages/templates/card.js:127
 msgid "Edit"
 msgstr ""
 
-#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:165
 msgid "Stats"
 msgstr ""
 
-#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:165
 msgid "Pause"
 msgstr ""
 
-#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:165
 msgid "Campaign paused."
 msgstr ""
 
-#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:165
 msgid "Resume"
 msgstr ""
 
-#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:165
 msgid "Campaign resumed."
 msgstr ""
 
-#: assets/js/admin-app.js:159
 #: assets/js/admin-app.js:165
-#: assets/js/admin-app.js:166
-#: assets/js/admin-app.js:169
-#: assets/js/admin-app.js:170
+#: assets/js/admin-app.js:173
+#: assets/js/admin-app.js:176
+#: assets/js/admin-app.js:179
+#: assets/js/admin-app.js:180
+#: resources/admin/pages/templates/card.js:107
+#: resources/admin/pages/templates/card.js:162
 msgid "Delete"
 msgstr ""
 
-#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:165
+msgid "Send one email to many subscribers, now or on a schedule."
+msgstr ""
+
+#: assets/js/admin-app.js:165
+msgid "No campaigns yet"
+msgstr ""
+
+#: assets/js/admin-app.js:165
+msgid "Campaigns send one email to many subscribers in the background. Start one from a template in a couple of minutes."
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: resources/admin/pages/templates/preview.js:22
+msgid "Your site"
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: resources/admin/pages/templates/preview.js:98
+msgid "Template preview"
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: resources/admin/pages/templates/card.js:59
+msgid "Preview template"
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: assets/js/admin-app.js:166
+#: assets/js/admin-app.js:185
+#: resources/admin/pages/templates/card.js:73
+#: resources/admin/pages/templates/index.js:212
+msgid "Pro"
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: resources/admin/pages/templates/card.js:92
+msgid "Unlock with Pro"
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: resources/admin/pages/templates/card.js:99
+msgid "Delete this template?"
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: resources/admin/pages/templates/card.js:135
+#: resources/admin/pages/templates/preview-drawer.js:50
+msgid "Customize"
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: resources/admin/pages/templates/card.js:144
+#: resources/admin/pages/templates/preview-drawer.js:54
+msgid "Use in Compose"
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: resources/admin/pages/templates/card.js:154
+#: resources/admin/pages/templates/preview-drawer.js:49
+msgid "Duplicate"
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: resources/admin/pages/templates/drawer.js:39
+msgid "Edit template"
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: assets/js/admin-app.js:166
+#: resources/admin/pages/templates/drawer.js:40
+#: resources/admin/pages/templates/index.js:151
+msgid "New template"
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: resources/admin/pages/templates/drawer.js:49
+msgid "e.g. Monthly newsletter"
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: assets/js/admin-app.js:174
+#: assets/js/admin-app.js:175
+#: resources/admin/pages/templates/drawer.js:53
+msgid "Description"
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: resources/admin/pages/templates/drawer.js:54
+msgid "Optional. Shown under the name in the Templates menu."
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: resources/admin/pages/templates/drawer.js:80
+msgid "Update template"
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: resources/admin/pages/templates/drawer.js:81
+msgid "Save template"
+msgstr ""
+
+#: assets/js/admin-app.js:165
+#: resources/admin/pages/templates/preview-drawer.js:41
+msgid "Merge tags are filled with sample values in this preview."
+msgstr ""
+
+#. translators: %s: template name.
+#: assets/js/admin-app.js:166
+#: resources/admin/pages/templates/index.js:73
+#, js-format
+msgid "%s (copy)"
+msgstr ""
+
+#: assets/js/admin-app.js:166
+#: resources/admin/pages/templates/index.js:143
+msgid "Reusable email designs. Pick one from the Templates menu in Compose, Campaigns and Automations, or start one here."
+msgstr ""
+
+#: assets/js/admin-app.js:166
+#: resources/admin/pages/templates/index.js:166
+msgid "You have not saved any templates yet. Create one from scratch, customise a design below, or use \"Save as template\" under any email editor."
+msgstr ""
+
+#: assets/js/admin-app.js:166
+#: resources/admin/pages/templates/index.js:172
+msgid "Create a template"
+msgstr ""
+
+#: assets/js/admin-app.js:166
+#: resources/admin/pages/templates/index.js:123
+msgid "Template deleted."
+msgstr ""
+
+#: assets/js/admin-app.js:166
+#: resources/admin/pages/templates/index.js:129
+msgid "The template could not be deleted."
+msgstr ""
+
+#: assets/js/admin-app.js:166
+#: resources/admin/pages/templates/index.js:210
+msgid "Pro designs"
+msgstr ""
+
+#: assets/js/admin-app.js:166
+#: resources/admin/pages/templates/index.js:216
+msgid "More professionally designed templates come with Send Emails Pro."
+msgstr ""
+
+#: assets/js/admin-app.js:166
+#: resources/admin/pages/templates/index.js:100
+msgid "Template updated."
+msgstr ""
+
+#: assets/js/admin-app.js:166
+#: resources/admin/pages/templates/index.js:101
+msgid "Template saved."
+msgstr ""
+
+#: assets/js/admin-app.js:166
+#: assets/js/admin-app.js:171
+msgid "Last emailed"
+msgstr ""
+
+#: assets/js/admin-app.js:166
+#: assets/js/admin-app.js:171
+msgid "Last opened"
+msgstr ""
+
+#: assets/js/admin-app.js:166
+msgid "Last clicked"
+msgstr ""
+
+#. translators: %d: number of emails in a row without an open or click.
+#: assets/js/admin-app.js:167
+#, js-format
+msgid "%d email in a row not opened"
+msgid_plural "%d emails in a row not opened"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin-app.js:167
+msgid "No missed emails"
+msgstr ""
+
+#: assets/js/admin-app.js:167
+msgid "The contact could not be reactivated."
+msgstr ""
+
+#: assets/js/admin-app.js:167
+msgid "Reactivate"
+msgstr ""
+
+#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:171
+msgid "Never"
+msgstr ""
+
+#: assets/js/admin-app.js:167
 msgid "Edit contact"
 msgstr ""
 
-#: assets/js/admin-app.js:159
-#: assets/js/admin-app.js:165
+#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:173
 msgid "Add contact"
 msgstr ""
 
-#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:167
 msgid "Select a country"
 msgstr ""
 
-#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:167
 msgid "The contact could not be saved."
 msgstr ""
 
-#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:167
 msgid "Update contact"
 msgstr ""
 
-#: assets/js/admin-app.js:159
+#: assets/js/admin-app.js:167
 msgid "— Skip —"
 msgstr ""
 
 #. translators: %d: CSV column number.
-#: assets/js/admin-app.js:160
+#: assets/js/admin-app.js:168
 #, js-format
 msgid "Column %d"
 msgstr ""
 
-#: assets/js/admin-app.js:160
+#: assets/js/admin-app.js:168
+#: assets/js/admin-app.js:173
 msgid "Import contacts"
 msgstr ""
 
-#: assets/js/admin-app.js:160
+#: assets/js/admin-app.js:168
 msgid "Upload a CSV file with a header row. Columns are matched to contact fields automatically and you can adjust the mapping before anything is imported."
 msgstr ""
 
-#: assets/js/admin-app.js:160
+#: assets/js/admin-app.js:168
 msgid "The file could not be uploaded."
 msgstr ""
 
-#: assets/js/admin-app.js:160
+#: assets/js/admin-app.js:168
 msgid "Choose CSV file"
 msgstr ""
 
 #. translators: %d: number of rows in the file.
-#: assets/js/admin-app.js:161
+#: assets/js/admin-app.js:169
 #, js-format
 msgid "%d contact rows found. Map the CSV columns to contact fields:"
 msgstr ""
 
 #. translators: %s: field label.
-#: assets/js/admin-app.js:162
+#: assets/js/admin-app.js:170
 #, js-format
 msgid "%s (required)"
 msgstr ""
 
-#: assets/js/admin-app.js:162
+#: assets/js/admin-app.js:170
 msgid "Status for new contacts"
 msgstr ""
 
-#: assets/js/admin-app.js:162
+#: assets/js/admin-app.js:170
 msgid "A mapped status column wins over this default."
 msgstr ""
 
-#: assets/js/admin-app.js:162
+#: assets/js/admin-app.js:170
 msgid "Add these tags to all imported contacts"
 msgstr ""
 
-#: assets/js/admin-app.js:162
+#: assets/js/admin-app.js:170
 msgid "Update existing contacts"
 msgstr ""
 
-#: assets/js/admin-app.js:162
+#: assets/js/admin-app.js:170
 msgid "Fills empty fields and appends tags. Subscription status is never changed for existing contacts."
 msgstr ""
 
-#: assets/js/admin-app.js:162
+#: assets/js/admin-app.js:170
 msgid "The import failed. Please try again."
 msgstr ""
 
-#: assets/js/admin-app.js:162
+#: assets/js/admin-app.js:170
 msgid "Start import"
 msgstr ""
 
-#: assets/js/admin-app.js:162
+#: assets/js/admin-app.js:170
 msgid "Import finished."
 msgstr ""
 
-#: assets/js/admin-app.js:162
+#: assets/js/admin-app.js:170
 msgid "Importing contacts…"
 msgstr ""
 
 #. translators: 1: processed rows, 2: total rows, 3: imported, 4: updated, 5: skipped, 6: failed.
-#: assets/js/admin-app.js:163
+#: assets/js/admin-app.js:171
 #, js-format
 msgid "%1$d of %2$d rows processed — %3$d imported, %4$d updated, %5$d skipped, %6$d invalid."
 msgstr ""
 
-#: assets/js/admin-app.js:163
+#: assets/js/admin-app.js:171
 msgid "Done"
 msgstr ""
 
-#: assets/js/admin-app.js:163
+#: assets/js/admin-app.js:171
 msgid "Could not load contacts."
 msgstr ""
 
+#: assets/js/admin-app.js:171
+msgid "Engagement"
+msgstr ""
+
 #. translators: %d: number of deleted contacts.
-#: assets/js/admin-app.js:164
+#: assets/js/admin-app.js:172
 #, js-format
 msgid "%d contact(s) deleted."
 msgstr ""
 
-#: assets/js/admin-app.js:164
+#: assets/js/admin-app.js:172
 msgid "Could not delete contacts."
 msgstr ""
 
-#: assets/js/admin-app.js:164
+#: assets/js/admin-app.js:172
 msgid "There are no contacts to export."
 msgstr ""
 
 #. translators: %d: number of exported contacts.
-#: assets/js/admin-app.js:165
+#: assets/js/admin-app.js:173
 #, js-format
 msgid "%d contact(s) exported."
 msgstr ""
 
-#: assets/js/admin-app.js:165
+#: assets/js/admin-app.js:173
 msgid "Could not export contacts."
 msgstr ""
 
-#: assets/js/admin-app.js:165
+#: assets/js/admin-app.js:173
+msgid "Everyone on your list, with their subscription status and engagement."
+msgstr ""
+
+#: assets/js/admin-app.js:173
 msgid "Import"
 msgstr ""
 
-#: assets/js/admin-app.js:165
+#: assets/js/admin-app.js:173
 msgid "Export"
 msgstr ""
 
+#: assets/js/admin-app.js:173
+msgid "No contacts yet"
+msgstr ""
+
+#: assets/js/admin-app.js:173
+msgid "Import a CSV, add people by hand, or connect a form plugin under Settings → Integrations to collect subscribers automatically."
+msgstr ""
+
 #. translators: 1: imported contacts, 2: updated contacts.
-#: assets/js/admin-app.js:166
+#: assets/js/admin-app.js:174
 #, js-format
 msgid "Import finished: %1$d imported, %2$d updated."
 msgstr ""
 
-#: assets/js/admin-app.js:166
+#: assets/js/admin-app.js:174
 msgid "Contact saved."
 msgstr ""
 
-#: assets/js/admin-app.js:166
-msgid "Could not load tags."
-msgstr ""
-
-#: assets/js/admin-app.js:166
-msgid "Slug"
-msgstr ""
-
-#: assets/js/admin-app.js:166
-msgid "Actions"
-msgstr ""
-
-#: assets/js/admin-app.js:166
-msgid "No tags found."
-msgstr ""
-
-#: assets/js/admin-app.js:166
-msgid "Tag deleted."
-msgstr ""
-
-#: assets/js/admin-app.js:166
-msgid "The tag could not be deleted."
-msgstr ""
-
-#: assets/js/admin-app.js:166
+#: assets/js/admin-app.js:174
 msgid "Edit tag"
 msgstr ""
 
-#: assets/js/admin-app.js:166
-msgid "Leave empty to generate from the name."
+#: assets/js/admin-app.js:174
+#: assets/js/admin-app.js:175
+msgid "Slug"
 msgstr ""
 
-#: assets/js/admin-app.js:166
-msgid "Description"
+#: assets/js/admin-app.js:174
+msgid "Used by the subscribe API and imports. Leave empty to generate it from the name."
 msgstr ""
 
-#: assets/js/admin-app.js:166
+#: assets/js/admin-app.js:174
+msgid "Update tag"
+msgstr ""
+
+#: assets/js/admin-app.js:174
+msgid "Could not load tags."
+msgstr ""
+
+#. translators: %d: number of deleted tags.
+#: assets/js/admin-app.js:175
+#, js-format
+msgid "%d tag deleted."
+msgid_plural "%d tags deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin-app.js:175
+msgid "Some tags could not be deleted."
+msgstr ""
+
+#. translators: %d: number of contacts.
+#: assets/js/admin-app.js:176
+#, js-format
+msgid "%d contact"
+msgid_plural "%d contacts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin-app.js:176
+msgid "Label contacts to target campaigns, trigger automations and organise your list."
+msgstr ""
+
+#: assets/js/admin-app.js:176
+msgid "No tags yet"
+msgstr ""
+
+#: assets/js/admin-app.js:176
+msgid "Tags group contacts — for example \"customer\", \"newsletter\" or \"demo-user\". Forms, imports and the subscribe API can add them automatically."
+msgstr ""
+
+#: assets/js/admin-app.js:176
+msgid "Add a tag"
+msgstr ""
+
+#: assets/js/admin-app.js:176
 msgid "Tag saved."
 msgstr ""
 
-#: assets/js/admin-app.js:166
+#: assets/js/admin-app.js:176
 msgid "The tag could not be saved."
 msgstr ""
 
-#: assets/js/admin-app.js:166
-msgid "Save tag"
-msgstr ""
-
-#: assets/js/admin-app.js:166
+#: assets/js/admin-app.js:176
 msgid "Select a tag…"
 msgstr ""
 
 #. translators: %d: step number.
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 #, js-format
 msgid "Step %d"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Action"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Tag"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Amount"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Unit"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Minutes"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Hours"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Days"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Field"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Value"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Any tag"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Edit automation"
 msgstr ""
 
-#: assets/js/admin-app.js:167
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:177
+#: assets/js/admin-app.js:179
 msgid "New automation"
 msgstr ""
 
-#: assets/js/admin-app.js:167
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:177
+#: assets/js/admin-app.js:179
 msgid "Trigger"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "When…"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Product ID"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "The WooCommerce product or EDD download ID. Leave empty to match any product."
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Only for tag"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Conditions (all must match)"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Condition"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "field=value"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Add condition"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Steps"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Add step"
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Automation saved."
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "The automation could not be saved."
 msgstr ""
 
-#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:177
 msgid "Save automation"
 msgstr ""
 
 #. translators: %s: automation name.
-#: assets/js/admin-app.js:168
+#: assets/js/admin-app.js:178
 #, js-format
 msgid "Runs — %s"
 msgstr ""
 
-#: assets/js/admin-app.js:168
+#: assets/js/admin-app.js:178
 msgid "Could not load runs."
 msgstr ""
 
-#: assets/js/admin-app.js:168
+#: assets/js/admin-app.js:178
 msgid "No runs yet."
 msgstr ""
 
-#: assets/js/admin-app.js:168
-msgid "Contact"
-msgstr ""
-
-#: assets/js/admin-app.js:168
+#: assets/js/admin-app.js:178
 msgid "Step"
 msgstr ""
 
-#: assets/js/admin-app.js:168
+#: assets/js/admin-app.js:178
 msgid "Started"
 msgstr ""
 
-#: assets/js/admin-app.js:168
+#: assets/js/admin-app.js:178
 msgid "Could not load automations."
 msgstr ""
 
-#: assets/js/admin-app.js:168
+#: assets/js/admin-app.js:178
 msgid "Automation activated."
 msgstr ""
 
-#: assets/js/admin-app.js:168
+#: assets/js/admin-app.js:178
 msgid "Automation deactivated."
 msgstr ""
 
-#: assets/js/admin-app.js:168
+#: assets/js/admin-app.js:178
 msgid "Update failed."
 msgstr ""
 
 #. translators: %d: number of deleted automations.
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:179
 #, js-format
 msgid "%d automation(s) deleted."
 msgstr ""
 
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:179
 msgid "Could not delete automations."
 msgstr ""
 
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:179
 msgid "Runs"
 msgstr ""
 
-#: assets/js/admin-app.js:169
-msgid "Created"
-msgstr ""
-
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:179
 msgid "Activate/Deactivate"
 msgstr ""
 
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:179
 msgid "View runs"
 msgstr ""
 
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:179
+msgid "Emails that send themselves when something happens — a signup, a purchase, a tag."
+msgstr ""
+
+#: assets/js/admin-app.js:179
+msgid "No automations yet"
+msgstr ""
+
+#: assets/js/admin-app.js:179
+msgid "Automations send emails on their own — a welcome series when someone subscribes, a thank-you after a purchase, and more."
+msgstr ""
+
+#: assets/js/admin-app.js:179
+msgid "Create an automation"
+msgstr ""
+
+#: assets/js/admin-app.js:179
 msgid "Email details"
 msgstr ""
 
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:179
 msgid "Could not load the email log."
 msgstr ""
 
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:179
 msgid "Opens / Clicks"
 msgstr ""
 
-#: assets/js/admin-app.js:169
-#: assets/js/admin-app.js:170
+#: assets/js/admin-app.js:179
 msgid "Sent at"
 msgstr ""
 
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:179
 msgid "Headers"
 msgstr ""
 
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:179
 msgid "Attachments"
 msgstr ""
 
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:179
 msgid "Clicked links"
 msgstr ""
 
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:179
 msgid "Opens by device"
 msgstr ""
 
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:179
 msgid "Opens by country"
 msgstr ""
 
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:179
 msgid "Close"
 msgstr ""
 
-#: assets/js/admin-app.js:169
-#: assets/js/admin-app.js:170
+#: assets/js/admin-app.js:179
+#: assets/js/admin-app.js:180
 msgid "Resend"
 msgstr ""
 
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:179
 msgid "Could not load email logs."
 msgstr ""
 
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:179
 msgid "Email resent."
 msgstr ""
 
-#: assets/js/admin-app.js:169
+#: assets/js/admin-app.js:179
 msgid "The email could not be resent."
 msgstr ""
 
 #. translators: %d: number of deleted logs.
-#: assets/js/admin-app.js:170
+#: assets/js/admin-app.js:180
 #, js-format
 msgid "%d log(s) deleted."
 msgstr ""
 
-#: assets/js/admin-app.js:170
+#: assets/js/admin-app.js:180
 msgid "Could not delete email logs."
 msgstr ""
 
-#: assets/js/admin-app.js:170
+#: assets/js/admin-app.js:180
 msgid "Opens"
 msgstr ""
 
-#: assets/js/admin-app.js:170
+#: assets/js/admin-app.js:180
 msgid "Clicks"
 msgstr ""
 
-#: assets/js/admin-app.js:170
+#: assets/js/admin-app.js:180
+msgid "Date"
+msgstr ""
+
+#: assets/js/admin-app.js:180
 msgid "View"
 msgstr ""
 
-#: assets/js/admin-app.js:170
-msgid "Email Logs"
+#: assets/js/admin-app.js:180
+msgid "Email logs"
+msgstr ""
+
+#: assets/js/admin-app.js:180
+msgid "Every email sent by the plugin, with delivery status, opens and clicks."
+msgstr ""
+
+#: assets/js/admin-app.js:180
+msgid "No emails sent yet"
+msgstr ""
+
+#: assets/js/admin-app.js:180
+msgid "Every email the plugin sends — campaigns, automations and one-off messages — is logged here with its opens and clicks."
+msgstr ""
+
+#: assets/js/admin-app.js:180
+msgid "Compose an email"
 msgstr ""
 
 #. translators: %s: integration name.
-#: assets/js/admin-app.js:171
+#: assets/js/admin-app.js:181
 #, js-format
 msgid "%s settings"
 msgstr ""
 
-#: assets/js/admin-app.js:171
+#: assets/js/admin-app.js:181
 msgid "Tags to apply"
 msgstr ""
 
-#: assets/js/admin-app.js:171
+#: assets/js/admin-app.js:181
 msgid "Opt-in field name (optional)"
 msgstr ""
 
-#: assets/js/admin-app.js:171
+#: assets/js/admin-app.js:181
 msgid "When set, contacts are only created if this form field was checked/filled — use it for your consent checkbox."
 msgstr ""
 
-#: assets/js/admin-app.js:171
+#: assets/js/admin-app.js:181
 msgid "Field mapping"
 msgstr ""
 
-#: assets/js/admin-app.js:171
+#: assets/js/admin-app.js:181
 msgid "Enter the form field name for each contact field. Leave blank to auto-detect by field name (email is always detected)."
 msgstr ""
 
-#: assets/js/admin-app.js:171
+#: assets/js/admin-app.js:181
 msgid "Auto-detect"
 msgstr ""
 
-#: assets/js/admin-app.js:171
+#: assets/js/admin-app.js:181
 msgid "Integration settings saved."
 msgstr ""
 
-#: assets/js/admin-app.js:171
+#: assets/js/admin-app.js:181
 msgid "The settings could not be saved."
 msgstr ""
 
-#: assets/js/admin-app.js:171
-#: assets/js/admin-app.js:174
+#: assets/js/admin-app.js:181
+#: assets/js/admin-app.js:185
 msgid "Save settings"
 msgstr ""
 
-#: assets/js/admin-app.js:171
+#: assets/js/admin-app.js:181
 msgid "Activate Forming Forms"
 msgstr ""
 
-#: assets/js/admin-app.js:171
+#: assets/js/admin-app.js:181
 msgid "Install Forming Forms"
 msgstr ""
 
-#: assets/js/admin-app.js:171
+#: assets/js/admin-app.js:181
 msgid "View Forming Forms"
 msgstr ""
 
-#: assets/js/admin-app.js:171
-msgid "Capture leads from your form plugins: submissions create or update contacts, apply tags and can trigger automations."
+#: assets/js/admin-app.js:181
+msgid "Capture leads from your forms and store: submissions create or update contacts, apply tags and can trigger automations."
 msgstr ""
 
-#: assets/js/admin-app.js:171
+#: assets/js/admin-app.js:181
 msgid "Could not load integrations."
 msgstr ""
 
 #. translators: %s: integration name.
-#: assets/js/admin-app.js:172
+#: assets/js/admin-app.js:182
 #, js-format
 msgid "%s is no longer maintained. It keeps capturing leads for now, but we recommend switching your forms to Forming Forms — our block-editor form builder with first-class Send Emails integration."
 msgstr ""
 
-#: assets/js/admin-app.js:172
+#: assets/js/admin-app.js:182
 msgid "Build forms with Forming Forms"
 msgstr ""
 
-#: assets/js/admin-app.js:172
+#: assets/js/admin-app.js:182
 msgid "Forming is our free form builder for the block editor with first-class Send Emails integration — every form field maps automatically."
 msgstr ""
 
-#: assets/js/admin-app.js:172
-msgid "Detected"
+#: assets/js/admin-app.js:182
+msgid "Connected"
 msgstr ""
 
-#: assets/js/admin-app.js:172
-msgid "Not installed"
+#: assets/js/admin-app.js:182
+msgid "Capturing"
 msgstr ""
 
-#: assets/js/admin-app.js:172
+#: assets/js/admin-app.js:182
+#: assets/js/admin-app.js:184
+msgid "Off"
+msgstr ""
+
+#: assets/js/admin-app.js:182
 msgid "Capture contacts"
 msgstr ""
 
 #. translators: %s: integration name.
-#: assets/js/admin-app.js:173
+#: assets/js/admin-app.js:183
 #, js-format
 msgid "%s enabled."
 msgstr ""
 
 #. translators: %s: integration name.
-#: assets/js/admin-app.js:174
+#: assets/js/admin-app.js:184
 #, js-format
 msgid "%s disabled."
 msgstr ""
 
-#: assets/js/admin-app.js:174
+#: assets/js/admin-app.js:184
 msgid "The integration could not be updated."
 msgstr ""
 
-#: assets/js/admin-app.js:174
-msgid "Configure"
+#: assets/js/admin-app.js:184
+#: assets/js/admin-app.js:185
+msgid "Subscribe API"
 msgstr ""
 
-#: assets/js/admin-app.js:174
+#: assets/js/admin-app.js:184
+msgid "Enabled"
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Add subscribers from other apps, Zapier or your own code."
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Open API settings"
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Available"
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Install and activate one of these plugins and it will appear above, ready to capture contacts."
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Find plugin"
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Copied."
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Enable the subscribe API"
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Lets other apps (your demo site, a SaaS sign-up, Zapier, …) add subscribers by sending a POST request with the API key. Use it from servers only — never put the key in browser code."
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Endpoint URL"
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Copy"
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "API key (X-Sende-Api-Key header)"
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "No key yet"
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Show"
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Regenerate the API key? Apps using the current key will stop working until you update them."
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "API key generated."
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "The API key could not be generated."
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Regenerate"
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Generate key"
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Automatically create missing tags"
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "When checked, tag slugs that do not exist yet are created and assigned. When unchecked, only existing tags are assigned and unknown slugs are reported back as skipped."
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Example request"
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Engagement & list cleaning"
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Every contact is marked New, Active or Inactive from their opens and clicks. Sending only to people who read your emails protects your sender reputation, so more of your emails reach the inbox."
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Turn on open or click tracking above — without it, engagement cannot be measured and nobody is marked inactive."
+msgstr ""
+
+#: assets/js/admin-app.js:184
+msgid "Mark inactive after (emails in a row)"
+msgstr ""
+
+#. translators: %d: number of emails.
+#: assets/js/admin-app.js:185
+#, js-format
+msgid "A contact who does not open or click %d tracked emails in a row becomes Inactive. Any later open or click makes them Active again."
+msgstr ""
+
+#: assets/js/admin-app.js:185
+msgid "Stop sending campaigns to inactive contacts"
+msgstr ""
+
+#: assets/js/admin-app.js:185
+msgid "Inactive contacts stay subscribed but are skipped by campaigns. Automations and one-off emails still reach them, so a win-back automation keeps working."
+msgstr ""
+
+#: assets/js/admin-app.js:185
 msgid "Could not load settings."
 msgstr ""
 
-#: assets/js/admin-app.js:174
-msgid "Configure the settings for the Send Emails plugin."
+#: assets/js/admin-app.js:185
+msgid "General"
 msgstr ""
 
-#: assets/js/admin-app.js:174
-msgid "Email settings"
+#: assets/js/admin-app.js:185
+msgid "Tracking & engagement"
 msgstr ""
 
-#: assets/js/admin-app.js:174
-msgid "From name"
-msgstr ""
-
-#: assets/js/admin-app.js:174
-msgid "Displayed as the sender name."
-msgstr ""
-
-#: assets/js/admin-app.js:174
-msgid "From email"
-msgstr ""
-
-#: assets/js/admin-app.js:174
-msgid "Used as the sender email address."
-msgstr ""
-
-#: assets/js/admin-app.js:174
-msgid "Emails per hour"
-msgstr ""
-
-#: assets/js/admin-app.js:174
-msgid "Rate limit for campaign sending. 0 means unlimited — check your host or email service for its hourly limit."
-msgstr ""
-
-#: assets/js/admin-app.js:174
-msgid "Tracking"
-msgstr ""
-
-#: assets/js/admin-app.js:174
-msgid "Open tracking"
-msgstr ""
-
-#: assets/js/admin-app.js:174
-msgid "Adds an invisible tracking pixel to HTML emails to record opens. Disclose this in your privacy policy."
-msgstr ""
-
-#: assets/js/admin-app.js:174
-msgid "Click tracking"
-msgstr ""
-
-#: assets/js/admin-app.js:174
-msgid "Rewrites links in emails through a tracking redirect to record clicks. Disclose this in your privacy policy."
-msgstr ""
-
-#: assets/js/admin-app.js:174
+#: assets/js/admin-app.js:185
 msgid "Advanced"
 msgstr ""
 
-#: assets/js/admin-app.js:174
+#: assets/js/admin-app.js:185
+msgid "Sender"
+msgstr ""
+
+#: assets/js/admin-app.js:185
+msgid "From name"
+msgstr ""
+
+#: assets/js/admin-app.js:185
+msgid "The name people see in their inbox, usually your site or brand name."
+msgstr ""
+
+#: assets/js/admin-app.js:185
+msgid "From email"
+msgstr ""
+
+#: assets/js/admin-app.js:185
+msgid "Use an address on your own domain (e.g. hello@yoursite.com) so emails are not marked as spam."
+msgstr ""
+
+#: assets/js/admin-app.js:185
+msgid "Campaign sending"
+msgstr ""
+
+#: assets/js/admin-app.js:185
+msgid "Emails per hour"
+msgstr ""
+
+#: assets/js/admin-app.js:185
+msgid "Rate limit for campaign sending. 0 means unlimited — check your host or email service for its hourly limit."
+msgstr ""
+
+#: assets/js/admin-app.js:185
+msgid "Tracking"
+msgstr ""
+
+#: assets/js/admin-app.js:185
+msgid "Open tracking"
+msgstr ""
+
+#: assets/js/admin-app.js:185
+msgid "Adds an invisible tracking pixel to HTML emails to record opens. Disclose this in your privacy policy."
+msgstr ""
+
+#: assets/js/admin-app.js:185
+msgid "Click tracking"
+msgstr ""
+
+#: assets/js/admin-app.js:185
+msgid "Rewrites links in emails through a tracking redirect to record clicks. Disclose this in your privacy policy."
+msgstr ""
+
+#: assets/js/admin-app.js:185
+msgid "Data"
+msgstr ""
+
+#: assets/js/admin-app.js:185
 msgid "Delete data on uninstall"
 msgstr ""
 
-#: assets/js/admin-app.js:174
-msgid "Permanently remove all contacts, tags, email logs and settings when the plugin is deleted."
+#: assets/js/admin-app.js:185
+msgid "Permanently remove all contacts, tags, templates, email logs and settings when the plugin is deleted."
 msgstr ""
 
-#: assets/js/admin-app.js:174
+#: assets/js/admin-app.js:185
+msgid "You have unsaved changes"
+msgstr ""
+
+#: assets/js/admin-app.js:185
+msgid "All changes saved"
+msgstr ""
+
+#: assets/js/admin-app.js:185
+msgid "Discard"
+msgstr ""
+
+#: assets/js/admin-app.js:185
 msgid "Settings saved."
 msgstr ""
 
-#: assets/js/admin-app.js:174
+#: assets/js/admin-app.js:185
 msgid "Settings could not be saved."
 msgstr ""

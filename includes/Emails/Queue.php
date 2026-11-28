@@ -376,16 +376,18 @@ class Queue {
 	 *
 	 * Used for the live recipient-count preview in the campaign editor.
 	 *
-	 * @param array $recipients Recipient query (type, tag_ids, contact_ids).
+	 * @param array $recipients       Recipient query (type, tag_ids, contact_ids).
+	 * @param bool  $include_inactive Ignore the sunset policy.
 	 *
+	 * @since 2.8.0 Added `$include_inactive`.
 	 * @since 2.2.0
 	 * @return int
 	 */
-	public static function count_recipients( $recipients ) {
+	public static function count_recipients( $recipients, $include_inactive = false ) {
 		global $wpdb;
 
 		$campaign             = new Campaign( array( 'recipients' => $recipients ) );
-		list( $join, $where ) = self::build_recipient_sql( $campaign->get_recipient_query() );
+		list( $join, $where ) = self::build_recipient_sql( $campaign->get_recipient_query(), $include_inactive );
 
 		return (int) $wpdb->get_var( "SELECT COUNT(DISTINCT c.id) FROM {$wpdb->prefix}sende_contacts c {$join} WHERE {$where}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Clauses built from whitelisted fragments and wp_parse_id_list.
 	}
@@ -396,12 +398,17 @@ class Queue {
 	 * Only subscribed contacts ever match — unsubscribed, pending and
 	 * bounced contacts are excluded from every campaign by construction.
 	 *
-	 * @param array $query Normalized recipient query.
+	 * Inactive contacts are skipped too while the sunset policy is on
+	 * (except for hand-picked "contacts" recipients).
 	 *
+	 * @param array $query            Normalized recipient query.
+	 * @param bool  $include_inactive Ignore the sunset policy.
+	 *
+	 * @since 2.8.0 Added `$include_inactive`.
 	 * @since 2.2.0
 	 * @return array [ string $join, string $where ]
 	 */
-	protected static function build_recipient_sql( $query ) {
+	protected static function build_recipient_sql( $query, $include_inactive = false ) {
 		global $wpdb;
 
 		$join  = '';
@@ -437,6 +444,11 @@ class Queue {
 		if ( ! empty( $query['purchased'] ) ) {
 			$exists = "SELECT 1 FROM {$wpdb->prefix}sende_contactmeta cm WHERE cm.sende_contact_id = c.id AND cm.meta_key = '_sende_orders_count' AND cm.meta_value + 0 > 0";
 			$where .= 'yes' === $query['purchased'] ? " AND EXISTS ({$exists})" : " AND NOT EXISTS ({$exists})";
+		}
+
+		// Sunset policy: skip inactive contacts (never hand-picked ones).
+		if ( ! $include_inactive && 'contacts' !== $query['type'] && Engagement::is_sunset_enabled() ) {
+			$where .= " AND c.engagement <> 'inactive'";
 		}
 
 		return array( $join, $where );

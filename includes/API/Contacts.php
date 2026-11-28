@@ -97,6 +97,26 @@ class Contacts extends Controller {
 
 		register_rest_route(
 			$this->namespace,
+			'/' . $this->rest_base . '/engagement',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'engagement_summary' ),
+				'permission_callback' => array( $this, 'get_items_permissions_check' ),
+			)
+		);
+
+		register_rest_route(
+			$this->namespace,
+			'/' . $this->rest_base . '/(?P<id>[\d]+)/reactivate',
+			array(
+				'methods'             => \WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'reactivate' ),
+				'permission_callback' => array( $this, 'update_item_permissions_check' ),
+			)
+		);
+
+		register_rest_route(
+			$this->namespace,
 			'/' . $this->rest_base . '/bulk-delete',
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
@@ -133,9 +153,11 @@ class Contacts extends Controller {
 				'callback'            => array( $this, 'export_items' ),
 				'permission_callback' => array( $this, 'get_items_permissions_check' ),
 				'args'                => array(
-					'page'   => array( 'type' => 'integer' ),
-					'status' => array( 'type' => 'string' ),
-					'search' => array( 'type' => 'string' ),
+					'page'       => array( 'type' => 'integer' ),
+					'status'     => array( 'type' => 'string' ),
+					'engagement' => array( 'type' => 'string' ),
+					'tag_id'     => array( 'type' => 'integer' ),
+					'search'     => array( 'type' => 'string' ),
 				),
 			)
 		);
@@ -151,13 +173,15 @@ class Contacts extends Controller {
 	 */
 	public function get_items( $request ) {
 		$args = array(
-			'search'   => $request['search'],
-			'status'   => $request['status'],
-			'source'   => $request['source'],
-			'orderby'  => $request['orderby'] ? $request['orderby'] : 'id',
-			'order'    => $request['order'] ? $request['order'] : 'DESC',
-			'per_page' => $request['per_page'] ? (int) $request['per_page'] : 20,
-			'page'     => $request['page'] ? (int) $request['page'] : 1,
+			'search'     => $request['search'],
+			'status'     => $request['status'],
+			'source'     => $request['source'],
+			'engagement' => $request['engagement'] ? sanitize_key( $request['engagement'] ) : '',
+			'orderby'    => $request['orderby'] ? $request['orderby'] : 'id',
+			'order'      => $request['order'] ? $request['order'] : 'DESC',
+			'per_page'   => $request['per_page'] ? (int) $request['per_page'] : 20,
+			'page'       => $request['page'] ? (int) $request['page'] : 1,
+			'where'      => $this->tag_condition( $request['tag_id'] ),
 		);
 
 		$contacts = Contact::results( $args );
@@ -173,6 +197,73 @@ class Contacts extends Controller {
 		$response->header( 'X-WP-TotalPages', (string) ceil( $total / max( 1, $args['per_page'] ) ) );
 
 		return $response;
+	}
+
+	/**
+	 * SQL condition limiting contacts to one tag (empty when no tag given).
+	 *
+	 * @param mixed $tag_id Tag ID from the request.
+	 *
+	 * @since 2.8.0
+	 * @return string[]
+	 */
+	protected function tag_condition( $tag_id ) {
+		global $wpdb;
+
+		$tag_id = absint( $tag_id );
+		if ( ! $tag_id ) {
+			return array();
+		}
+
+		return array( $wpdb->prepare( "id IN ( SELECT contact_id FROM {$wpdb->prefix}sende_contact_tags WHERE tag_id = %d )", $tag_id ) );
+	}
+
+	/**
+	 * Subscribed contacts per engagement level, for the dashboard.
+	 *
+	 * @since 2.8.0
+	 * @return \WP_REST_Response
+	 */
+	public function engagement_summary() {
+		$counts = array();
+		foreach ( array_keys( \SendEmails\Emails\Engagement::get_levels() ) as $level ) {
+			$counts[ $level ] = Contact::count(
+				array(
+					'status'     => 'subscribed',
+					'engagement' => $level,
+				)
+			);
+		}
+
+		return rest_ensure_response(
+			array(
+				'counts'         => $counts,
+				'sunset_enabled' => \SendEmails\Emails\Engagement::is_sunset_enabled(),
+				'threshold'      => \SendEmails\Emails\Engagement::get_threshold(),
+				'measurable'     => \SendEmails\Emails\Engagement::is_measurable(),
+			)
+		);
+	}
+
+	/**
+	 * Reactivate an inactive contact: reset its unengaged streak so campaigns
+	 * include it again until it misses another N emails in a row.
+	 *
+	 * @param \WP_REST_Request $request The request.
+	 *
+	 * @since 2.8.0
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function reactivate( $request ) {
+		$contact = Contact::find( (int) $request['id'] );
+
+		if ( ! $contact ) {
+			return new \WP_Error( 'not_found', __( 'Contact not found.', 'send-emails' ), array( 'status' => 404 ) );
+		}
+
+		\SendEmails\Emails\Engagement::reactivate( $contact->get_id() );
+
+		return rest_ensure_response( $this->prepare_item( Contact::find( $contact->get_id() ) ) );
 	}
 
 	/**
@@ -511,12 +602,14 @@ class Contacts extends Controller {
 
 		$page = max( 1, (int) $request['page'] );
 		$args = array(
-			'search'   => $request['search'],
-			'status'   => $request['status'],
-			'orderby'  => 'id',
-			'order'    => 'ASC',
-			'per_page' => self::EXPORT_BATCH_SIZE,
-			'page'     => $page,
+			'search'     => $request['search'],
+			'status'     => $request['status'],
+			'engagement' => $request['engagement'] ? sanitize_key( $request['engagement'] ) : '',
+			'orderby'    => 'id',
+			'order'      => 'ASC',
+			'per_page'   => self::EXPORT_BATCH_SIZE,
+			'page'       => $page,
+			'where'      => $this->tag_condition( $request['tag_id'] ),
 		);
 
 		$total       = Contact::count( $args );
@@ -543,7 +636,7 @@ class Contacts extends Controller {
 			}
 		}
 
-		$columns = array( 'email', 'first_name', 'last_name', 'phone', 'company', 'job_title', 'website', 'country', 'date_of_birth', 'status', 'source', 'notes', 'tags', 'created_at' );
+		$columns = array( 'email', 'first_name', 'last_name', 'phone', 'company', 'job_title', 'website', 'country', 'date_of_birth', 'status', 'source', 'notes', 'tags', 'engagement', 'last_opened_at', 'last_clicked_at', 'created_at' );
 
 		$buffer = fopen( 'php://temp', 'w+' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
 		if ( 1 === $page ) {

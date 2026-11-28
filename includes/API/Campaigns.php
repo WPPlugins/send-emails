@@ -134,9 +134,23 @@ class Campaigns extends Controller {
 		$campaigns = Campaign::results( $args );
 		$total     = Campaign::count( $args );
 
+		$summaries = $this->get_summaries( $campaigns );
+
 		$items = array();
 		foreach ( $campaigns as $campaign ) {
-			$items[] = $this->prepare_item( $campaign );
+			$item            = $this->prepare_item( $campaign );
+			$item['summary'] = isset( $summaries[ $campaign->id ] ) ? $summaries[ $campaign->id ] : array(
+				'sent'    => 0,
+				'opened'  => 0,
+				'clicked' => 0,
+				'failed'  => 0,
+			);
+			// Progress while sending: everyone matching now, or everyone already
+			// logged when some recipients have since unsubscribed.
+			if ( in_array( $campaign->status, array( 'sending', 'paused' ), true ) ) {
+				$item['summary']['total'] = max( $this->count_logged( $campaign->id ), Queue::count_recipients( $campaign->get_recipient_query() ) );
+			}
+			$items[] = $item;
 		}
 
 		$response = rest_ensure_response( $items );
@@ -144,6 +158,65 @@ class Campaigns extends Controller {
 		$response->header( 'X-WP-TotalPages', (string) ceil( $total / max( 1, $args['per_page'] ) ) );
 
 		return $response;
+	}
+
+	/**
+	 * Delivery counts for a page of campaigns in one grouped query.
+	 *
+	 * @param Campaign[] $campaigns Campaigns.
+	 *
+	 * @since 2.8.0
+	 * @return array campaign id => { sent, opened, clicked, failed }.
+	 */
+	protected function get_summaries( $campaigns ) {
+		global $wpdb;
+
+		$ids = array_filter(
+			array_map(
+				static function ( $campaign ) {
+					return absint( $campaign->id );
+				},
+				$campaigns
+			)
+		);
+		if ( empty( $ids ) ) {
+			return array();
+		}
+
+		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			"SELECT campaign_id,
+				SUM( status IN ( 'sent', 'opened', 'clicked' ) ) AS sent,
+				SUM( status IN ( 'opened', 'clicked' ) ) AS opened,
+				SUM( status = 'clicked' ) AS clicked,
+				SUM( status = 'failed' ) AS failed
+			FROM {$wpdb->prefix}sende_emails
+			WHERE campaign_id IN ( " . implode( ',', $ids ) . ' )
+			GROUP BY campaign_id' // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- IDs are absint()ed.
+		);
+
+		$summaries = array();
+		foreach ( $rows as $row ) {
+			$summaries[ (int) $row->campaign_id ] = array(
+				'sent'    => (int) $row->sent,
+				'opened'  => (int) $row->opened,
+				'clicked' => (int) $row->clicked,
+				'failed'  => (int) $row->failed,
+			);
+		}
+
+		return $summaries;
+	}
+
+	/**
+	 * Log rows already written for a campaign (any status).
+	 *
+	 * @param int $campaign_id Campaign ID.
+	 *
+	 * @since 2.8.0
+	 * @return int
+	 */
+	protected function count_logged( $campaign_id ) {
+		return Email::count( array( 'campaign_id' => (int) $campaign_id ) );
 	}
 
 	/**
@@ -385,8 +458,15 @@ class Campaigns extends Controller {
 	 * @return \WP_REST_Response
 	 */
 	public function recipient_count( $request ) {
+		$recipients = (array) $request['recipients'];
+		$count      = Queue::count_recipients( $recipients );
+
 		return rest_ensure_response(
-			array( 'count' => Queue::count_recipients( (array) $request['recipients'] ) )
+			array(
+				'count'    => $count,
+				// Subscribers held back by the sunset policy (0 when it is off).
+				'inactive' => max( 0, Queue::count_recipients( $recipients, true ) - $count ),
+			)
 		);
 	}
 

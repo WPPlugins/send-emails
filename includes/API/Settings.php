@@ -70,14 +70,30 @@ class Settings extends Controller {
 		return apply_filters(
 			'sende_settings_fields',
 			array(
-				'from_name'             => 'sanitize_text_field',
-				'from_email'            => 'sanitize_email',
-				'emails_per_hour'       => 'absint',
-				'enable_open_tracking'  => 'rest_sanitize_boolean',
-				'enable_click_tracking' => 'rest_sanitize_boolean',
-				'delete_data'           => 'rest_sanitize_boolean',
+				'from_name'                 => 'sanitize_text_field',
+				'from_email'                => 'sanitize_email',
+				'emails_per_hour'           => 'absint',
+				'enable_open_tracking'      => 'rest_sanitize_boolean',
+				'enable_click_tracking'     => 'rest_sanitize_boolean',
+				'delete_data'               => 'rest_sanitize_boolean',
+				'enable_subscribe_api'      => 'rest_sanitize_boolean',
+				'subscribe_api_create_tags' => 'rest_sanitize_boolean',
+				'enable_sunset'             => 'rest_sanitize_boolean',
+				'sunset_threshold'          => array( __CLASS__, 'sanitize_threshold' ),
 			)
 		);
+	}
+
+	/**
+	 * Sanitize the sunset threshold (1–100 emails).
+	 *
+	 * @param mixed $value Raw value.
+	 *
+	 * @since 2.8.0
+	 * @return int
+	 */
+	public static function sanitize_threshold( $value ) {
+		return min( 100, max( 1, absint( $value ) ) );
 	}
 
 	/**

@@ -51,12 +51,13 @@ class Admin {
 				'toplevel_page_send-emails',
 				'send-emails_page_sende-compose',
 				'send-emails_page_sende-campaigns',
+				'send-emails_page_sende-templates',
 				'send-emails_page_sende-contacts',
 				'send-emails_page_sende-tags',
 				'send-emails_page_sende-automations',
 				'send-emails_page_sende-logs',
 				'send-emails_page_sende-integrations',
-				'send-emails_page_send-emails-settings',
+				'send-emails_page_sende-settings',
 			)
 		);
 	}
@@ -101,7 +102,7 @@ class Admin {
 			__( 'Settings', 'send-emails' ),
 			__( 'Settings', 'send-emails' ),
 			sende_get_capability(),
-			'send-emails-settings',
+			'sende-settings',
 			array( $this, 'settings_page' )
 		);
 	}
@@ -177,7 +178,7 @@ class Admin {
 		 */
 		$editor_screens = apply_filters(
 			'sende_admin_editor_screen_ids',
-			array( 'send-emails_page_sende-compose', 'send-emails_page_sende-campaigns', 'send-emails_page_sende-automations' )
+			array( 'send-emails_page_sende-compose', 'send-emails_page_sende-campaigns', 'send-emails_page_sende-automations', 'send-emails_page_sende-templates' )
 		);
 		if ( in_array( $hook, $editor_screens, true ) ) {
 			wp_enqueue_editor();
@@ -237,6 +238,12 @@ class Admin {
 			array(
 				'version'               => SENDEMAILS_VERSION,
 				'statuses'              => Contact::get_statuses(),
+				'engagementLevels'      => \SendEmails\Emails\Engagement::get_levels(),
+				'emailTemplates'        => \SendEmails\Emails\Templates::get_boot_data(),
+				'templatesUrl'          => admin_url( 'admin.php?page=sende-templates' ),
+				'siteName'              => get_bloginfo( 'name' ),
+				'subscribeApiEnabled'   => (bool) sende_get_settings( 'enable_subscribe_api', false ),
+				'pluginInstallUrl'      => current_user_can( 'install_plugins' ) ? self_admin_url( 'plugin-install.php' ) : '',
 				'emailStatuses'         => Email::get_statuses(),
 				'campaignStatuses'      => Campaign::get_statuses(),
 				'mergeTags'             => array_keys( \SendEmails\Emails\MergeTags::get_values() ),
@@ -250,6 +257,8 @@ class Admin {
 				'forming'               => $forming,
 				'countries'             => sende_get_countries(),
 				'composeUrl'            => admin_url( 'admin.php?page=sende-compose' ),
+				// Header nav. Items sharing a `group` render as one dropdown (labels in
+				// menuGroups) at the position of the group's first item.
 				'menu'                  => array(
 					array(
 						'page'  => 'dashboard',
@@ -257,29 +266,39 @@ class Admin {
 						'url'   => admin_url( 'admin.php?page=send-emails' ),
 					),
 					array(
-						'page'  => 'compose',
-						'label' => __( 'Compose', 'send-emails' ),
-						'url'   => admin_url( 'admin.php?page=sende-compose' ),
-					),
-					array(
 						'page'  => 'campaigns',
 						'label' => __( 'Campaigns', 'send-emails' ),
 						'url'   => admin_url( 'admin.php?page=sende-campaigns' ),
-					),
-					array(
-						'page'  => 'contacts',
-						'label' => __( 'Contacts', 'send-emails' ),
-						'url'   => admin_url( 'admin.php?page=sende-contacts' ),
-					),
-					array(
-						'page'  => 'tags',
-						'label' => __( 'Tags', 'send-emails' ),
-						'url'   => admin_url( 'admin.php?page=sende-tags' ),
+						'group' => 'emails',
 					),
 					array(
 						'page'  => 'automations',
 						'label' => __( 'Automations', 'send-emails' ),
 						'url'   => admin_url( 'admin.php?page=sende-automations' ),
+						'group' => 'emails',
+					),
+					array(
+						'page'  => 'compose',
+						'label' => __( 'Compose', 'send-emails' ),
+						'url'   => admin_url( 'admin.php?page=sende-compose' ),
+						'group' => 'emails',
+					),
+					array(
+						'page'  => 'templates',
+						'label' => __( 'Templates', 'send-emails' ),
+						'url'   => admin_url( 'admin.php?page=sende-templates' ),
+					),
+					array(
+						'page'  => 'contacts',
+						'label' => __( 'Contacts', 'send-emails' ),
+						'url'   => admin_url( 'admin.php?page=sende-contacts' ),
+						'group' => 'audience',
+					),
+					array(
+						'page'  => 'tags',
+						'label' => __( 'Tags', 'send-emails' ),
+						'url'   => admin_url( 'admin.php?page=sende-tags' ),
+						'group' => 'audience',
 					),
 					array(
 						'page'  => 'logs',
@@ -287,14 +306,44 @@ class Admin {
 						'url'   => admin_url( 'admin.php?page=sende-logs' ),
 					),
 					array(
+						'page'  => 'settings',
+						'label' => __( 'Settings', 'send-emails' ),
+						'url'   => admin_url( 'admin.php?page=sende-settings' ),
+						'group' => 'settings',
+					),
+					array(
 						'page'  => 'integrations',
 						'label' => __( 'Integrations', 'send-emails' ),
 						'url'   => admin_url( 'admin.php?page=sende-integrations' ),
+						'group' => 'settings',
+					),
+				),
+				'menuGroups'            => array(
+					'emails'   => __( 'Emails', 'send-emails' ),
+					'audience' => __( 'Audience', 'send-emails' ),
+					'settings' => __( 'Settings', 'send-emails' ),
+				),
+				// Header "+ New" menu; pages open their editor for ?action=new.
+				'newActions'            => array(
+					array(
+						'label' => __( 'Campaign', 'send-emails' ),
+						'url'   => admin_url( 'admin.php?page=sende-campaigns&action=new' ),
 					),
 					array(
-						'page'  => 'settings',
-						'label' => __( 'Settings', 'send-emails' ),
-						'url'   => admin_url( 'admin.php?page=send-emails-settings' ),
+						'label' => __( 'Automation', 'send-emails' ),
+						'url'   => admin_url( 'admin.php?page=sende-automations&action=new' ),
+					),
+					array(
+						'label' => __( 'Email', 'send-emails' ),
+						'url'   => admin_url( 'admin.php?page=sende-compose' ),
+					),
+					array(
+						'label' => __( 'Template', 'send-emails' ),
+						'url'   => admin_url( 'admin.php?page=sende-templates&action=new' ),
+					),
+					array(
+						'label' => __( 'Contact', 'send-emails' ),
+						'url'   => admin_url( 'admin.php?page=sende-contacts&action=new' ),
 					),
 				),
 				'supportUrl'            => 'https://beautifulplugins.com/support/',
@@ -307,7 +356,7 @@ class Admin {
 				 *
 				 * @since 2.7.0
 				 */
-				'sidebarPages'          => array_values( (array) apply_filters( 'sende_admin_sidebar_pages', array( 'settings', 'compose', 'integrations' ) ) ),
+				'sidebarPages'          => array_values( (array) apply_filters( 'sende_admin_sidebar_pages', array( 'settings' ) ) ),
 				'links'                 => array(
 					'pro'     => add_query_arg(
 						array(

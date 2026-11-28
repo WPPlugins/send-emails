@@ -30,6 +30,11 @@ defined( 'ABSPATH' ) || exit;
  * @property string $notes Notes about the contact.
  * @property int    $user_id Related WP user ID.
  * @property string $uuid Unique identifier.
+ * @property string $engagement Engagement level (new|active|inactive).
+ * @property int    $unengaged_count Tracked emails sent since the last open/click.
+ * @property string $last_sent_at Last tracked email sent.
+ * @property string $last_opened_at Last open.
+ * @property string $last_clicked_at Last click.
  * @property string $created_at Created date.
  * @property string $updated_at Updated date.
  */
@@ -62,23 +67,28 @@ class Contact extends Model {
 	 * @var array
 	 */
 	protected $columns = array(
-		'id'            => null,
-		'email'         => '',
-		'first_name'    => '',
-		'last_name'     => '',
-		'phone'         => '',
-		'company'       => '',
-		'job_title'     => '',
-		'website'       => '',
-		'country'       => '',
-		'date_of_birth' => null,
-		'status'        => 'subscribed',
-		'source'        => 'manual',
-		'notes'         => '',
-		'user_id'       => 0,
-		'uuid'          => '',
-		'created_at'    => null,
-		'updated_at'    => null,
+		'id'              => null,
+		'email'           => '',
+		'first_name'      => '',
+		'last_name'       => '',
+		'phone'           => '',
+		'company'         => '',
+		'job_title'       => '',
+		'website'         => '',
+		'country'         => '',
+		'date_of_birth'   => null,
+		'status'          => 'subscribed',
+		'source'          => 'manual',
+		'notes'           => '',
+		'user_id'         => 0,
+		'uuid'            => '',
+		'engagement'      => 'new',
+		'unengaged_count' => 0,
+		'last_sent_at'    => null,
+		'last_opened_at'  => null,
+		'last_clicked_at' => null,
+		'created_at'      => null,
+		'updated_at'      => null,
 	);
 
 	/**
@@ -87,11 +97,15 @@ class Contact extends Model {
 	 * @var array
 	 */
 	protected $casts = array(
-		'id'            => 'int',
-		'user_id'       => 'int',
-		'date_of_birth' => 'date',
-		'created_at'    => 'datetime',
-		'updated_at'    => 'datetime',
+		'id'              => 'int',
+		'user_id'         => 'int',
+		'unengaged_count' => 'int',
+		'date_of_birth'   => 'date',
+		'last_sent_at'    => 'datetime',
+		'last_opened_at'  => 'datetime',
+		'last_clicked_at' => 'datetime',
+		'created_at'      => 'datetime',
+		'updated_at'      => 'datetime',
 	);
 
 	/**
@@ -255,6 +269,27 @@ class Contact extends Model {
 				'per_page' => -1,
 			)
 		);
+	}
+
+	/**
+	 * Delete the contact and its tag links (no orphan pivot rows, whichever
+	 * code path deletes it).
+	 *
+	 * @since 2.8.0
+	 * @return bool
+	 */
+	public function delete() {
+		global $wpdb;
+
+		$id      = $this->get_id();
+		$deleted = parent::delete();
+
+		if ( $deleted && $id ) {
+			$wpdb->delete( $wpdb->prefix . 'sende_contact_tags', array( 'contact_id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+			wp_cache_set_last_changed( 'sende_contact_tags' );
+		}
+
+		return $deleted;
 	}
 
 	/**

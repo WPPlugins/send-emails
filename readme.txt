@@ -2,7 +2,7 @@
 Contributors: beautifulplugins
 Tags: email, email marketing, newsletter, automation, send emails
 Tested up to: 7.1
-Stable tag: 2.7.0
+Stable tag: 2.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,9 @@ Send Emails — Email Marketing Plugin is a straightforward solution for WordPre
 === ✨ Key Features of Send Emails ===
 - **Newsletter Campaigns** - Design and send professional newsletters.
 - **Automation** - Set up email sequences for automated messaging.
-- **Email Templates** - Use pre-designed templates or create custom ones.
+- **Email Templates** - Start from built-in designs, save your own and reuse them in every email.
+- **Engagement Tracking & List Cleaning** - Every contact is marked New, Active or Inactive; optionally stop sending campaigns to people who never open.
+- **Subscribe API** - Add subscribers (with tags) from other apps, your demo site or Zapier with a secure API key.
 - **Subscriber Management** - Maintain and segment email lists easily.
 - **Performance Tracking** - Monitor open rates, clicks, and more.
 - **Send Emails to Multiple Recipients:** - Send emails to multiple recipients by entering multiple email addresses separated by commas.
@@ -175,6 +177,16 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 8. Settings — Configure plugin settings, sender details, and email preferences.
 
 == Changelog ==
+= 2.8.0 =
+* New: Email templates are now part of the free plugin — a Templates page with a gallery of built-in designs, your saved templates (create, edit, duplicate, delete, preview) and "Use in Compose". Every email editor has a Templates menu and "Save as template". Templates saved with Send Emails Pro carry over.
+* New: Engagement tracking — each contact shows New, Active or Inactive with last emailed / opened / clicked dates, an Engagement filter and a Reactivate button. Optional sunset policy stops campaigns from going to contacts who missed the last N emails in a row (automations and one-off emails are never affected).
+* New: Subscribe API — `POST /wp-json/sende/v1/subscribe` with an API key lets other apps create or update subscribers and add tags by slug (optionally creating missing tags).
+* New: Redesigned admin — grouped navigation with a "+ New" menu, a dashboard with a getting-started checklist, quick actions and recent campaigns, clickable list rows, campaign open/click columns and sending progress, failure reasons in the email log, tabbed settings with an unsaved-changes bar, and a cleaner Integrations screen.
+* Improvement: Compose now offers templates and merge tags (personalised when sending to one contact); CC/BCC are tucked behind a link.
+* Improvement: Tags screen rebuilt with search, bulk delete and contact counts that open the filtered contact list.
+* Fix: Deleting a contact always removes its tag links, so tag counts stay accurate.
+* Dev: The settings page slug is now `sende-settings`. New hooks: `sende_api_subscribed`, `sende_contact_engaged`, `sende_sunset_enabled`, `sende_builtin_email_templates`, `sende_rest_template_saved`, `sende_subscribe_api_fields`.
+
 = 2.7.0 =
 * New: Forming Forms (forming-form-builder) is now the first-class form integration, with an Install / Activate button on the Integrations screen. BeautyForms is no longer maintained: sites still running it keep capturing leads and see a notice recommending Forming.
 * New: Visual email editor for Compose, Campaigns and Automations — formatting toolbar, HTML source view, live preview, one-click merge tags and starter templates (plain, newsletter, announcement).

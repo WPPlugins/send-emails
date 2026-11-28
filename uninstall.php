@@ -37,6 +37,7 @@ $sende_tables = array(
 	'sende_campaignmeta',
 	'sende_automations',
 	'sende_automation_runs',
+	'sende_templates',
 );
 
 foreach ( $sende_tables as $sende_table ) {
@@ -71,6 +72,7 @@ $sende_options = array(
 	'sende_legacy_cleanup',
 	'sende_attributed_revenue',
 	'sende_integrations',
+	'sende_api_key',
 	'sendemails_version',
 	'sendemails_db_version',
 	'sendemails_settings',
