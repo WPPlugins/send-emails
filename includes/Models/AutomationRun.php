@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
  * @property int    $automation_id The automation.
  * @property int    $contact_id The contact.
  * @property int    $current_step Index of the next step to execute.
- * @property string $status Run status (running|waiting|completed|failed|cancelled).
+ * @property string $status Run status (running|waiting|completed|failed|exited|cancelled).
  * @property string $error Failure reason when status is failed.
  * @property string $next_run_at When a waiting run resumes.
  * @property string $created_at Created date.
@@ -95,6 +95,7 @@ class AutomationRun extends Model {
 			'waiting'   => __( 'Waiting', 'send-emails' ),
 			'completed' => __( 'Completed', 'send-emails' ),
 			'failed'    => __( 'Failed', 'send-emails' ),
+			'exited'    => __( 'Exited', 'send-emails' ),
 			'cancelled' => __( 'Cancelled', 'send-emails' ),
 		);
 	}

@@ -2,7 +2,7 @@
 Contributors: beautifulplugins
 Tags: email, email marketing, newsletter, automation, send emails
 Tested up to: 7.1
-Stable tag: 2.8.0
+Stable tag: 2.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ Send Emails — Email Marketing Plugin is a straightforward solution for WordPre
 
 === ✨ Key Features of Send Emails ===
 - **Newsletter Campaigns** - Design and send professional newsletters.
-- **Automation** - Set up email sequences for automated messaging.
+- **Automation** - Build email workflows in a full-screen drag-and-drop builder, or start from ready-made recipes (welcome series, lead alert, post-purchase follow-up and more).
 - **Email Templates** - Start from built-in designs, save your own and reuse them in every email.
 - **Engagement Tracking & List Cleaning** - Every contact is marked New, Active or Inactive; optionally stop sending campaigns to people who never open.
 - **Subscribe API** - Add subscribers (with tags) from other apps, your demo site or Zapier with a secure API key.
@@ -171,12 +171,21 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 2. Compose Email — Create and send emails with rich text formatting and attachments.
 3. Campaigns — Manage and track email campaigns with detailed statistics.
 4. Contacts — Manage your email lists and subscribers with ease.
-5. Automations — Set up automated email sequences based on user actions.
+5. Automations — Build automated email workflows with the drag-and-drop builder.
 6. Logs — View detailed logs of sent emails, including status and errors.
 7. Integrations — Connect with popular form plugins and e-commerce platforms for lead capture and customer engagement.
 8. Settings — Configure plugin settings, sender details, and email preferences.
 
 == Changelog ==
+= 2.9.0 =
+* New: Drag-and-drop automation builder — adding or editing an automation now opens a full-screen visual canvas. Drag blocks from the palette into the flow, reorder steps by dragging, insert steps with "+" between cards, and edit each step in a side panel. Unfinished steps are flagged and must be completed before an automation can be activated.
+* New: Automation recipes — start from a Welcome series, New lead alert, Post-purchase follow-up, First purchase VIP or Tag-based nurture, or from scratch.
+* New: Condition step — check the contact anywhere in a flow (all or any rules); contacts who don't match leave the automation and their run shows "Exited".
+* New: Notify team step — email yourself or your team about the contact (defaults to the site admin).
+* Improvement: The builder shows total runs, completed runs and emails sent, plus how many contacts are waiting, exited or failed at each step. The run log now names each step.
+* Improvement: "Update contact field" can change the subscription status.
+* Dev: New hooks `sende_automation_step_types`, `sende_automation_condition_types`, `sende_automation_execute_step`, `sende_automation_condition_matches`, `sende_automation_run_exited`; JS filters `sende.admin.automationBlocks`, `sende.admin.automationRecipes`, `sende.admin.automationTriggerIcon`, `sende.admin.automationTriggerDescription`; REST `GET /sende/v1/automations/{id}/stats`.
+
 = 2.8.0 =
 * New: Email templates are now part of the free plugin — a Templates page with a gallery of built-in designs, your saved templates (create, edit, duplicate, delete, preview) and "Use in Compose". Every email editor has a Templates menu and "Save as template". Templates saved with Send Emails Pro carry over.
 * New: Engagement tracking — each contact shows New, Active or Inactive with last emailed / opened / clicked dates, an Engagement filter and a Reactivate button. Optional sunset policy stops campaigns from going to contacts who missed the last N emails in a row (automations and one-off emails are never affected).

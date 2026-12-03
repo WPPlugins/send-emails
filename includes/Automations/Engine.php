@@ -109,12 +109,28 @@ class Engine {
 	 * @return array id => label
 	 */
 	public static function get_step_types() {
-		return array(
-			'send_email'   => __( 'Send email', 'send-emails' ),
-			'add_tag'      => __( 'Add tag', 'send-emails' ),
-			'remove_tag'   => __( 'Remove tag', 'send-emails' ),
-			'wait'         => __( 'Wait', 'send-emails' ),
-			'update_field' => __( 'Update contact field', 'send-emails' ),
+		/**
+		 * Filter the available automation step types.
+		 *
+		 * Add-ons registering a step here also register its builder block with
+		 * the `sende.admin.automationBlocks` JS filter and execute it through
+		 * the `sende_automation_execute_step` filter.
+		 *
+		 * @param array $steps Map of step ID => label.
+		 *
+		 * @since 2.9.0
+		 */
+		return apply_filters(
+			'sende_automation_step_types',
+			array(
+				'send_email'   => __( 'Send email', 'send-emails' ),
+				'notify'       => __( 'Notify team', 'send-emails' ),
+				'add_tag'      => __( 'Add tag', 'send-emails' ),
+				'remove_tag'   => __( 'Remove tag', 'send-emails' ),
+				'update_field' => __( 'Update contact field', 'send-emails' ),
+				'wait'         => __( 'Wait', 'send-emails' ),
+				'condition'    => __( 'Condition', 'send-emails' ),
+			)
 		);
 	}
 
@@ -125,11 +141,22 @@ class Engine {
 	 * @return array id => label
 	 */
 	public static function get_condition_types() {
-		return array(
-			'has_tag'      => __( 'Has tag', 'send-emails' ),
-			'not_has_tag'  => __( 'Does not have tag', 'send-emails' ),
-			'field_equals' => __( 'Field equals', 'send-emails' ),
-			'status_is'    => __( 'Subscription status is', 'send-emails' ),
+		/**
+		 * Filter the available condition types. Custom types are evaluated
+		 * through the `sende_automation_condition_matches` filter.
+		 *
+		 * @param array $conditions Map of condition ID => label.
+		 *
+		 * @since 2.9.0
+		 */
+		return apply_filters(
+			'sende_automation_condition_types',
+			array(
+				'has_tag'      => __( 'Has tag', 'send-emails' ),
+				'not_has_tag'  => __( 'Does not have tag', 'send-emails' ),
+				'field_equals' => __( 'Field equals', 'send-emails' ),
+				'status_is'    => __( 'Subscription status is', 'send-emails' ),
+			)
 		);
 	}
 
@@ -316,48 +343,75 @@ class Engine {
 	}
 
 	/**
-	 * Evaluate the automation's conditions against a contact (AND logic).
+	 * Evaluate conditions against a contact.
 	 *
 	 * @param array   $conditions Condition list.
 	 * @param Contact $contact The contact.
+	 * @param string  $match "all" (AND, default) or "any" (OR).
 	 *
 	 * @since 2.4.0
+	 * @since 2.9.0 Added the $match argument.
 	 * @return bool
 	 */
-	protected function conditions_match( $conditions, Contact $contact ) {
-		foreach ( (array) $conditions as $condition ) {
-			$type = isset( $condition['type'] ) ? $condition['type'] : '';
+	protected function conditions_match( $conditions, Contact $contact, $match = 'all' ) {
+		$conditions = array_filter( (array) $conditions, 'is_array' );
+		if ( empty( $conditions ) ) {
+			return true;
+		}
 
-			switch ( $type ) {
-				case 'has_tag':
-					if ( ! in_array( (int) $condition['tag_id'], $contact->get_tag_ids(), true ) ) {
-						return false;
-					}
-					break;
+		foreach ( $conditions as $condition ) {
+			$passed = $this->condition_matches( $condition, $contact );
 
-				case 'not_has_tag':
-					if ( in_array( (int) $condition['tag_id'], $contact->get_tag_ids(), true ) ) {
-						return false;
-					}
-					break;
-
-				case 'field_equals':
-					$field = isset( $condition['field'] ) ? sanitize_key( $condition['field'] ) : '';
-					$value = isset( $condition['value'] ) ? (string) $condition['value'] : '';
-					if ( ! $field || strtolower( (string) $contact->$field ) !== strtolower( $value ) ) {
-						return false;
-					}
-					break;
-
-				case 'status_is':
-					if ( $contact->status !== ( isset( $condition['value'] ) ? $condition['value'] : '' ) ) {
-						return false;
-					}
-					break;
+			if ( 'any' === $match && $passed ) {
+				return true;
+			}
+			if ( 'any' !== $match && ! $passed ) {
+				return false;
 			}
 		}
 
-		return true;
+		return 'any' !== $match;
+	}
+
+	/**
+	 * Evaluate one condition.
+	 *
+	 * @param array   $condition The condition.
+	 * @param Contact $contact The contact.
+	 *
+	 * @since 2.9.0
+	 * @return bool
+	 */
+	protected function condition_matches( $condition, Contact $contact ) {
+		$type   = isset( $condition['type'] ) ? $condition['type'] : '';
+		$tag_id = (int) ( isset( $condition['tag_id'] ) ? $condition['tag_id'] : 0 );
+
+		switch ( $type ) {
+			case 'has_tag':
+				return in_array( $tag_id, $contact->get_tag_ids(), true );
+
+			case 'not_has_tag':
+				return ! in_array( $tag_id, $contact->get_tag_ids(), true );
+
+			case 'field_equals':
+				$field = isset( $condition['field'] ) ? sanitize_key( $condition['field'] ) : '';
+				$value = isset( $condition['value'] ) ? (string) $condition['value'] : '';
+				return $field && strtolower( (string) $contact->$field ) === strtolower( $value );
+
+			case 'status_is':
+				return $contact->status === ( isset( $condition['value'] ) ? $condition['value'] : '' );
+		}
+
+		/**
+		 * Evaluate a custom (add-on registered) condition type.
+		 *
+		 * @param bool    $matches   Whether the condition matches. Default true.
+		 * @param array   $condition The condition definition.
+		 * @param Contact $contact   The contact.
+		 *
+		 * @since 2.9.0
+		 */
+		return (bool) apply_filters( 'sende_automation_condition_matches', true, $condition, $contact );
 	}
 
 	/**
@@ -403,6 +457,32 @@ class Engine {
 
 				wp_schedule_single_event( time() + $seconds, self::RESUME_HOOK, array( $run->get_id() ) );
 				return;
+			}
+
+			// Condition steps end the journey when the contact no longer matches.
+			if ( 'condition' === $type ) {
+				$match = isset( $step['match'] ) && 'any' === $step['match'] ? 'any' : 'all';
+				if ( ! $this->conditions_match( isset( $step['conditions'] ) ? $step['conditions'] : array(), $contact, $match ) ) {
+					$run->current_step = $index;
+					$run->status       = 'exited';
+					$run->save();
+
+					/**
+					 * Fires when a run leaves an automation at a condition step.
+					 *
+					 * @param AutomationRun $run The run.
+					 * @param Contact       $contact The contact.
+					 * @param int           $index The condition step position.
+					 *
+					 * @since 2.9.0
+					 */
+					do_action( 'sende_automation_run_exited', $run, $contact, $index );
+					return;
+				}
+
+				++$index;
+				$run->current_step = $index;
+				continue;
 			}
 
 			$result = $this->execute_step( $step, $contact, $automation );
@@ -459,6 +539,23 @@ class Engine {
 				);
 				return is_wp_error( $result ) ? $result : true;
 
+			case 'notify':
+				// Internal notification about the contact (no contact_id: the
+				// email goes to the team, not to the contact).
+				$recipients = array_filter( array_map( 'sanitize_email', array_map( 'trim', explode( ',', isset( $step['to'] ) ? (string) $step['to'] : '' ) ) ) );
+				if ( empty( $recipients ) ) {
+					$recipients = array( get_option( 'admin_email' ) );
+				}
+				$result = Mailer::send(
+					array(
+						'to'            => implode( ',', $recipients ),
+						'subject'       => MergeTags::parse( isset( $step['subject'] ) ? $step['subject'] : '', $contact ),
+						'message'       => MergeTags::parse( isset( $step['body'] ) ? $step['body'] : '', $contact ),
+						'automation_id' => $automation->id,
+					)
+				);
+				return is_wp_error( $result ) ? $result : true;
+
 			case 'add_tag':
 				if ( ! empty( $step['tag_id'] ) ) {
 					$contact->set_tag_ids( array_merge( $contact->get_tag_ids(), array( (int) $step['tag_id'] ) ) );
@@ -485,7 +582,18 @@ class Engine {
 				return true;
 
 			default:
-				return true; // Unknown steps are skipped, not fatal.
+				/**
+				 * Execute a custom (add-on registered) step. Unknown steps are
+				 * skipped, not fatal.
+				 *
+				 * @param true|\WP_Error $result     Result. Default true.
+				 * @param array          $step       The step definition.
+				 * @param Contact        $contact    The contact.
+				 * @param Automation     $automation The automation.
+				 *
+				 * @since 2.9.0
+				 */
+				return apply_filters( 'sende_automation_execute_step', true, $step, $contact, $automation );
 		}
 	}
 

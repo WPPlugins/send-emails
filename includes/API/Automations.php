@@ -96,6 +96,81 @@ class Automations extends Controller {
 				'permission_callback' => array( $this, 'get_items_permissions_check' ),
 			)
 		);
+
+		register_rest_route(
+			$this->namespace,
+			'/' . $this->rest_base . '/(?P<id>[\d]+)/stats',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'get_stats' ),
+				'permission_callback' => array( $this, 'get_items_permissions_check' ),
+			)
+		);
+	}
+
+	/**
+	 * Run statistics for the builder: totals per status, per-step counts of
+	 * contacts parked (waiting), failed or exited there, and emails sent.
+	 *
+	 * @param \WP_REST_Request $request The request.
+	 *
+	 * @since 2.9.0
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function get_stats( $request ) {
+		global $wpdb;
+
+		$automation = Automation::find( (int) $request['id'] );
+		if ( ! $automation ) {
+			return new \WP_Error( 'not_found', __( 'Automation not found.', 'send-emails' ), array( 'status' => 404 ) );
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT current_step, status, COUNT(*) AS total FROM {$wpdb->prefix}sende_automation_runs WHERE automation_id = %d GROUP BY current_step, status",
+				$automation->id
+			)
+		);
+
+		$totals = array_fill_keys( array_keys( AutomationRun::get_statuses() ), 0 );
+		$steps  = array();
+		foreach ( (array) $rows as $row ) {
+			$status = (string) $row->status;
+			$count  = (int) $row->total;
+
+			$totals[ $status ] = ( isset( $totals[ $status ] ) ? $totals[ $status ] : 0 ) + $count;
+
+			if ( in_array( $status, array( 'waiting', 'failed', 'exited' ), true ) ) {
+				// Waiting runs point at the step after the wait; report them on the wait itself.
+				$index = 'waiting' === $status ? max( 0, (int) $row->current_step - 1 ) : (int) $row->current_step;
+				if ( ! isset( $steps[ $index ] ) ) {
+					$steps[ $index ] = array(
+						'waiting' => 0,
+						'failed'  => 0,
+						'exited'  => 0,
+					);
+				}
+				$steps[ $index ][ $status ] += $count;
+			}
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$emails = (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM {$wpdb->prefix}sende_emails WHERE automation_id = %d AND status IN ('sent','opened','clicked')",
+				$automation->id
+			)
+		);
+
+		return rest_ensure_response(
+			array(
+				'total'  => array_sum( $totals ),
+				'totals' => $totals,
+				'steps'  => (object) $steps,
+				'emails' => $emails,
+			)
+		);
 	}
 
 	/**
@@ -345,10 +420,16 @@ class Automations extends Controller {
 		foreach ( (array) $items as $item ) {
 			$row = array();
 			foreach ( (array) $item as $key => $value ) {
+				$key = sanitize_key( $key );
+
+				// Condition steps carry their own nested condition list.
+				if ( 'conditions' === $key && is_array( $value ) ) {
+					$row[ $key ] = $this->sanitize_items( $value );
+					continue;
+				}
 				if ( ! is_scalar( $value ) ) {
 					continue;
 				}
-				$key         = sanitize_key( $key );
 				$row[ $key ] = in_array( $key, $html_keys, true ) ? wp_kses_post( $value ) : sanitize_text_field( $value );
 			}
 			if ( ! empty( $row ) ) {
