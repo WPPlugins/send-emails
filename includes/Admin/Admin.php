@@ -219,12 +219,26 @@ class Admin {
 		if ( file_exists( WP_PLUGIN_DIR . '/' . $forming_file ) && current_user_can( 'activate_plugins' ) ) {
 			$forming = array(
 				'action' => 'activate',
-				'url'    => wp_nonce_url( self_admin_url( 'plugins.php?action=activate&plugin=' . rawurlencode( $forming_file ) ), 'activate-plugin_' . $forming_file ),
+				'url'    => add_query_arg(
+					array(
+						'action'   => 'activate',
+						'plugin'   => rawurlencode( $forming_file ),
+						'_wpnonce' => wp_create_nonce( 'activate-plugin_' . $forming_file ),
+					),
+					self_admin_url( 'plugins.php' )
+				),
 			);
 		} elseif ( current_user_can( 'install_plugins' ) ) {
 			$forming = array(
 				'action' => 'install',
-				'url'    => wp_nonce_url( self_admin_url( 'update.php?action=install-plugin&plugin=forming-form-builder' ), 'install-plugin_forming-form-builder' ),
+				'url'    => add_query_arg(
+					array(
+						'action'   => 'install-plugin',
+						'plugin'   => 'forming-form-builder',
+						'_wpnonce' => wp_create_nonce( 'install-plugin_forming-form-builder' ),
+					),
+					self_admin_url( 'update.php' )
+				),
 			);
 		} else {
 			$forming = array(

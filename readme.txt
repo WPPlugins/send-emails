@@ -2,7 +2,7 @@
 Contributors: beautifulplugins
 Tags: email, email marketing, newsletter, automation, send emails
 Tested up to: 7.1
-Stable tag: 2.9.0
+Stable tag: 2.9.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -177,6 +177,9 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 8. Settings — Configure plugin settings, sender details, and email preferences.
 
 == Changelog ==
+= 2.9.1 =
+* Fix: The "Install Forming Forms" and "Activate Forming Forms" buttons on the Integrations page now work; previously they did nothing — their links were malformed, so WordPress never received the plugin name or security token.
+
 = 2.9.0 =
 * New: Drag-and-drop automation builder — adding or editing an automation now opens a full-screen visual canvas. Drag blocks from the palette into the flow, reorder steps by dragging, insert steps with "+" between cards, and edit each step in a side panel. Unfinished steps are flagged and must be completed before an automation can be activated.
 * New: Automation recipes — start from a Welcome series, New lead alert, Post-purchase follow-up, First purchase VIP or Tag-based nurture, or from scratch.
