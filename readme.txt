@@ -2,7 +2,7 @@
 Contributors: beautifulplugins
 Tags: email, email marketing, newsletter, automation, send emails
 Tested up to: 7.1
-Stable tag: 2.9.1
+Stable tag: 2.9.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -177,6 +177,9 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 8. Settings — Configure plugin settings, sender details, and email preferences.
 
 == Changelog ==
+= 2.9.2 =
+* New: "Settings" and "Go Pro" links on the Plugins screen, and an "Upgrade to Pro" item at the bottom of the Send Emails menu. Both are hidden while Send Emails Pro is active.
+
 = 2.9.1 =
 * Fix: The "Install Forming Forms" and "Activate Forming Forms" buttons on the Integrations page now work; previously they did nothing — their links were malformed, so WordPress never received the plugin name or security token.
 

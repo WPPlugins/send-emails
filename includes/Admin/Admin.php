@@ -25,7 +25,114 @@ class Admin {
 	public function __construct() {
 		add_action( 'admin_menu', array( $this, 'add_menu' ) );
 		add_action( 'admin_menu', array( $this, 'add_settings_page' ), 99 );
+		add_action( 'admin_menu', array( $this, 'add_go_pro_page' ), PHP_INT_MAX );
+		add_filter( 'plugin_action_links_' . plugin_basename( SENDEMAILS_FILE ), array( $this, 'plugin_action_links' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
+	}
+
+	/**
+	 * Whether Send Emails Pro is active.
+	 *
+	 * @since 2.9.2
+	 * @return bool
+	 */
+	public static function is_pro_active() {
+		return defined( 'SENDEMAILS_PRO_VERSION' );
+	}
+
+	/**
+	 * Get the Pro sales page URL with UTM parameters.
+	 *
+	 * @param string $medium The utm_medium value.
+	 * @param string $campaign The utm_campaign value.
+	 *
+	 * @since 2.9.2
+	 * @return string
+	 */
+	public static function get_pro_url( $medium, $campaign ) {
+		return add_query_arg(
+			array(
+				'utm_source'   => 'plugin',
+				'utm_medium'   => $medium,
+				'utm_campaign' => $campaign,
+				'utm_id'       => 'send-emails',
+			),
+			'https://beautifulplugins.com/plugins/send-emails-pro/'
+		);
+	}
+
+	/**
+	 * Add "Settings" and (while Pro is inactive) "Go Pro" links on the Plugins screen.
+	 *
+	 * @param array $links The plugin action links.
+	 *
+	 * @since 2.9.2
+	 * @return array
+	 */
+	public function plugin_action_links( $links ) {
+		$action_links = array(
+			'settings' => sprintf(
+				'<a href="%1$s">%2$s</a>',
+				esc_url( admin_url( 'admin.php?page=sende-settings' ) ),
+				esc_html__( 'Settings', 'send-emails' )
+			),
+		);
+
+		$action_links = array_merge( $action_links, $links );
+
+		if ( ! self::is_pro_active() ) {
+			$action_links['go_pro'] = sprintf(
+				'<a href="%1$s" target="_blank" style="color: #39b54a; font-weight: bold;">%2$s</a>',
+				esc_url( self::get_pro_url( 'plugin-action', 'go-pro' ) ),
+				esc_html__( 'Go Pro', 'send-emails' )
+			);
+		}
+
+		return $action_links;
+	}
+
+	/**
+	 * Add the "Upgrade to Pro" submenu item (last) while Pro is inactive.
+	 *
+	 * @since 2.9.2
+	 * @return void
+	 */
+	public function add_go_pro_page() {
+		if ( self::is_pro_active() ) {
+			return;
+		}
+
+		$hook = add_submenu_page(
+			'send-emails',
+			__( 'Upgrade to Pro', 'send-emails' ),
+			'<span style="color:#00ed77;"><span class="dashicons dashicons-star-filled" style="font-size: 17px"></span> ' . esc_html__( 'Upgrade to Pro', 'send-emails' ) . '</span>',
+			sende_get_capability(),
+			'sende-go-pro',
+			'__return_null'
+		);
+
+		if ( $hook ) {
+			// Redirect before any admin output is sent.
+			add_action( 'load-' . $hook, array( $this, 'go_pro_redirect' ) );
+		}
+	}
+
+	/**
+	 * Redirect the "Upgrade to Pro" submenu page to the Pro sales page.
+	 *
+	 * @since 2.9.2
+	 * @return void
+	 */
+	public function go_pro_redirect() {
+		add_filter(
+			'allowed_redirect_hosts',
+			static function ( $hosts ) {
+				$hosts[] = 'beautifulplugins.com';
+				return $hosts;
+			}
+		);
+		wp_safe_redirect( self::get_pro_url( 'admin-menu', 'upgrade' ) );
+		exit;
 	}
 
 	/**

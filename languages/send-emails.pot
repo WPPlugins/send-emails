@@ -8,16 +8,16 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T13:01:57+00:00\n"
-"Project-Id-Version: Send Emails 2.9.1\n"
+"POT-Creation-Date: 2026-12-07T07:46:36+00:00\n"
+"Project-Id-Version: Send Emails 2.9.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/send-emails\n"
 "X-Domain: send-emails\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: send-emails.php:3
-#: includes/Admin/Admin.php:73
-#: includes/Admin/Admin.php:74
+#: includes/Admin/Admin.php:180
+#: includes/Admin/Admin.php:181
 #: assets/js/admin-app.js:1
 msgid "Send Emails"
 msgstr ""
@@ -62,50 +62,62 @@ msgstr ""
 msgid "Contact added successfully."
 msgstr ""
 
-#: includes/Admin/Admin.php:85
-#: includes/Admin/Admin.php:86
-#: includes/Admin/Admin.php:279
-#: assets/js/admin-app.js:5
-msgid "Dashboard"
-msgstr ""
-
-#: includes/Admin/Admin.php:102
-#: includes/Admin/Admin.php:103
-#: includes/Admin/Admin.php:324
-#: includes/Admin/Admin.php:338
+#: includes/Admin/Admin.php:77
+#: includes/Admin/Admin.php:209
+#: includes/Admin/Admin.php:210
+#: includes/Admin/Admin.php:431
+#: includes/Admin/Admin.php:445
 #: assets/js/admin-app.js:188
 #: assets/js/admin-app.js:197
 #: assets/js/admin-app.js:198
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/Admin.php:284
+#: includes/Admin/Admin.php:87
+#: assets/js/admin-app.js:1
+msgid "Go Pro"
+msgstr ""
+
+#: includes/Admin/Admin.php:107
+#: includes/Admin/Admin.php:108
+#: assets/js/admin-app.js:1
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: includes/Admin/Admin.php:192
+#: includes/Admin/Admin.php:193
+#: includes/Admin/Admin.php:386
+#: assets/js/admin-app.js:5
+msgid "Dashboard"
+msgstr ""
+
+#: includes/Admin/Admin.php:391
 #: includes/Admin/Menu.php:34
 #: includes/Admin/Menu.php:35
 #: assets/js/admin-app.js:165
 msgid "Campaigns"
 msgstr ""
 
-#: includes/Admin/Admin.php:290
+#: includes/Admin/Admin.php:397
 #: includes/Admin/Menu.php:43
 #: includes/Admin/Menu.php:44
 #: assets/js/admin-app.js:192
 msgid "Automations"
 msgstr ""
 
-#: includes/Admin/Admin.php:296
+#: includes/Admin/Admin.php:403
 #: includes/Admin/Menu.php:52
 #: includes/Admin/Menu.php:53
 msgid "Compose"
 msgstr ""
 
-#: includes/Admin/Admin.php:302
+#: includes/Admin/Admin.php:409
 #: includes/Admin/Menu.php:62
 #: assets/js/admin-app.js:6
 msgid "Templates"
 msgstr ""
 
-#: includes/Admin/Admin.php:307
+#: includes/Admin/Admin.php:414
 #: includes/Admin/Menu.php:70
 #: includes/Admin/Menu.php:71
 #: assets/js/admin-app.js:173
@@ -113,7 +125,7 @@ msgstr ""
 msgid "Contacts"
 msgstr ""
 
-#: includes/Admin/Admin.php:313
+#: includes/Admin/Admin.php:420
 #: includes/Admin/Menu.php:79
 #: includes/API/Contacts.php:719
 #: assets/js/admin-app.js:159
@@ -123,47 +135,47 @@ msgstr ""
 msgid "Tags"
 msgstr ""
 
-#: includes/Admin/Admin.php:319
+#: includes/Admin/Admin.php:426
 #: includes/Admin/Menu.php:88
 #: includes/Admin/Menu.php:89
 msgid "Logs"
 msgstr ""
 
-#: includes/Admin/Admin.php:330
+#: includes/Admin/Admin.php:437
 #: includes/Admin/Menu.php:97
 #: includes/Admin/Menu.php:98
 #: assets/js/admin-app.js:194
 msgid "Integrations"
 msgstr ""
 
-#: includes/Admin/Admin.php:336
+#: includes/Admin/Admin.php:443
 msgid "Emails"
 msgstr ""
 
-#: includes/Admin/Admin.php:337
+#: includes/Admin/Admin.php:444
 msgid "Audience"
 msgstr ""
 
-#: includes/Admin/Admin.php:343
+#: includes/Admin/Admin.php:450
 msgid "Campaign"
 msgstr ""
 
-#: includes/Admin/Admin.php:347
+#: includes/Admin/Admin.php:454
 msgid "Automation"
 msgstr ""
 
-#: includes/Admin/Admin.php:351
+#: includes/Admin/Admin.php:458
 #: includes/Integrations/FormIntegration.php:315
 #: assets/js/admin-app.js:167
 #: assets/js/admin-app.js:171
 msgid "Email"
 msgstr ""
 
-#: includes/Admin/Admin.php:355
+#: includes/Admin/Admin.php:462
 msgid "Template"
 msgstr ""
 
-#: includes/Admin/Admin.php:359
+#: includes/Admin/Admin.php:466
 #: assets/js/admin-app.js:182
 msgid "Contact"
 msgstr ""
@@ -1860,10 +1872,6 @@ msgid "Support"
 msgstr ""
 
 #: assets/js/admin-app.js:1
-msgid "Upgrade to Pro"
-msgstr ""
-
-#: assets/js/admin-app.js:1
 msgid "Form builder for the block editor that adds subscribers to Send Emails"
 msgstr ""
 
@@ -1917,10 +1925,6 @@ msgstr ""
 
 #: assets/js/admin-app.js:1
 msgid "Custom contact fields, team roles and CSV reports"
-msgstr ""
-
-#: assets/js/admin-app.js:1
-msgid "Go Pro"
 msgstr ""
 
 #: assets/js/admin-app.js:1

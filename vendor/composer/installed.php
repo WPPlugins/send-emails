@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'beautifulplugins/send-emails',
-        'pretty_version' => 'v2.9.1',
-        'version' => '2.9.1.0',
-        'reference' => 'a2a29cfc55d174a0fc8ff6cfc145288cad700eed',
+        'pretty_version' => 'v2.9.2',
+        'version' => '2.9.2.0',
+        'reference' => 'fb3215311e3ce17a8ace6a052610269d20958d08',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'beautifulplugins/send-emails' => array(
-            'pretty_version' => 'v2.9.1',
-            'version' => '2.9.1.0',
-            'reference' => 'a2a29cfc55d174a0fc8ff6cfc145288cad700eed',
+            'pretty_version' => 'v2.9.2',
+            'version' => '2.9.2.0',
+            'reference' => 'fb3215311e3ce17a8ace6a052610269d20958d08',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
