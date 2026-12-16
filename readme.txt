@@ -1,8 +1,8 @@
 === Send Emails — Newsletters, Automation & Email Marketing for WordPress ===
 Contributors: beautifulplugins
 Tags: email, email marketing, newsletter, automation, send emails
-Tested up to: 7.1
-Stable tag: 2.9.2
+Tested up to: 7.2
+Stable tag: 2.9.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -177,6 +177,9 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 8. Settings — Configure plugin settings, sender details, and email preferences.
 
 == Changelog ==
+= 2.9.3 =
+* Compatibility: Tested with WordPress 7.2.
+
 = 2.9.2 =
 * New: "Settings" and "Go Pro" links on the Plugins screen, and an "Upgrade to Pro" item at the bottom of the Send Emails menu. Both are hidden while Send Emails Pro is active.
 
@@ -212,10 +215,10 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 * Dev: New campaign extension points — `sende_campaign_recipient_types`, `sende_campaign_recipient_query`, `sende_campaign_recipient_sql`, `sende_campaign_content`, `sende_campaign_batch_limit`, `sende_campaign_statuses`, `sende_rest_campaign_saved`, campaign meta (`sende_campaignmeta`), and JS filters for the campaign editor, contacts columns, email templates and sidebar.
 * Dev: PHPUnit test suite (`composer test`).
 
-= 2.6.1 (21 August 2026) =
+= 2.6.1 =
 * Compatibility: Tested with WordPress 7.1.
 
-= 2.6.0 (19 July 2026) =
+= 2.6.0 =
 * Dev: All option names now use the plugin's canonical `sende_` prefix (was `sendemails_`); existing values migrate automatically on update.
 * Dev: The `sendemails_email_to/subject/body/headers/attachments`, `sendemails_merge_tags` and `sendemails_form_submitted` hooks are renamed to `sende_email_*`, `sende_merge_tags` and `sende_form_submitted`. The old names still fire but are deprecated — update your snippets.
 
@@ -261,32 +264,32 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 * Improved: Contact list with instant search, filters, sorting and bulk actions.
 * Developer: New extension points for add-ons (REST controllers, settings fields, admin app data, capabilities).
 
-= 1.1.1 (9 April 2026) =
+= 1.1.1 =
 * Fix: Few known issues.
 
-= 1.1.0 (20 March 2026) =
+= 1.1.0 =
 * New: Added contacts management feature to easily manage email lists and subscribers.
 * Fix: Few minor bugs and performance improvements.
 * Compatibility: Check compatibility with the latest version of WordPress v6.9.
 
-= 1.0.3 (19 November 2025) =
+= 1.0.3 =
 * New: Added filter hook to modify email content before sending.
 
-= 1.0.2 (11 April 2025) =
+= 1.0.2 =
 * Fix: Few known issues and bugs.
 
-= 1.0.1 (11 April 2025) =
+= 1.0.1 =
 * Fix: Few minor bugs and performance improvements.
 
-= 1.0.0 (11 April 2025) =
+= 1.0.0 =
 * Initial release of the plugin.
 
 == Upgrade Notice ==
-= 2.0.0 =
-* Major rewrite: new React admin, REST API and custom-table storage. Contacts are migrated automatically in the background. Please backup your site before updating.
+= 2.9.3 =
+Compatibility: Tested with WordPress 7.2.
 
-= 1.1.0 =
-* Major update with new features and improvements. Please backup your site before updating.
+= 2.0.0 =
+Major rewrite: new React admin, REST API and custom-table storage. Contacts are migrated automatically in the background. Please backup your site before updating.
 
 == License ==
 Send Emails is distributed under the terms of the GNU General Public License v2 (GPLv2). You may use, modify, and distribute this software under the terms of the GPLv2 license. See http://www.gnu.org/licenses/gpl-2.0.html for more details.
