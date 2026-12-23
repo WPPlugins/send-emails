@@ -2,7 +2,7 @@
 Contributors: beautifulplugins
 Tags: email, email marketing, newsletter, automation, send emails
 Tested up to: 7.2
-Stable tag: 2.9.3
+Stable tag: 2.9.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -177,6 +177,9 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 8. Settings — Configure plugin settings, sender details, and email preferences.
 
 == Changelog ==
+= 2.9.4 =
+* New: Christmas & New Year Sale notice: 60% OFF every BeautifulPlugins Pro plugin with code XMAS60, until 3 January 2027. Only administrators see it, it can be snoozed or dismissed, and it is hidden while Send Emails Pro is active. It replaces the expired Black Friday notice.
+
 = 2.9.3 =
 * Compatibility: Tested with WordPress 7.2.
 
@@ -285,6 +288,9 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 * Initial release of the plugin.
 
 == Upgrade Notice ==
+= 2.9.4 =
+Adds the Christmas & New Year Sale notice (dismissible, administrators only).
+
 = 2.9.3 =
 Compatibility: Tested with WordPress 7.2.
 
