@@ -188,6 +188,8 @@ class Installer {
 			}
 		}
 
+		self::maybe_set_installed_at();
+
 		// Re-schedule a stalled migration (lost single event, cleared cron, …).
 		if ( in_array( get_option( 'sende_migration_status' ), array( 'pending', 'running' ), true ) && ! wp_next_scheduled( self::MIGRATION_HOOK ) ) {
 			wp_schedule_single_event( time() + 30, self::MIGRATION_HOOK );
@@ -197,6 +199,27 @@ class Installer {
 		if ( 'pending' === get_option( 'sende_legacy_cleanup' ) && ! self::is_migrating() && ! wp_next_scheduled( self::CLEANUP_HOOK ) ) {
 			wp_schedule_single_event( time() + 60, self::CLEANUP_HOOK );
 		}
+	}
+
+	/**
+	 * Remember when the plugin was first used (the review request waits a week).
+	 *
+	 * Sites that installed before 2.9.5 get the date of their first logged
+	 * email, or today when nothing was sent yet.
+	 *
+	 * @since 2.9.5
+	 * @return void
+	 */
+	public static function maybe_set_installed_at() {
+		if ( get_option( 'sende_installed_at' ) ) {
+			return;
+		}
+
+		global $wpdb;
+		$first = $wpdb->get_var( "SELECT MIN(created_at) FROM {$wpdb->prefix}sende_emails" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$time  = $first ? (int) get_gmt_from_date( $first, 'U' ) : 0;
+
+		update_option( 'sende_installed_at', $time > 0 ? min( $time, time() ) : time() );
 	}
 
 	/**

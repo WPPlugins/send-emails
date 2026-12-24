@@ -180,6 +180,11 @@ class Mailer {
 	 * @return Email|\WP_Error
 	 */
 	public static function resend( Email $log ) {
+		// Erased through Tools → Erase Personal Data: nothing left to send.
+		if ( \SendEmails\Privacy::get_anonymous_address() === $log->recipient ) {
+			return new \WP_Error( 'email_erased', __( 'This email cannot be resent because the recipient\'s personal data was erased.', 'send-emails' ) );
+		}
+
 		return self::send(
 			array(
 				'to'            => $log->recipient,

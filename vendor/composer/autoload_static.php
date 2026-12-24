@@ -66,6 +66,7 @@ class ComposerStaticInit6c2dbaf62e883c4b0e3c12ef28d871c9
         'SendEmails\\Models\\Tag' => __DIR__ . '/../..' . '/includes/Models/Tag.php',
         'SendEmails\\Models\\Template' => __DIR__ . '/../..' . '/includes/Models/Template.php',
         'SendEmails\\Plugin' => __DIR__ . '/../..' . '/includes/Plugin.php',
+        'SendEmails\\Privacy' => __DIR__ . '/../..' . '/includes/Privacy.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

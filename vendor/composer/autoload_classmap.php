@@ -51,4 +51,5 @@ return array(
     'SendEmails\\Models\\Tag' => $baseDir . '/includes/Models/Tag.php',
     'SendEmails\\Models\\Template' => $baseDir . '/includes/Models/Template.php',
     'SendEmails\\Plugin' => $baseDir . '/includes/Plugin.php',
+    'SendEmails\\Privacy' => $baseDir . '/includes/Privacy.php',
 );

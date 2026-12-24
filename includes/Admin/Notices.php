@@ -3,6 +3,7 @@
 namespace SendEmails\Admin;
 
 use SendEmails\Installer;
+use SendEmails\Models\Email;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
@@ -28,6 +29,11 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
  * - end_date (optional)    : End date in Y-m-d format, inclusive (site timezone)
  * - remind_days (optional) : Days "Remind Me Later" snoozes for (default: 2)
  * - hide_if_pro (optional) : Hide the notice while Send Emails Pro is active (default: false)
+ * - plugin_only (optional) : Show the notice on Send Emails screens only (default: false)
+ * - unlocked (optional)    : Extra condition; false keeps the notice hidden (default: true)
+ * - remind_text (optional) : "Remind Me Later" button label
+ * - dismiss_text (optional): "Dismiss (Never Show Again)" button label
+ * - done_on_click (optional): Dismiss the notice for good when its button is clicked (default: false)
  *
  * Ported from AI Content Writer's Admin\Notices. Difference: the notice JS
  * and CSS are printed inline only on requests that actually render a
@@ -51,6 +57,22 @@ class Notices {
 	 * @var string
 	 */
 	const FLASH_OPTION = 'sende_flash_notices';
+
+	/**
+	 * Option set once a campaign was delivered to enough people to ask for a review.
+	 *
+	 * @since 2.9.5
+	 * @var string
+	 */
+	const REVIEW_OPTION = 'sende_review_unlocked';
+
+	/**
+	 * Delivered emails a campaign needs before a review is asked for.
+	 *
+	 * @since 2.9.5
+	 * @var int
+	 */
+	const REVIEW_MIN_DELIVERED = 10;
 
 	/**
 	 * Whether a promotional notice was rendered on this request.
@@ -100,6 +122,20 @@ class Notices {
 				'remind_days' => 2,
 				'hide_if_pro' => true,
 			),
+			array(
+				'id'            => 'review_request',
+				'type'          => 'review',
+				'title'         => __( 'Enjoying Send Emails?', 'send-emails' ),
+				'description'   => __( 'Your campaigns are reaching people. Would you share your experience on WordPress.org? It helps other site owners choose, and it helps us decide what to improve.', 'send-emails' ),
+				'button_text'   => __( 'Rate Send Emails', 'send-emails' ),
+				'button_url'    => 'https://wordpress.org/support/plugin/send-emails/reviews/#new-post',
+				'remind_text'   => __( 'Later', 'send-emails' ),
+				'dismiss_text'  => __( 'Never', 'send-emails' ),
+				'remind_days'   => 14,
+				'plugin_only'   => true,
+				'done_on_click' => true,
+				'unlocked'      => self::is_review_unlocked(),
+			),
 		);
 
 		/**
@@ -110,6 +146,44 @@ class Notices {
 		 * @since 2.7.0
 		 */
 		return (array) apply_filters( 'sende_admin_notices', $notices );
+	}
+
+	/**
+	 * Remember that a campaign reached enough people to ask for a review.
+	 *
+	 * @param \SendEmails\Models\Campaign $campaign The campaign that finished sending.
+	 *
+	 * @since 2.9.5
+	 * @return void
+	 */
+	public static function maybe_unlock_review_request( $campaign ) {
+		if ( get_option( self::REVIEW_OPTION ) ) {
+			return;
+		}
+
+		$delivered = Email::count(
+			array(
+				'campaign_id' => (int) $campaign->id,
+				'status'      => array( 'sent', 'opened', 'clicked' ),
+			)
+		);
+
+		if ( $delivered >= self::REVIEW_MIN_DELIVERED ) {
+			update_option( self::REVIEW_OPTION, time(), false );
+		}
+	}
+
+	/**
+	 * Whether a review may be asked for: a campaign succeeded and the plugin
+	 * has been in use for at least a week.
+	 *
+	 * @since 2.9.5
+	 * @return bool
+	 */
+	public static function is_review_unlocked() {
+		$installed_at = (int) get_option( 'sende_installed_at', 0 );
+
+		return $installed_at && time() - $installed_at >= WEEK_IN_SECONDS && get_option( self::REVIEW_OPTION );
 	}
 
 	/**
@@ -128,6 +202,17 @@ class Notices {
 		// Pro promotions are pointless once Pro is active.
 		if ( ! empty( $notice['hide_if_pro'] ) && defined( 'SENDEMAILS_PRO_VERSION' ) ) {
 			return false;
+		}
+
+		if ( isset( $notice['unlocked'] ) && ! $notice['unlocked'] ) {
+			return false;
+		}
+
+		if ( ! empty( $notice['plugin_only'] ) ) {
+			$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+			if ( ! $screen || ! in_array( $screen->id, Admin::get_screen_ids(), true ) ) {
+				return false;
+			}
 		}
 
 		// Dismissed permanently.
@@ -158,14 +243,19 @@ class Notices {
 	/**
 	 * Display promotional notices.
 	 *
+	 * A review request never shows next to another notice.
+	 *
 	 * @since 2.7.0
 	 * @return void
 	 */
 	public function display_notices() {
-		foreach ( $this->get_notices() as $notice ) {
-			if ( $this->should_display_notice( $notice ) ) {
-				$this->render_notice( $notice );
+		$notices = array_filter( $this->get_notices(), array( $this, 'should_display_notice' ) );
+
+		foreach ( $notices as $notice ) {
+			if ( count( $notices ) > 1 && isset( $notice['type'] ) && 'review' === $notice['type'] ) {
+				continue;
 			}
+			$this->render_notice( $notice );
 		}
 	}
 
@@ -186,6 +276,9 @@ class Notices {
 		$description = isset( $notice['description'] ) ? $notice['description'] : '';
 		$button_text = isset( $notice['button_text'] ) ? $notice['button_text'] : __( 'Learn More', 'send-emails' );
 		$button_url  = isset( $notice['button_url'] ) ? $notice['button_url'] : '';
+		$remind_text = isset( $notice['remind_text'] ) ? $notice['remind_text'] : __( 'Remind Me Later', 'send-emails' );
+		$dismiss_txt = isset( $notice['dismiss_text'] ) ? $notice['dismiss_text'] : __( 'Dismiss (Never Show Again)', 'send-emails' );
+		$button_css  = 'button button-primary sende-notice-button' . ( empty( $notice['done_on_click'] ) ? '' : ' sende-notice-done' );
 		?>
 		<div class="notice notice-info is-dismissible sende-admin-notice sende-notice-<?php echo esc_attr( $notice_type ); ?>" data-notice-id="<?php echo esc_attr( $notice_id ); ?>">
 			<div class="sende-notice-content">
@@ -199,17 +292,17 @@ class Notices {
 
 				<div class="sende-notice-actions">
 					<?php if ( ! empty( $button_url ) ) : ?>
-						<a href="<?php echo esc_url( $button_url ); ?>" class="button button-primary sende-notice-button" target="_blank" rel="noopener noreferrer">
+						<a href="<?php echo esc_url( $button_url ); ?>" class="<?php echo esc_attr( $button_css ); ?>" target="_blank" rel="noopener noreferrer">
 							<?php echo esc_html( $button_text ); ?>
 						</a>
 					<?php endif; ?>
 
 					<button type="button" class="button sende-notice-remind-later" data-notice-id="<?php echo esc_attr( $notice_id ); ?>">
-						<?php esc_html_e( 'Remind Me Later', 'send-emails' ); ?>
+						<?php echo esc_html( $remind_text ); ?>
 					</button>
 
 					<button type="button" class="button sende-notice-dismiss" data-notice-id="<?php echo esc_attr( $notice_id ); ?>">
-						<?php esc_html_e( 'Dismiss (Never Show Again)', 'send-emails' ); ?>
+						<?php echo esc_html( $dismiss_txt ); ?>
 					</button>
 				</div>
 			</div>
@@ -293,6 +386,13 @@ class Notices {
 			.then( function ( response ) { return response.json(); } );
 	}
 	document.addEventListener( 'click', function ( event ) {
+		// The link still opens in its new tab; the notice is done.
+		var done = event.target.closest( '.sende-admin-notice .sende-notice-done' );
+		if ( done ) {
+			var finished = done.closest( '.sende-admin-notice' );
+			send( 'sende_dismiss_notice', finished.getAttribute( 'data-notice-id' ) ).then( function () { finished.remove(); } );
+			return;
+		}
 		var button = event.target.closest( '.sende-notice-dismiss, .sende-notice-remind-later, .sende-admin-notice .notice-dismiss' );
 		if ( ! button ) {
 			return;

@@ -2,169 +2,123 @@
 Contributors: beautifulplugins
 Tags: email, email marketing, newsletter, automation, send emails
 Tested up to: 7.2
-Stable tag: 2.9.4
+Stable tag: 2.9.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Newsletter, Automation & Email Marketing for WordPress to send emails, create email campaigns, and track email performance on your website.
 
 == Description ==
-[**Send Emails**](https://beautifulplugins.com/plugins/send-emails-pro/) is a powerful and easy-to-use WordPress plugin that helps you manage email marketing directly from your WordPress dashboard. Create and send newsletters, automate email sequences, and track campaign performance effortlessly.
-
-Send Emails — Email Marketing Plugin is a straightforward solution for WordPress administrators who need to send emails quickly and efficiently directly from the WordPress admin dashboard. Send Emails is a simple and efficient email marketing plugin that allows administrators to easily send emails directly from the WordPress admin panel. With support for multiple recipients, CC, BCC, attachments, and rich text editing, this plugin makes it easy to manage and send personalized email campaigns. Send Emails is fully responsive, customizable, and lightweight, making it the perfect solution for managing your email marketing efforts. Download Send Emails today and start sending emails, creating email campaigns, and tracking email performance on your website!
+[**Send Emails**](https://beautifulplugins.com/plugins/send-emails-pro/) runs your email marketing inside WordPress. Collect subscribers, send newsletters, automate follow-ups and see what people open and click. Your list stays on your own site, with no limit on contacts or emails.
 
 [**🚀 Upgrade to Pro**](https://beautifulplugins.com/plugins/send-emails-pro/) | [**💻 Live Demo Site**](https://demo.beautifulplugins.com/send-emails/) | [**📄 Plugin Documentation**](https://beautifulplugins.com/docs/send-emails/) | [**🎧 Support**](https://beautifulplugins.com/support/)
 
-=== ✨ Key Features of Send Emails ===
-- **Newsletter Campaigns** - Design and send professional newsletters.
-- **Automation** - Build email workflows in a full-screen drag-and-drop builder, or start from ready-made recipes (welcome series, lead alert, post-purchase follow-up and more).
-- **Email Templates** - Start from built-in designs, save your own and reuse them in every email.
-- **Engagement Tracking & List Cleaning** - Every contact is marked New, Active or Inactive; optionally stop sending campaigns to people who never open.
-- **Subscribe API** - Add subscribers (with tags) from other apps, your demo site or Zapier with a secure API key.
-- **Subscriber Management** - Maintain and segment email lists easily.
-- **Performance Tracking** - Monitor open rates, clicks, and more.
-- **Send Emails to Multiple Recipients:** - Send emails to multiple recipients by entering multiple email addresses separated by commas.
-- **Support for CC and BCC Fields:** - Add CC (Carbon Copy) and BCC (Blind Carbon Copy) recipients to your emails.
-- **Rich Text Email Composition with WordPress Editor:** - Compose emails using the WordPress editor, allowing for rich text formatting and easy content creation.
-- **HTML and Plain Text Email Support:** - Send emails in both HTML and plain text formats.
-- **Email Preview:** - Preview your email before sending it to ensure it looks perfect.
-- **Email Logs:** - Keep track of sent emails with a log of all outgoing messages.
-- **Email Scheduling:** - Schedule emails to be sent at a later date and time.
-- **Email Tracking:** - Track email opens and clicks to measure engagement.
-- **GDPR Compliant:** - Ensure compliance with data protection regulations.
-- **Customizable Email Templates:** - Create and customize email templates to match your brand.
-- **Responsive Design:** - Fully responsive design that works on all devices.
-- **Email Validation:** - Validate email addresses to ensure they are correctly formatted.
-- **Spam Protection:** - Built-in spam protection to prevent spam emails.
-- **File Attachments Support:** - Multiple file attachments can be added to emails.
-- **Configurable Sender Name and Email Address:** - Customize the sender name and email address for outgoing emails.
-- **Simple and Intuitive User Interface:** - Easy-to-use interface for composing and sending emails.
-- **Easy to use:** - Simple and easy-to-use plugin.
-- **Lightweight:** - Lightweight and fast-loading plugin.
-- **Developer Friendly:** - Developer-friendly with hooks and filters for advanced customizations.
+= ⚡ Automations with a drag-and-drop builder =
+* Build workflows in a full-screen builder: drag in emails, waits, conditions, tags, field updates and team notifications.
+* Start from ready-made automations: welcome series, new lead alert, post-purchase follow-up, first purchase VIP and tag-based nurture.
+* Start them when a form is submitted, a tag is added, someone subscribes or registers, or an order is placed.
 
-== Why Choose Send Emails? ==
-* Easy to Use: Send Emails is easy to use and provides a simple and intuitive user interface for composing and sending emails.
-* Fully Customizable: Send Emails is fully customizable and allows you to configure the sender details, email content, and other settings as needed.
-* Responsive: Send Emails is fully responsive and works on all devices, ensuring a seamless user experience.
-* Lightweight: It is a lightweight and fast-loading plugin that won't slow down your website.
-* Save Time and Effort: Send Emails saves you time and effort by providing a quick and efficient way to send emails directly from your WordPress admin panel.
-* Secure and Reliable: Send Emails are secure and reliable, so you can use them confidently.
-* GDPR Compliant: Send Emails is GDPR-compliant, so you can rest assured that your site complies with data protection regulations.
-* Performance Optimized: It is efficiently coded to ensure fast loading times and optimal performance. There is no bloat or unnecessary features.
-* Developer-Friendly: The plugin offers hooks and filters for advanced customizations, allowing developers to easily extend its functionality as needed.
-* Regular Updates: Consistent updates to ensure compatibility with the latest versions of WordPress.
-* Dedicated Support: Access to comprehensive support and documentation. A responsive support team is ready to assist with any issues.
-* Compatibility: Compatible with a wide range of WordPress themes and plugins. Tested extensively to ensure smooth integration.
-* Open Source: This is fully open-source software with a GPLv2 or later license. You are free to modify and distribute it under the license terms.
-* Trusted Solution: Developed by a reputable team with more than 7 years of experience in WordPress plugin development. Trusted by thousands of users worldwide.
+= 👥 Unlimited contacts =
+* Add, search, filter and tag as many contacts as you like. They live in their own database tables, so your posts stay fast.
+* Import and export CSV files with column mapping.
+* See who is new, active or inactive, and optionally stop sending campaigns to people who never open.
 
-Choosing Send Emails is the best decision you can make for your website. Download Send Emails today and start sending emails, creating email campaigns, and tracking email performance on your website!
+= 🛒 Made for stores =
+* Sync WooCommerce and Easy Digital Downloads customers to your contacts.
+* Follow up after a first purchase, any order or a specific product.
+* See the revenue that came from clicks in your emails.
 
-= How to Use Send Emails? =
-1. Navigate to "Send Emails" in your WordPress admin menu
-2. Fill in the email details (To, CC, BCC, Subject, Message)
-3. Optional: Add file attachments
-4. Click "Send Email"
-5. Done! Your email has been sent.
+= 📣 Campaigns =
+* Send to everyone or to chosen tags, now or on a schedule, with test emails first.
+* Large campaigns go out in the background with an hourly limit you set.
+* Personalise the subject and message with merge tags such as `{{first_name}}`.
+* Start from built-in templates, add images from the Media Library, and save your own designs.
+* Every campaign gets an unsubscribe link and one-click unsubscribe headers.
 
-== Get Started Today: ==
-Install Send Emails from the WordPress plugin repository and activate it on your website. Once activated, you can configure the plugin settings and start sending emails directly from your WordPress admin panel. Download Send Emails today and start sending emails, creating email campaigns, and tracking email performance on your website!
+= 🔌 Collect subscribers =
+* Forming Forms, Contact Form 7, WPForms, Gravity Forms, Ninja Forms, Fluent Forms and Formidable Forms.
+* WordPress registrations and comments.
+* A Subscribe API with a secret key for other apps, your own code or Zapier.
+
+= 📊 Logs and tracking =
+* Every email is logged with its status and any error, and can be resent.
+* Optional open and click tracking, off by default.
+* Export or erase a person's data with the WordPress privacy tools.
+
+= ⭐ Send Emails Pro =
+[Send Emails Pro](https://beautifulplugins.com/plugins/send-emails-pro/) adds:
+
+* SMTP, Amazon SES, SendGrid, Mailgun and Postmark sending.
+* Automatic bounce and complaint handling.
+* Saved segments and A/B testing.
+* Clicks per link, and opens by device and country.
+* Custom contact fields, double opt-in, birthday automations, team roles, CSV reports and five more email designs.
+
+= How to send your first campaign =
+1. Go to **Send Emails > Settings** and set your sender name and email address.
+2. Go to **Send Emails > Contacts** and add or import your contacts, or connect a form under **Send Emails > Integrations**.
+3. Go to **Send Emails > Campaigns**, click **New campaign** and choose who gets it.
+4. Write your email or pick a template, and send yourself a test.
+5. Send it now or schedule it, then follow the results in the campaign list.
+
+For a quick one-off email with CC, BCC and attachments, use **Send Emails > Compose**.
 
 = Requirements =
 * WordPress 6.5 or higher
 * PHP 7.4 or higher
-* A properly configured email system on your hosting
-* A working WordPress installation
-
-= Compatibility =
-This plugin is compatible with:
-* All major WordPress versions
-* Multisite installations
-* Most WordPress themes
-
-= Translations =
-The plugin is translation-ready. Contributions for translations are welcome!
+* A website that can send email. If your host's mail is unreliable, use an SMTP plugin or Send Emails Pro.
 
 == Installation ==
-1. Download the plugin from WordPress.org and upload the plugin files to the `/wp-content/plugins/send-emails` directory, or install the plugin directly through the WordPress plugins screen.
-2. Activate the plugin through the 'Plugins' menu in WordPress
-3. To configure the plugin, Navigate to the WordPress Admin Dashboard and reach the "Send Emails->Settings" screen.
-4. Use the "Send Emails" menu to compose, start creating and sending email campaigns!
-5. Cheers, Enjoy the plugin!
+1. In WordPress, go to **Plugins > Add New Plugin** and search for "Send Emails", or upload the plugin files to `/wp-content/plugins/send-emails`.
+2. Activate the plugin.
+3. Go to **Send Emails > Settings** and set your sender name and email address.
+4. Follow the getting-started checklist on the Send Emails dashboard.
 
 == For Developers ==
-Send Emails offers various hooks and filters for developers to extend its functionality.
+Contacts, tags, campaigns, automations and logs are stored in custom, indexed database tables and are available through the `sende/v1` REST API. The admin is a React app built on the official `@wordpress/*` packages.
 
-Since 2.0.0 the plugin stores contacts, tags and email logs in custom, indexed database tables (never wp_posts/wp_postmeta), exposes everything through the `sende/v1` REST API, and renders its admin as a React app built entirely on official `@wordpress/*` packages.
-
-Below are some of the available hooks and filters:
-* `sende_email_to` - Filter the recipient email addresses.
-* `sende_email_subject` - Filter the email subject.
-* `sende_email_body` - Filter the email body content.
-* `sende_email_headers` - Filter the email headers.
-* `sende_email_attachments` - Filter the email attachments array.
+Some of the available hooks and filters:
+* `sende_email_to`, `sende_email_subject`, `sende_email_body`, `sende_email_headers`, `sende_email_attachments` - Filter an email before it is sent.
 * `sende_email_sent` / `sende_email_failed` - Actions fired after a send is logged.
+* `sende_merge_tags` - Add your own merge tags.
 * `sende_rest_controllers` - Register additional `sende/v1` REST controllers.
 * `sende_settings_fields` - Register additional settings keys and sanitizers.
 * `sende_admin_app_data` - Extend the boot data passed to the React admin app.
 * `sende_manager_capability` - Change the capability required to manage the plugin.
 * Model lifecycle hooks: `sende_inserted_{type}`, `sende_updated_{type}`, `sende_deleted_{type}` and status transition hooks such as `sende_contact_status_transition`.
 
+See the [Developer Reference](https://beautifulplugins.com/docs/send-emails/developers/) for the full list.
+
 == Frequently Asked Questions ==
-= How do I use Send Emails? =
-To use Send Emails, install the plugin from the WordPress plugin repository and activate it on your website. Once activated, you can configure the plugin settings and send emails directly from your WordPress admin panel.
-
-= Can I send emails to multiple recipients? =
-Yes, you can enter multiple email addresses separated by commas in the To, CC, and BCC fields.
-
-= What file types can I attach? =
-You can attach the most common file types. However, some hosting providers might have restrictions.
-
-= Is there a limit to the number of attachments? =
-The limit depends on your hosting provider's email and upload configurations.
-
-= Can I customize the sender's email and name? =
-Yes, go to Send Emails > Settings to configure the sender details.
-
-= Is Send Emails easy to use? =
-Yes, Send Emails is easy to use and provides a simple and intuitive user interface for composing and sending emails.
-
-= Is Send Emails responsive? =
-Yes, Send Emails is fully responsive and works on all devices.
-
-= Is Send Emails lightweight? =
-Yes, Send Emails is a lightweight and fast-loading plugin that won't slow down your website.
-
-= Is Send Emails secure and reliable? =
-Yes, Send Emails is secure and reliable, so you can confidently use it.
-
-= Is Send Emails performance optimized? =
-Yes, Send Emails is efficiently coded to ensure fast loading times and optimal performance. The plugin does not contain bloat or unnecessary features.
-
-= Is Send Emails developer friendly? =
-Yes, Send Emails offers hooks and filters for advanced customizations. You can easily extend the plugin's functionality as needed.
-
-= Is Send Emails regularly updated?
-Yes, Send Emails is consistently updated to ensure compatibility with the latest versions of WordPress.
-
-= Is there support available for Send Emails? =
-Yes, comprehensive support and documentation are available for Send Emails. The support team is responsive and ready to assist with any issues.
-
-= Is Send Emails compatible with other plugins and themes? =
-Yes, Send Emails is compatible with many WordPress themes and plugins. It has been extensively tested to ensure smooth integration.
-
-= Is Send Emails open source? =
-Yes, Send Emails is fully open-source with a GPLv2 or later license. You can modify and distribute the plugin under the license terms.
-
-= Is Send Emails a trusted solution? =
-Yes, Send Emails is developed by a reputable team with more than 7 years of experience in WordPress plugin development. It is trusted by thousands of users worldwide.
+= Is there a limit on contacts or emails? =
+No. Both are unlimited. You can set an hourly sending limit so you stay within your host's rules.
 
 = Can I automate email sequences? =
-Yes, you can create email automation workflows to send emails based on user actions.
+Yes. Go to **Send Emails > Automations**, pick a ready-made automation or start from scratch, and drag in the steps. New automations stay inactive until you turn them on.
 
-= Is it compatible with all themes and plugins? =
-Yes, Send Emails is designed to work seamlessly with most themes and plugins.
+= Which form plugins does it work with? =
+Forming Forms, Contact Form 7, WPForms, Gravity Forms, Ninja Forms, Fluent Forms and Formidable Forms, plus WordPress registrations and comments. Other apps can use the Subscribe API.
+
+= Does it work with WooCommerce and Easy Digital Downloads? =
+Yes. Customers become contacts, orders can start automations, and the dashboard shows revenue from email clicks.
+
+= My emails are not arriving. What can I do? =
+Open **Send Emails > Logs** to see the exact error. The free plugin sends through your website's own mail, which many hosts limit. An SMTP plugin or Send Emails Pro usually fixes it, together with SPF and DKIM records for your domain.
+
+= Can I send to several people, with CC, BCC and attachments? =
+Yes. Use **Send Emails > Compose** and separate addresses with commas. File sizes depend on your host's upload limit.
+
+= How do unsubscribes work? =
+Every campaign has a personal unsubscribe link and the one-click unsubscribe headers that Gmail and Yahoo require. People who unsubscribe are skipped by every later campaign.
+
+= Does it help with privacy laws such as the GDPR? =
+It gives you the tools: consent fields for forms, unsubscribe links, tracking that is off by default, and support for **Tools > Export Personal Data** and **Tools > Erase Personal Data**. It also suggests text for your privacy policy. Complying with the law depends on how you use them.
+
+= Where is my data stored? =
+In your own WordPress database. It is kept when you delete the plugin, unless you turn on data removal in the settings.
+
+= Where can I get help? =
+Read the [documentation](https://beautifulplugins.com/docs/send-emails/) or ask in the support forum.
 
 == Screenshots ==
 1. Dashboard — Overview of email campaigns, stats, and quick actions.
@@ -177,6 +131,14 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 8. Settings — Configure plugin settings, sender details, and email preferences.
 
 == Changelog ==
+= 2.9.5 =
+* New: Export or erase a person's data with the WordPress privacy tools (Tools > Export Personal Data and Erase Personal Data). This covers contacts, tags, custom data, automation runs and the email log. Erased log entries are anonymised so campaign statistics stay correct.
+* New: Suggested text for your privacy policy under Settings > Privacy.
+* New: "Add media" button in every email editor, to insert images from the Media Library in Visual and HTML mode.
+* New: The WordPress.org Live Preview opens with sample contacts, tags, a draft campaign and an automation.
+* New: A request to review the plugin after a campaign reaches 10 or more people. It shows only on Send Emails screens, and "Never" turns it off for good.
+* Improvement: Shorter, clearer plugin page.
+
 = 2.9.4 =
 * New: Christmas & New Year Sale notice: 60% OFF every BeautifulPlugins Pro plugin with code XMAS60, until 3 January 2027. Only administrators see it, it can be snoozed or dismissed, and it is hidden while Send Emails Pro is active. It replaces the expired Black Friday notice.
 
@@ -288,6 +250,9 @@ Yes, Send Emails is designed to work seamlessly with most themes and plugins.
 * Initial release of the plugin.
 
 == Upgrade Notice ==
+= 2.9.5 =
+Adds support for the WordPress personal data export and erase tools, and an "Add media" button in the email editor.
+
 = 2.9.4 =
 Adds the Christmas & New Year Sale notice (dismissible, administrators only).
 

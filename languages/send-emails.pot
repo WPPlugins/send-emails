@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-23T20:30:00+00:00\n"
-"Project-Id-Version: Send Emails 2.9.4\n"
+"POT-Creation-Date: 2026-12-24T21:48:52+00:00\n"
+"Project-Id-Version: Send Emails 2.9.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/send-emails\n"
 "X-Domain: send-emails\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -18,6 +18,9 @@ msgstr ""
 #: send-emails.php:3
 #: includes/Admin/Admin.php:180
 #: includes/Admin/Admin.php:181
+#: includes/Privacy.php:67
+#: includes/Privacy.php:84
+#: includes/Privacy.php:109
 #: assets/js/admin-app.js:1
 msgid "Send Emails"
 msgstr ""
@@ -128,6 +131,7 @@ msgstr ""
 #: includes/Admin/Admin.php:420
 #: includes/Admin/Menu.php:79
 #: includes/API/Contacts.php:719
+#: includes/Privacy.php:279
 #: assets/js/admin-app.js:159
 #: assets/js/admin-app.js:167
 #: assets/js/admin-app.js:171
@@ -161,11 +165,13 @@ msgid "Campaign"
 msgstr ""
 
 #: includes/Admin/Admin.php:454
+#: includes/Privacy.php:323
 msgid "Automation"
 msgstr ""
 
 #: includes/Admin/Admin.php:458
 #: includes/Integrations/FormIntegration.php:315
+#: includes/Privacy.php:267
 #: assets/js/admin-app.js:167
 #: assets/js/admin-app.js:171
 msgid "Email"
@@ -188,47 +194,69 @@ msgstr ""
 msgid "└ Tags"
 msgstr ""
 
-#: includes/Admin/Notices.php:94
+#: includes/Admin/Notices.php:116
 msgid "🎄 Christmas & New Year Sale: 60% OFF every Pro plugin with code XMAS60, until January 3"
 msgstr ""
 
-#: includes/Admin/Notices.php:95
+#: includes/Admin/Notices.php:117
 msgid "Upgrade to <strong>Send Emails Pro</strong> for SMTP, Amazon SES, SendGrid, Mailgun and Postmark sending, bounce handling, saved segments, A/B testing and more. Use code <strong>XMAS60</strong> at checkout. It works for every BeautifulPlugins Pro plugin."
 msgstr ""
 
-#: includes/Admin/Notices.php:96
+#: includes/Admin/Notices.php:118
 msgid "Get Pro with 60% OFF"
 msgstr ""
 
-#: includes/Admin/Notices.php:187
+#: includes/Admin/Notices.php:128
+msgid "Enjoying Send Emails?"
+msgstr ""
+
+#: includes/Admin/Notices.php:129
+msgid "Your campaigns are reaching people. Would you share your experience on WordPress.org? It helps other site owners choose, and it helps us decide what to improve."
+msgstr ""
+
+#: includes/Admin/Notices.php:130
+msgid "Rate Send Emails"
+msgstr ""
+
+#: includes/Admin/Notices.php:132
+msgid "Later"
+msgstr ""
+
+#: includes/Admin/Notices.php:133
+#: assets/js/admin-app.js:167
+#: assets/js/admin-app.js:171
+msgid "Never"
+msgstr ""
+
+#: includes/Admin/Notices.php:277
 msgid "Learn More"
 msgstr ""
 
-#: includes/Admin/Notices.php:208
+#: includes/Admin/Notices.php:279
 msgid "Remind Me Later"
 msgstr ""
 
-#: includes/Admin/Notices.php:212
+#: includes/Admin/Notices.php:280
 msgid "Dismiss (Never Show Again)"
 msgstr ""
 
-#: includes/Admin/Notices.php:382
+#: includes/Admin/Notices.php:482
 msgid "Notice dismissed successfully."
 msgstr ""
 
-#: includes/Admin/Notices.php:404
+#: includes/Admin/Notices.php:504
 msgid "You will be reminded later."
 msgstr ""
 
-#: includes/Admin/Notices.php:417
+#: includes/Admin/Notices.php:517
 msgid "Permission denied."
 msgstr ""
 
-#: includes/Admin/Notices.php:424
+#: includes/Admin/Notices.php:524
 msgid "Invalid notice ID."
 msgstr ""
 
-#: includes/Admin/Notices.php:495
+#: includes/Admin/Notices.php:595
 msgid "Send Emails is migrating your contacts to the new storage in the background. Everything keeps working while this runs."
 msgstr ""
 
@@ -316,11 +344,13 @@ msgid "The import file could not be read."
 msgstr ""
 
 #: includes/API/Contacts.php:715
+#: includes/Privacy.php:272
 #: assets/js/admin-app.js:167
 msgid "Job title"
 msgstr ""
 
 #: includes/API/Contacts.php:716
+#: includes/Privacy.php:275
 #: assets/js/admin-app.js:167
 msgid "Date of birth"
 msgstr ""
@@ -331,6 +361,7 @@ msgid "Subscription status"
 msgstr ""
 
 #: includes/API/Contacts.php:718
+#: includes/Privacy.php:278
 #: assets/js/admin-app.js:167
 msgid "Notes"
 msgstr ""
@@ -511,6 +542,10 @@ msgstr ""
 #: includes/Emails/Mailer.php:166
 #, php-format
 msgid "The email could not be sent: %s"
+msgstr ""
+
+#: includes/Emails/Mailer.php:185
+msgid "This email cannot be resent because the recipient's personal data was erased."
 msgstr ""
 
 #. translators: %1$s: opening <a> tag, %2$s: closing </a> tag.
@@ -1687,34 +1722,40 @@ msgid "Forming Forms"
 msgstr ""
 
 #: includes/Integrations/FormIntegration.php:316
+#: includes/Privacy.php:268
 #: assets/js/admin-app.js:167
 #: assets/js/admin-app.js:171
 msgid "First name"
 msgstr ""
 
 #: includes/Integrations/FormIntegration.php:317
+#: includes/Privacy.php:269
 #: assets/js/admin-app.js:167
 #: assets/js/admin-app.js:171
 msgid "Last name"
 msgstr ""
 
 #: includes/Integrations/FormIntegration.php:318
+#: includes/Privacy.php:270
 #: assets/js/admin-app.js:167
 msgid "Phone"
 msgstr ""
 
 #: includes/Integrations/FormIntegration.php:319
+#: includes/Privacy.php:271
 #: assets/js/admin-app.js:167
 #: assets/js/admin-app.js:171
 msgid "Company"
 msgstr ""
 
 #: includes/Integrations/FormIntegration.php:320
+#: includes/Privacy.php:273
 #: assets/js/admin-app.js:167
 msgid "Website"
 msgstr ""
 
 #: includes/Integrations/FormIntegration.php:321
+#: includes/Privacy.php:274
 #: assets/js/admin-app.js:167
 msgid "Country"
 msgstr ""
@@ -1857,6 +1898,126 @@ msgstr ""
 
 #: includes/Models/Template.php:92
 msgid "A template needs some content."
+msgstr ""
+
+#: includes/Privacy.php:102
+msgid "Send Emails stores your subscribers and a log of the emails you send on this site. Adapt this text to the features you use, and name your email sending service if you have one."
+msgstr ""
+
+#: includes/Privacy.php:103
+msgid "Suggested text:"
+msgstr ""
+
+#: includes/Privacy.php:104
+msgid "When you subscribe to our emails, submit a form or place an order, we may store your email address, name, contact details, subscription status and purchase totals so we can send you the emails you asked for."
+msgstr ""
+
+#: includes/Privacy.php:105
+msgid "We keep a log of the emails we send you, including the address, subject, content and delivery status."
+msgstr ""
+
+#: includes/Privacy.php:106
+msgid "Our emails may record when they are opened and which links are clicked, so we can see what is useful and stop emailing people who are not interested."
+msgstr ""
+
+#: includes/Privacy.php:107
+msgid "You can unsubscribe at any time with the link in our emails. You can also ask us for a copy of your data or ask us to erase it."
+msgstr ""
+
+#: includes/Privacy.php:149
+#: assets/js/admin-app.js:6
+#: assets/js/admin-app.js:161
+#: assets/js/admin-app.js:165
+#: assets/js/admin-app.js:188
+#: assets/js/admin-app.js:192
+#: assets/js/admin-app.js:193
+msgid "Subject"
+msgstr ""
+
+#: includes/Privacy.php:151
+msgid "Sent to"
+msgstr ""
+
+#: includes/Privacy.php:152
+#: assets/js/admin-app.js:6
+msgid "Message"
+msgstr ""
+
+#: includes/Privacy.php:153
+#: includes/Privacy.php:276
+#: includes/Privacy.php:324
+#: assets/js/admin-app.js:165
+#: assets/js/admin-app.js:171
+#: assets/js/admin-app.js:182
+#: assets/js/admin-app.js:188
+#: assets/js/admin-app.js:192
+#: assets/js/admin-app.js:193
+msgid "Status"
+msgstr ""
+
+#: includes/Privacy.php:154
+#: assets/js/admin-app.js:192
+msgid "Sent at"
+msgstr ""
+
+#: includes/Privacy.php:155
+#: assets/js/admin-app.js:193
+msgid "Opens"
+msgstr ""
+
+#: includes/Privacy.php:156
+#: assets/js/admin-app.js:193
+msgid "Clicks"
+msgstr ""
+
+#: includes/Privacy.php:161
+msgid "Emails sent to you"
+msgstr ""
+
+#: includes/Privacy.php:208
+msgid "Send Emails could not delete the contact. Please try again."
+msgstr ""
+
+#: includes/Privacy.php:241
+msgid "Emails that were also sent to other people were kept in the Send Emails log, with this address removed."
+msgstr ""
+
+#: includes/Privacy.php:277
+msgid "Source"
+msgstr ""
+
+#: includes/Privacy.php:280
+#: assets/js/admin-app.js:171
+msgid "Engagement"
+msgstr ""
+
+#: includes/Privacy.php:281
+msgid "Last email sent"
+msgstr ""
+
+#: includes/Privacy.php:282
+msgid "Last open"
+msgstr ""
+
+#: includes/Privacy.php:283
+msgid "Last click"
+msgstr ""
+
+#: includes/Privacy.php:284
+msgid "Added on"
+msgstr ""
+
+#: includes/Privacy.php:289
+msgid "Email subscription"
+msgstr ""
+
+#: includes/Privacy.php:319
+msgid "Email automations"
+msgstr ""
+
+#: includes/Privacy.php:325
+#: assets/js/admin-app.js:182
+msgid "Started"
 msgstr ""
 
 #: assets/js/admin-app.js:1
@@ -2263,6 +2424,18 @@ msgid "Preview"
 msgstr ""
 
 #: assets/js/admin-app.js:6
+msgid "Add an image to your email"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+msgid "Insert into email"
+msgstr ""
+
+#: assets/js/admin-app.js:6
+msgid "Add media"
+msgstr ""
+
+#: assets/js/admin-app.js:6
 msgid "Insert merge tag"
 msgstr ""
 
@@ -2322,19 +2495,6 @@ msgstr ""
 
 #: assets/js/admin-app.js:6
 msgid "Add CC / BCC"
-msgstr ""
-
-#: assets/js/admin-app.js:6
-#: assets/js/admin-app.js:161
-#: assets/js/admin-app.js:165
-#: assets/js/admin-app.js:188
-#: assets/js/admin-app.js:192
-#: assets/js/admin-app.js:193
-msgid "Subject"
-msgstr ""
-
-#: assets/js/admin-app.js:6
-msgid "Message"
 msgstr ""
 
 #: assets/js/admin-app.js:6
@@ -2559,15 +2719,6 @@ msgstr ""
 #: assets/js/admin-app.js:192
 #: resources/admin/pages/templates/drawer.js:46
 msgid "Name"
-msgstr ""
-
-#: assets/js/admin-app.js:165
-#: assets/js/admin-app.js:171
-#: assets/js/admin-app.js:182
-#: assets/js/admin-app.js:188
-#: assets/js/admin-app.js:192
-#: assets/js/admin-app.js:193
-msgid "Status"
 msgstr ""
 
 #: assets/js/admin-app.js:165
@@ -2803,11 +2954,6 @@ msgid "Reactivate"
 msgstr ""
 
 #: assets/js/admin-app.js:167
-#: assets/js/admin-app.js:171
-msgid "Never"
-msgstr ""
-
-#: assets/js/admin-app.js:167
 msgid "Edit contact"
 msgstr ""
 
@@ -2916,10 +3062,6 @@ msgstr ""
 
 #: assets/js/admin-app.js:171
 msgid "Could not load contacts."
-msgstr ""
-
-#: assets/js/admin-app.js:171
-msgid "Engagement"
 msgstr ""
 
 #. translators: %d: number of deleted contacts.
@@ -3236,10 +3378,6 @@ msgstr ""
 
 #: assets/js/admin-app.js:182
 msgid "Step"
-msgstr ""
-
-#: assets/js/admin-app.js:182
-msgid "Started"
 msgstr ""
 
 #: assets/js/admin-app.js:182
@@ -3843,10 +3981,6 @@ msgid "Opens / Clicks"
 msgstr ""
 
 #: assets/js/admin-app.js:192
-msgid "Sent at"
-msgstr ""
-
-#: assets/js/admin-app.js:192
 msgid "Headers"
 msgstr ""
 
@@ -3895,14 +4029,6 @@ msgstr ""
 
 #: assets/js/admin-app.js:193
 msgid "Could not delete email logs."
-msgstr ""
-
-#: assets/js/admin-app.js:193
-msgid "Opens"
-msgstr ""
-
-#: assets/js/admin-app.js:193
-msgid "Clicks"
 msgstr ""
 
 #: assets/js/admin-app.js:193

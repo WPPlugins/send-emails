@@ -197,6 +197,10 @@ class Plugin {
 		new Emails\Engagement();
 		new Automations\Engine();
 		Integrations\Integrations::instance();
+		new Privacy();
+
+		// Campaigns finish in cron, so this can't wait for the admin classes.
+		add_action( 'sende_campaign_sent', array( Admin\Notices::class, 'maybe_unlock_review_request' ) );
 
 		// Load the admin classes if it's an admin area.
 		if ( is_admin() ) {

@@ -73,6 +73,8 @@ $sende_options = array(
 	'sende_attributed_revenue',
 	'sende_integrations',
 	'sende_api_key',
+	'sende_installed_at',
+	'sende_review_unlocked',
 	'sendemails_version',
 	'sendemails_db_version',
 	'sendemails_settings',
